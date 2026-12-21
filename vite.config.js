@@ -9,7 +9,7 @@ export default defineConfig({
   base: process.env.GITHUB_ACTIONS && repositoryName
     ? '/' + repositoryName + '/'
     : '/',
-  // Keep Cosmic Bloom at the root and build Ancient Rhythm as a second page.
+  // The root entry redirects to the Ancient Rhythm sanctuary.
   build: {
     rollupOptions: {
       input: {
