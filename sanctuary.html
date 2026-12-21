@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#0b1713">
+<meta name="theme-color" content="#020105">
 <meta name="description" content="Ancient Rhythm — a personal sanctuary for exploring nature, cycles, sound, creativity, and the patterns of life.">
 <title>Ancient Rhythm — The Living Sanctuary</title>
 <style>
@@ -88,10 +88,10 @@ nav a:hover{color:#fff;border-color:rgba(230,204,255,.25);background:rgba(157,80
 .moon-frame{position:relative;width:min(230px,66vw);aspect-ratio:1;margin:2px auto 0;display:grid;place-items:center}
 .moon-halo{position:absolute;inset:-22px;border-radius:50%;background:radial-gradient(circle,rgba(230,204,255,.18),rgba(157,80,187,.11) 48%,transparent 72%);filter:blur(5px)}
 .moon-ring{position:absolute;inset:-7px;border:1px solid rgba(230,204,255,.35);border-radius:50%;box-shadow:0 0 23px rgba(223,128,255,.16),inset 0 0 18px rgba(223,128,255,.1)}
-.moon-sphere{position:relative;width:100%;height:100%;border-radius:50%;overflow:hidden;background:radial-gradient(circle at 35% 35%,#b89acb,#31213d 62%,#090610);box-shadow:0 0 50px rgba(223,128,255,.38),0 0 95px rgba(157,80,187,.21),inset -12px -10px 22px rgba(0,0,0,.45)}
+.moon-sphere{position:relative;width:100%;height:100%;border-radius:50%;overflow:hidden;background:#020105;box-shadow:0 0 50px rgba(223,128,255,.38),0 0 95px rgba(157,80,187,.21),inset -12px -10px 22px rgba(0,0,0,.45)}
 #nasaMoon{width:100%;height:100%;border-radius:50%;overflow:hidden}
 #nasaMoon img{display:block;width:100%;height:100%;object-fit:cover}
-.moon-fallback{width:100%;height:100%;display:grid;place-items:center;color:#f2dcff;font-size:72px;text-shadow:0 0 32px #df80ff}
+.moon-image-status{max-width:300px;margin:0 auto;font-size:12px;line-height:1.7;color:#eadcf3;text-align:center}.moon-retry{margin:10px auto 0}
 .moon-details{width:100%;position:relative;z-index:1}
 .moon-kicker{font:9px var(--cinzel);letter-spacing:.18em;color:#c8a8e2;margin:0 0 7px}
 .phase{font:25px var(--cinzel);font-weight:400;margin:0 0 6px;color:#fff3ff;text-shadow:0 0 16px rgba(223,128,255,.35)}
@@ -218,6 +218,58 @@ button:disabled{opacity:.4;cursor:not-allowed;transform:none}
   html{scroll-behavior:auto}
   *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
 }
+
+/* Readability and interaction refinements */
+:root{font-size:16px}
+body{font-size:15px}
+.lede{font-size:15px;line-height:1.9;color:#f0e8f5}
+.eyebrow{font-size:11px;color:#ecd6ff}
+.brand strong{font-size:13px}
+.brand small{font-size:10px;color:#ddc9ec}
+nav a{font-size:11px;min-height:44px;display:inline-flex;align-items:center}
+.header-link{font-size:11px;min-height:44px;display:inline-flex;align-items:center}
+.btn{font-size:11px;min-height:44px;padding:12px 20px}
+.text-link{font-size:12px}
+.moon-top{font-size:10px}
+.moon-kicker{font-size:10px;color:#e0c9f3}
+.phase{font-size:26px}
+.meta{font-size:13px;color:#e4d8ed;line-height:1.55}
+.moon-stats span{font-size:10px;color:#d7c9e3}
+.moon-stats strong{font-size:14px}
+.moon-source{font-size:11px;line-height:1.75;color:#d8cbe3;max-width:360px}
+.moon-source a{color:#f2dfff;text-decoration-thickness:1px}
+.invitation{font-size:16px;line-height:1.65}
+.tag{font-size:9px}
+.kicker{font-size:10px;color:#e4c8f5}
+.copy h3{font-size:22px}
+.copy p:not(.kicker){font-size:14px;line-height:1.8;color:#e4d9eb}
+.card-link{font-size:11px}
+.section-note{font-size:16px;color:#e0d0eb}
+.practice p:not(.eyebrow){font-size:14px;line-height:1.85;color:#e1d6e9}
+.practice-controls small{font-size:12px;color:#d3c4df}
+.journal-head p:last-child,.data-copy p:last-child{font-size:14px;line-height:1.85;color:#e0d5e8}
+.editor label{font-size:10px}
+.editor label span{font-size:12px;color:#d5c6e1}
+textarea{font-size:17px;line-height:1.7}
+.data-copy h2{font-size:28px}
+.data-tools p{font-size:12px;line-height:1.8;color:#d7c9e3}
+.about small{font-size:12px;line-height:1.8;color:#d6c9e0}
+.quote{font-size:26px}
+footer strong{font-size:11px}
+footer span,footer a{font-size:10px;color:#d2c3df}
+#moon-retry{margin:4px auto 0}
+.moon-image-status{font-size:13px}
+button:focus-visible,a:focus-visible,.file-label:focus-visible{outline:3px solid #f1dfff;outline-offset:4px}
+@media(max-width:650px){
+  nav{gap:2px}
+  nav a{font-size:10px;padding:9px 7px}
+  .header-link{font-size:10px}
+  .lede{font-size:14px}
+  .copy p:not(.kicker){font-size:14px}
+  .practice p:not(.eyebrow){font-size:14px}
+  .journal-head p:last-child,.data-copy p:last-child{font-size:14px}
+  .quote{font-size:22px}
+}
 </style>
 </head>
 <body>
@@ -225,7 +277,7 @@ button:disabled{opacity:.4;cursor:not-allowed;transform:none}
 <div class="shell">
 <header>
 <a class="brand" href="./sanctuary.html" aria-label="Ancient Rhythm home"><span class="mark" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="20" stroke="currentColor" stroke-opacity=".35"/><circle cx="24" cy="24" r="12" stroke="currentColor" stroke-opacity=".65"/><path d="M24 5.5c5.2 6.2 5.2 12.4 0 18.5-5.2-6.1-5.2-12.3 0-18.5Z" fill="currentColor"/><path d="M42.5 24c-6.2 5.2-12.4 5.2-18.5 0 6.1-5.2 12.3-5.2 18.5 0Z" fill="currentColor" fill-opacity=".7"/><path d="M24 42.5c-5.2-6.2-5.2-12.4 0-18.5 5.2 6.1 5.2 12.3 0 18.5Z" fill="currentColor"/><path d="M5.5 24c6.2-5.2 12.4-5.2 18.5 0-6.1 5.2-12.3 5.2-18.5 0Z" fill="currentColor" fill-opacity=".7"/><circle cx="24" cy="24" r="3" fill="#e9d7a7"/></svg></span><span><strong>ANCIENT RHYTHM</strong><small>THE LIVING SANCTUARY</small></span></a>
-<nav aria-label="Main navigation"><a href="#today">Today</a><a href="#explore">Explore</a><a href="#journal">My journal</a><a href="#about">About</a></nav>
+<nav aria-label="Main navigation"><a href="#today">Today</a><a href="./legacy/index.html">Sky &amp; Cycles</a><a href="#explore">Explore</a><a href="#journal">My journal</a><a href="#about">About</a></nav>
 <a class="header-link" href="./index.html">Cosmic Bloom ↗</a>
 </header>
 <main>
@@ -235,7 +287,7 @@ button:disabled{opacity:.4;cursor:not-allowed;transform:none}
   <div class="moon-top"><span>✧ NASA / GSFC</span><span><i></i>LUNAR OBSERVATORY</span></div>
   <div class="moon-frame">
     <div class="moon-halo"></div><div class="moon-ring"></div>
-    <div class="moon-sphere"><div id="nasaMoon"><div class="moon-fallback" aria-hidden="true">☾</div></div></div>
+    <div class="moon-sphere"><div id="nasaMoon" aria-label="NASA Dial-A-Moon image loading"></div></div>
   </div>
   <div class="moon-details">
     <p class="moon-kicker">THE MOON, AS SHE IS TODAY</p>
@@ -246,7 +298,8 @@ button:disabled{opacity:.4;cursor:not-allowed;transform:none}
       <div><span>MOON AGE</span><strong id="moonAge">—</strong></div>
       <div><span>DISTANCE</span><strong id="moonDistance">—</strong></div>
     </div>
-    <p class="moon-source" id="moonSource">NASA / GSFC Scientific Visualization Studio · Lunar Reconnaissance Orbiter data.</p>
+    <p class="moon-source" id="moonSource" role="status" aria-live="polite">Connecting to NASA Dial-A-Moon…</p>
+    <button class="btn outline moon-retry" id="moon-retry" type="button" hidden>Try NASA again</button>
     <p class="invitation" id="invitation">Pause for a moment. Notice what is changing around you, and what is asking for your attention.</p>
   </div>
 </aside>
@@ -271,20 +324,18 @@ button:disabled{opacity:.4;cursor:not-allowed;transform:none}
 </div>
 <script type="module">
 import { downloadLegacyBackup, importLegacyBackup } from './src/data/legacy-storage.js';
+import { fetchNasaMoon } from './src/data/nasa-moon.js';
 const JOURNAL_KEY='ar_sanctuary_journal_v1';
 const $=id=>document.getElementById(id);
 function read(key,fallback){try{const value=localStorage.getItem(key);return value===null?fallback:JSON.parse(value)}catch{return fallback}}
 function download(data,name){const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=name;a.hidden=true;document.body.append(a);a.click();a.remove();URL.revokeObjectURL(url)}
 function daily(){
-  const now=new Date(),period=29.530588853,ref=Date.UTC(2000,0,6,18,14);
-  const age=((now.getTime()-ref)/86400000%period+period)%period,f=age/period;
-  const lit=(1-Math.cos(2*Math.PI*f))/2*100;
-  const names=['New Moon','Waxing Crescent','First Quarter','Waxing Gibbous','Full Moon','Waning Gibbous','Last Quarter','Waning Crescent'];
-  $('phase').textContent=names[Math.round(f*8)%8];
-  $('meta').textContent=lit.toFixed(1)+'% illuminated · day '+age.toFixed(1)+' of the lunar cycle';
+  const now=new Date();
   $('date').textContent=now.toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric',year:'numeric'}).toUpperCase();
-  $('moonIllum').textContent=lit.toFixed(1)+'%';
-  $('moonAge').textContent=age.toFixed(1)+' days';
+  $('phase').textContent='Connecting to NASA…';
+  $('meta').textContent='Loading the current lunar phase';
+  $('moonIllum').textContent='—';
+  $('moonAge').textContent='—';
   $('moonDistance').textContent='—';
   const prompts=[
     'Pause for a moment. Notice what is changing around you, and what is asking for your attention.',
@@ -297,39 +348,43 @@ function daily(){
   ];
   const doy=Math.floor((Date.UTC(now.getFullYear(),now.getMonth(),now.getDate())-Date.UTC(now.getFullYear(),0,0))/86400000);
   $('invitation').textContent=prompts[doy%prompts.length];
-  return {age,illumination:lit,now};
 }
-function nasaMoon(lunar){
-  const ids={2026:5587};
-  const year=lunar.now.getUTCFullYear(),id=ids[year],box=$('nasaMoon');
-  const fallback=()=>{box.innerHTML='<div class="moon-fallback" aria-label="NASA lunar image unavailable">☾</div>'};
-  if(!id){
-    $('moonSource').textContent='NASA / GSFC publishes a new Dial-A-Moon image series by year. The current-year image is not available here yet; the phase and illumination shown above are calculated locally.';
-    fallback();
-    return;
+async function nasaMoon(){
+  const box=$('nasaMoon'),status=$('moonSource'),retry=$('moon-retry');
+  box.replaceChildren();
+  retry.hidden=true;
+  $('phase').textContent='Connecting to NASA…';
+  $('meta').textContent='Requesting the latest lunar data';
+  $('moonIllum').textContent='—';
+  $('moonAge').textContent='—';
+  $('moonDistance').textContent='—';
+  status.textContent='Loading the real lunar image and measurements from NASA…';
+  try{
+    const moon=await fetchNasaMoon();
+    const image=new Image();
+    image.alt=moon.imageAlt;
+    image.decoding='async';
+    const loaded=new Promise((resolve,reject)=>{
+      image.addEventListener('load',resolve,{once:true});
+      image.addEventListener('error',()=>reject(new Error('NASA image could not be displayed.')),{once:true});
+    });
+    image.src=moon.imageUrl;
+    await loaded;
+    box.replaceChildren(image);
+    $('phase').textContent=moon.phaseName;
+    $('meta').textContent=moon.phase.toFixed(1)+'% illuminated · '+moon.time+' UTC';
+    $('moonIllum').textContent=moon.phase.toFixed(1)+'%';
+    $('moonAge').textContent=moon.age.toFixed(1)+' days';
+    $('moonDistance').textContent=Math.round(moon.distance).toLocaleString()+' km';
+    const appUrl='https://science.nasa.gov/specials/apps/dial-a-moon/?layout=expanded&orientation=north&time='+encodeURIComponent(moon.time);
+    status.innerHTML='Image and measurements from <a href="'+appUrl+'" target="_blank" rel="noopener noreferrer">NASA Dial-A-Moon</a> · Scientific Visualization Studio and Lunar Reconnaissance Orbiter data.';
+  }catch(error){
+    box.replaceChildren();
+    $('phase').textContent='NASA Moon image unavailable';
+    $('meta').textContent='The live NASA feed could not be reached';
+    status.innerHTML='No illustration has been substituted. Please try again, or <a href="https://science.nasa.gov/specials/apps/dial-a-moon/" target="_blank" rel="noopener noreferrer">open NASA Dial-A-Moon directly</a>.';
+    retry.hidden=false;
   }
-  const base='https://svs.gsfc.nasa.gov/vis/a000000/a00'+(Math.floor(id/100)*100)+'/a00'+id+'/';
-  const frame=Math.floor((lunar.now.getTime()-Date.UTC(year,0,1))/3600000)+1;
-  const image=new Image();
-  image.alt='The Moon today — NASA/GSFC Scientific Visualization Studio, based on Lunar Reconnaissance Orbiter data';
-  image.onload=()=>{box.innerHTML='';box.appendChild(image);};
-  image.onerror=()=>{fallback();$('moonSource').textContent='NASA Dial-A-Moon imagery could not be reached just now. The lunar phase above is calculated locally.'};
-  image.src=base+'frames/730x730_1x1_30p/moon.'+String(frame).padStart(4,'0')+'.jpg';
-  $('moonSource').innerHTML='Moon image: <a href="https://svs.gsfc.nasa.gov/'+id+'/" target="_blank" rel="noopener noreferrer">NASA / GSFC Scientific Visualization Studio</a>, using LRO data. Measurements load from NASA’s hourly series when available.';
-  fetch(base+'mooninfo_'+year+'.json').then(r=>{if(!r.ok)throw new Error('NASA data unavailable');return r.json()}).then(data=>{
-    const entry=Array.isArray(data)?data[frame-1]:null;
-    if(!entry)return;
-    const pick=pattern=>{for(const key of Object.keys(entry)){if(pattern.test(key))return Number.parseFloat(entry[key])}return NaN};
-    const phase=pick(/^phase/i),age=pick(/^age/i),distance=pick(/^dist/i);
-    if(Number.isFinite(phase)){
-      const percent=phase<=1?phase*100:phase;
-      $('moonIllum').textContent=percent.toFixed(1)+'%';
-      $('meta').textContent=percent.toFixed(1)+'% illuminated · NASA hourly lunar data';
-    }
-    if(Number.isFinite(age))$('moonAge').textContent=age.toFixed(1)+' days';
-    if(Number.isFinite(distance))$('moonDistance').textContent=Math.round(distance).toLocaleString()+' km';
-    $('moonSource').innerHTML='Live hourly measurements and image: <a href="https://svs.gsfc.nasa.gov/'+id+'/" target="_blank" rel="noopener noreferrer">NASA / GSFC Scientific Visualization Studio</a> · Lunar Reconnaissance Orbiter data.';
-  }).catch(()=>{});
 }
 function journal(){const now=new Date(),key=now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0')+'-'+String(now.getDate()).padStart(2,'0'),entry=$('entry');const all=read(JOURNAL_KEY,{});entry.value=all[key]||'';$('saved').textContent=entry.value?'Saved on this device':'Not saved yet';let timer;function save(){try{const latest=read(JOURNAL_KEY,{});latest[key]=entry.value;localStorage.setItem(JOURNAL_KEY,JSON.stringify(latest));$('saved').textContent='Saved locally · '+new Date().toLocaleTimeString([],{hour:'numeric',minute:'2-digit'})}catch{$('saved').textContent='Unable to save in this browser'}}$('save').addEventListener('click',save);entry.addEventListener('input',()=>{clearTimeout(timer);$('saved').textContent='Saving…';timer=setTimeout(save,500)});$('export-journal').addEventListener('click',()=>download({format:'ancient-rhythm-journal',version:1,exportedAt:new Date().toISOString(),entries:read(JOURNAL_KEY,{})},'ancient-rhythm-journal.json'))}
 function legacy(){const keys=['ancestral_moon_v89','ar_compass','ar_loc','ar_quest'];$('legacy-export').addEventListener('click',()=>{try{const b=downloadLegacyBackup(localStorage);$('legacy-status').textContent='Backup downloaded · '+Object.keys(b.keys).length+' of 4 known keys contained data.'}catch(e){$('legacy-status').textContent='Backup unavailable: '+e.message}});$('legacy-import').addEventListener('change',async e=>{const [file]=e.target.files||[];if(!file)return;try{const b=JSON.parse(await file.text());const result=importLegacyBackup(b,localStorage);$('legacy-status').textContent='Import complete: '+result.imported.length+' imported · '+result.merged.length+' merged · '+result.unchanged.length+' unchanged · '+result.conflicts.length+' conflicts. Existing entries were preserved.'}catch(error){$('legacy-status').textContent='Not imported: '+error.message}finally{e.target.value=''}})}
@@ -343,7 +398,7 @@ if(!isGitHubPagesOrigin){
   if(importLabel){importLabel.setAttribute('aria-disabled','true');importLabel.style.opacity='.45';importLabel.style.pointerEvents='none';}
   $('legacy-status').textContent='Preview-only: the original tracker backup and import controls are intentionally inactive here.';
 }
-const starRoot=$('stars'),fragment=document.createDocumentFragment();for(let i=0;i<190;i++){const s=document.createElement('i');s.style.left=(Math.random()*100)+'%';s.style.top=(Math.random()*100)+'%';s.style.setProperty('--size',(0.7+Math.random()*2.0)+'px');s.style.setProperty('--twinkle',(2.4+Math.random()*5.5)+'s');s.style.setProperty('--delay',(-Math.random()*7)+'s');s.style.setProperty('--dim',(0.12+Math.random()*0.35).toFixed(2));fragment.append(s)}starRoot.append(fragment);const lunar=daily();nasaMoon(lunar);journal();legacy();breathing();
+const starRoot=$('stars'),fragment=document.createDocumentFragment();for(let i=0;i<190;i++){const s=document.createElement('i');s.style.left=(Math.random()*100)+'%';s.style.top=(Math.random()*100)+'%';s.style.setProperty('--size',(0.7+Math.random()*2.0)+'px');s.style.setProperty('--twinkle',(2.4+Math.random()*5.5)+'s');s.style.setProperty('--delay',(-Math.random()*7)+'s');s.style.setProperty('--dim',(0.12+Math.random()*0.35).toFixed(2));fragment.append(s)}starRoot.append(fragment);daily();nasaMoon();$('moon-retry').addEventListener('click',nasaMoon);journal();legacy();breathing();
 </script>
 </body>
 </html>
