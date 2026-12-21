@@ -1,0 +1,33 @@
+name: Test sanctuary foundation
+
+on:
+  push:
+    branches:
+      - ancient-rhythm-sanctuary-foundation
+  pull_request:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install dependencies
+        run: npm install
+      - name: Run data and legacy package tests
+        run: npm test
+      - name: Check preserved scripts parse
+        run: node --check public/legacy/moon-engine.js && node --check public/legacy/cycle-module.js && node --check public/legacy/awaken-module.js && node --check public/legacy/share-module.js
+      - name: Build all pages and static assets
+        run: npm run build
+      - name: Verify built files
+        run: npm run verify:dist

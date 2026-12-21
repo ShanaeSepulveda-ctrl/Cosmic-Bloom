@@ -1,0 +1,456 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#020105">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./icons/ancient-rhythm-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Ancient Rhythm">
+<meta name="description" content="Ancient Rhythm — a personal sanctuary for exploring nature, cycles, sound, creativity, and the patterns of life.">
+<title>Ancient Rhythm — The Living Sanctuary</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Charm:wght@400;700&family=Cinzel:wght@400;500;600;700&family=Quicksand:wght@300;400;500;600;700&display=swap');
+:root{
+  color-scheme:dark;
+  font-family:'Quicksand',sans-serif;
+  color:#fdfbff;
+  background:#020105;
+  --space:#020105;
+  --gold:#e6ccff;
+  --glass:rgba(12,6,24,.78);
+  --blood:#ff3385;
+  --aura:#9d50bb;
+  --amethyst:#df80ff;
+  --retro:#ff6b6b;
+  --portal:#ffd700;
+  --moon-glow:#a8e6cf;
+  --zodiac:#99ccff;
+  --phase:#b388ff;
+  --ink:#fdfbff;
+  --muted:#c6b9d1;
+  --line:rgba(230,204,255,.2);
+  --cinzel:'Cinzel',Georgia,serif;
+  --charm:'Charm',cursive;
+  --body:'Quicksand',sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:88px}
+body{
+  margin:0;min-width:320px;overflow-x:hidden;
+  color:var(--ink);font-family:var(--body);
+  background:
+    radial-gradient(ellipse at 50% -10%,rgba(93,34,132,.34),transparent 42%),
+    radial-gradient(ellipse at 6% 42%,rgba(88,22,103,.2),transparent 34%),
+    radial-gradient(ellipse at 93% 72%,rgba(53,31,101,.18),transparent 36%),
+    var(--space);
+}
+body:before,body:after{content:"";position:fixed;inset:-18%;pointer-events:none;z-index:0;filter:blur(65px);opacity:.26}
+body:before{background:radial-gradient(ellipse at 28% 28%,rgba(157,80,187,.34),transparent 32%),radial-gradient(ellipse at 75% 65%,rgba(255,51,133,.12),transparent 25%)}
+body:after{background:radial-gradient(ellipse at 80% 18%,rgba(179,136,255,.18),transparent 26%);opacity:.18}
+a{color:inherit;text-decoration:none}
+button,textarea{font:inherit}
+#stars{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+#stars i{position:absolute;display:block;width:var(--size,2px);height:var(--size,2px);border-radius:50%;background:#fff;opacity:.25;box-shadow:0 0 5px 1px rgba(230,204,255,.8),0 0 12px rgba(223,128,255,.36);animation:starTwinkle var(--twinkle,4s) ease-in-out var(--delay,0s) infinite}
+@keyframes starTwinkle{0%,100%{opacity:var(--dim,.22);transform:scale(.7)}48%{opacity:1;transform:scale(1.45);box-shadow:0 0 7px 2px #fff,0 0 18px rgba(223,128,255,.9),0 0 30px rgba(157,80,187,.5)}}
+.shell{position:relative;z-index:1;width:min(1200px,calc(100% - 56px));margin:0 auto}
+header{min-height:88px;display:flex;align-items:center;justify-content:space-between;gap:22px;border-bottom:1px solid rgba(230,204,255,.13)}
+.brand{display:flex;align-items:center;gap:13px;min-width:max-content}
+.mark{width:42px;height:42px;color:var(--gold);filter:drop-shadow(0 0 9px rgba(223,128,255,.45))}
+.mark svg{width:100%;height:100%}
+.brand strong{display:block;font:600 12px var(--cinzel);letter-spacing:.16em;text-shadow:0 0 14px rgba(223,128,255,.25)}
+.brand small{display:block;margin-top:5px;font:9px var(--cinzel);letter-spacing:.17em;color:#c9b1e8}
+nav{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap}
+nav a,.header-link{font:10px var(--cinzel);letter-spacing:.06em;color:#e5d8f0;transition:.25s}
+nav a{padding:11px 14px;border:1px solid transparent;border-radius:99px}
+nav a:hover{color:#fff;border-color:rgba(230,204,255,.25);background:rgba(157,80,187,.14);text-shadow:0 0 12px var(--amethyst)}
+.header-actions{display:flex;align-items:center;gap:9px;flex-wrap:wrap}.header-link{padding:11px 16px;border:1px solid rgba(230,204,255,.4);border-radius:99px;color:var(--gold);white-space:nowrap;box-shadow:0 0 18px rgba(157,80,187,.13)}
+.header-link:hover{background:rgba(157,80,187,.2);box-shadow:0 0 24px rgba(223,128,255,.22)}
+.hero{min-height:620px;display:grid;grid-template-columns:1.06fr .94fr;gap:52px;align-items:center;padding:64px 5.5%;position:relative;isolation:isolate}
+.hero:before,.hero:after{content:"";position:absolute;pointer-events:none;border:1px solid rgba(230,204,255,.12);border-radius:50%;z-index:-1}
+.hero:before{width:490px;height:490px;right:1%;top:3%;box-shadow:0 0 55px rgba(157,80,187,.08),inset 0 0 50px rgba(157,80,187,.06)}
+.hero:after{width:370px;height:370px;right:6%;top:13%;border-color:rgba(255,51,133,.1)}
+.eyebrow{font:10px var(--cinzel);letter-spacing:.19em;color:#e4c8ff;margin:0 0 19px;text-shadow:0 0 12px rgba(223,128,255,.45)}
+.hero h1{font:500 clamp(40px,5vw,66px)/1.2 var(--cinzel);letter-spacing:-.035em;margin:0 0 22px;text-shadow:0 0 28px rgba(157,80,187,.25)}
+.hero h1 em,.practice h2 em{font:400 1.08em var(--charm);letter-spacing:0;color:#efcaff;text-shadow:0 0 20px rgba(223,128,255,.42)}
+.lede{max-width:550px;color:#e0d5e9;font-size:14px;line-height:1.95;font-weight:400}
+.actions{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-top:32px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:13px 21px;border:1px solid transparent;border-radius:99px;font:10px var(--cinzel);letter-spacing:.07em;cursor:pointer;transition:transform .25s,box-shadow .25s,background .25s}
+.btn:hover{transform:translateY(-2px)}
+.gold{background:linear-gradient(120deg,#f2d9ff,#d5a8ee 55%,#b987d3);color:#26132f;border-color:#f0d9ff;box-shadow:0 0 22px rgba(223,128,255,.28),inset 0 1px rgba(255,255,255,.65)}
+.gold:hover{box-shadow:0 0 30px rgba(223,128,255,.48)}
+.outline{background:rgba(157,80,187,.09);color:#eedcff;border-color:rgba(230,204,255,.52);box-shadow:inset 0 0 17px rgba(157,80,187,.09)}
+.outline:hover{background:rgba(157,80,187,.2);box-shadow:0 0 20px rgba(157,80,187,.2)}
+.text-link{font:11px var(--cinzel);color:#e2c9f4;border-bottom:1px solid rgba(230,204,255,.45);padding-bottom:5px}
+.moon-oracle{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;width:min(100%,440px);justify-self:center;padding:32px 28px 27px;text-align:center;border:1px solid rgba(230,204,255,.27);border-radius:44% 44% 38px 38px / 32% 32% 38px 38px;background:radial-gradient(ellipse at 50% 18%,rgba(102,57,132,.34),transparent 54%),linear-gradient(155deg,rgba(28,13,43,.85),rgba(8,4,19,.86));box-shadow:0 24px 70px rgba(0,0,0,.5),0 0 45px rgba(157,80,187,.17),inset 0 0 35px rgba(157,80,187,.1);overflow:hidden}
+.moon-oracle:before{content:"";position:absolute;inset:12px;border:1px solid rgba(230,204,255,.12);border-radius:inherit;pointer-events:none}
+.moon-oracle:after{content:"✧     ·     ✦     ·     ✧";position:absolute;top:17px;left:0;right:0;color:rgba(230,204,255,.65);font-size:12px;letter-spacing:.5em;pointer-events:none}
+.moon-top{display:flex;justify-content:center;gap:16px;align-items:center;flex-wrap:wrap;font:9px var(--cinzel);letter-spacing:.14em;color:#d8c6e6}
+.moon-top span:last-child{color:#d7f2e6}
+.moon-top i{display:inline-block;width:6px;height:6px;background:#a8e6cf;border-radius:50%;margin-right:6px;box-shadow:0 0 10px #a8e6cf}
+.moon-frame{position:relative;width:min(230px,66vw);aspect-ratio:1;margin:2px auto 0;display:grid;place-items:center}
+.moon-halo{position:absolute;inset:-22px;border-radius:50%;background:radial-gradient(circle,rgba(230,204,255,.18),rgba(157,80,187,.11) 48%,transparent 72%);filter:blur(5px)}
+.moon-ring{position:absolute;inset:-7px;border:1px solid rgba(230,204,255,.35);border-radius:50%;box-shadow:0 0 23px rgba(223,128,255,.16),inset 0 0 18px rgba(223,128,255,.1)}
+.moon-sphere{position:relative;width:100%;height:100%;border-radius:50%;overflow:hidden;background:#020105;box-shadow:0 0 50px rgba(223,128,255,.38),0 0 95px rgba(157,80,187,.21),inset -12px -10px 22px rgba(0,0,0,.45)}
+#nasaMoon{width:100%;height:100%;border-radius:50%;overflow:hidden}
+#nasaMoon img{display:block;width:100%;height:100%;object-fit:cover}
+.moon-image-status{max-width:300px;margin:0 auto;font-size:12px;line-height:1.7;color:#eadcf3;text-align:center}.moon-retry{margin:10px auto 0}
+.moon-details{width:100%;position:relative;z-index:1}
+.today{font:10px var(--cinzel);letter-spacing:.12em;color:#cbb0e3;margin:0 0 7px}.moon-kicker{font:9px var(--cinzel);letter-spacing:.18em;color:#c8a8e2;margin:0 0 7px}
+.phase{font:25px var(--cinzel);font-weight:400;margin:0 0 6px;color:#fff3ff;text-shadow:0 0 16px rgba(223,128,255,.35)}
+.meta{font-size:11px;color:#d2c4de;margin:0}
+.moon-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:18px 0 12px}
+.moon-stats div{padding:10px 5px;border:1px solid rgba(230,204,255,.15);border-radius:18px;background:rgba(255,255,255,.035)}
+.moon-stats span{display:block;font:8px var(--cinzel);letter-spacing:.07em;color:#c4b0d4;margin-bottom:6px}
+.moon-stats strong{display:block;font-size:12px;font-weight:600;color:#f4e5ff}
+.moon-source{font-size:9px;line-height:1.65;color:#bba9ca;margin:0 auto;max-width:340px}
+.moon-source a{color:#e4c8ff;text-decoration:underline;text-underline-offset:3px}
+.invitation{font:italic 15px/1.65 var(--charm);color:#eadcf3;margin:13px 0 0}
+.strip{display:flex;justify-content:center;align-items:center;gap:20px;padding:22px 8px;border-block:1px solid rgba(230,204,255,.16);color:#dbcbe8}
+.strip span{color:#efcaff;text-shadow:0 0 14px var(--amethyst)}
+.strip p{font:italic 18px var(--charm);text-align:center;margin:0}
+section.explore{padding:80px 0 92px}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:31px}
+.section-head h2,.journal-head h2{font:500 35px var(--cinzel);margin:0;color:#fff2ff;text-shadow:0 0 18px rgba(157,80,187,.2)}
+.section-note{font:italic 15px var(--charm);color:#cdbadd;margin:0}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{min-height:350px;display:flex;flex-direction:column;position:relative;overflow:hidden;border:1px solid rgba(230,204,255,.2);border-radius:30px;background:radial-gradient(ellipse at 50% 0%,rgba(157,80,187,.17),transparent 58%),linear-gradient(155deg,rgba(27,14,42,.9),rgba(10,5,20,.88));box-shadow:0 12px 38px rgba(0,0,0,.27),inset 0 1px rgba(255,255,255,.06);transition:transform .3s,border-color .3s,box-shadow .3s}
+.card:before{content:"";position:absolute;inset:8px;border:1px solid rgba(230,204,255,.08);border-radius:24px;pointer-events:none}
+.card:hover{transform:translateY(-5px);border-color:rgba(230,204,255,.52);box-shadow:0 18px 44px rgba(0,0,0,.38),0 0 30px rgba(157,80,187,.15)}
+.card-top{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:19px 21px 0}
+.glyph{font-size:23px;color:#efd8ff;text-shadow:0 0 17px rgba(223,128,255,.55)}
+.tag{font:8px var(--cinzel);letter-spacing:.07em;border:1px solid rgba(230,204,255,.24);border-radius:99px;padding:7px 10px;color:#cdbadd;background:rgba(157,80,187,.08)}
+.tag.live{color:#d7f2e6;border-color:rgba(168,230,207,.38);background:rgba(168,230,207,.07)}
+.art{height:128px;display:grid;place-items:center;position:relative;overflow:hidden;color:var(--gold)}
+.art:before{content:"";position:absolute;width:145px;height:105px;border-radius:50%;background:radial-gradient(circle,rgba(157,80,187,.28),transparent 70%);filter:blur(7px)}
+.flower{font-size:82px;line-height:1;text-shadow:0 0 25px rgba(223,128,255,.6),0 0 55px rgba(157,80,187,.5)}
+.orbit-art:after{content:"";position:absolute;width:140px;height:62px;border:1px solid rgba(230,204,255,.72);border-radius:50%;transform:rotate(-28deg);box-shadow:0 0 16px rgba(223,128,255,.16)}
+.cycle-art{font:49px var(--cinzel);gap:18px;display:flex}
+.cycle-art b{font-weight:400;color:#f2b3e6;text-shadow:0 0 14px var(--blood)}
+.waves{display:flex;align-items:center;gap:7px}
+.waves i{width:4px;border-radius:99px;background:linear-gradient(#f2d7ff,#9d50bb,#ff80b9);height:calc(18px + (var(--n)*15px));box-shadow:0 0 10px rgba(223,128,255,.5)}
+.leaf-art{font:80px var(--charm);color:#d9c4f4;transform:rotate(-25deg);text-shadow:0 0 18px rgba(223,128,255,.3)}
+.books{display:flex;align-items:end;gap:7px}
+.books i{display:block;width:33px;height:76px;border:1px solid rgba(230,204,255,.52);border-radius:7px 7px 2px 2px;background:linear-gradient(90deg,rgba(157,80,187,.25),rgba(230,204,255,.05));box-shadow:0 0 13px rgba(157,80,187,.12)}
+.books i:nth-child(2){height:96px;border-color:rgba(255,51,133,.45)}
+.page{width:88px;height:94px;border:1px solid rgba(230,204,255,.62);border-radius:8px 18px 18px 8px;padding:18px 12px;transform:rotate(-5deg);background:rgba(157,80,187,.1);box-shadow:0 0 22px rgba(157,80,187,.16)}
+.page i{display:block;height:1px;background:rgba(230,204,255,.55);margin:9px 0}
+.copy{padding:0 22px 22px;display:flex;flex-direction:column;align-items:flex-start;flex:1;position:relative;z-index:1}
+.kicker{font:8px var(--cinzel);letter-spacing:.11em;color:#d9b6f2;margin:0 0 9px}
+.copy h3{font:500 21px var(--cinzel);font-weight:500;margin:0 0 10px;color:#fff1ff}
+.copy p:not(.kicker){font-size:11px;line-height:1.8;color:#d1c4de;margin:0 0 17px}
+.card-link{font:9px var(--cinzel);letter-spacing:.06em;color:#efceff;margin-top:auto;text-shadow:0 0 12px rgba(223,128,255,.28)}
+.card-link.muted{color:#b5a3c4}
+.practice{display:grid;grid-template-columns:1fr 1fr;gap:35px;align-items:center;padding:43px 7%;border:1px solid rgba(230,204,255,.2);border-radius:42px;background:radial-gradient(ellipse at 78% 50%,rgba(157,80,187,.22),transparent 50%),linear-gradient(110deg,rgba(32,14,47,.9),rgba(12,6,24,.92));box-shadow:0 18px 50px rgba(0,0,0,.25),inset 0 1px rgba(255,255,255,.06)}
+.practice h2{font:500 37px/1.22 var(--cinzel);margin:0 0 12px;color:#fff1ff}
+.practice p:not(.eyebrow){font-size:12px;line-height:1.9;color:#d0c0dc;max-width:430px}
+.practice-controls{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:20px}
+.practice-controls small{font-size:10px;color:#bcaacb}
+.breath{height:205px;display:grid;place-items:center;position:relative}
+.breath:before,.breath:after{content:"";position:absolute;border:1px solid rgba(230,204,255,.15);border-radius:50%;width:174px;height:174px}
+.breath:after{width:132px;height:132px;border-color:rgba(255,51,133,.17)}
+.breath-core{width:96px;height:96px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,rgba(242,217,255,.75),rgba(157,80,187,.4) 60%,rgba(30,13,42,.8));border:1px solid rgba(230,204,255,.65);box-shadow:0 0 45px rgba(223,128,255,.32),inset 0 0 22px rgba(255,255,255,.14);font:italic 16px var(--charm);color:#fff}
+.breath.on .breath-core{animation:breathe 8s ease-in-out infinite}
+@keyframes breathe{0%,100%{transform:scale(.78)}50%{transform:scale(1.18)}}
+.journal{display:grid;grid-template-columns:.8fr 1.2fr;gap:50px;padding:82px 7%}
+.journal-head h2{font-size:33px}
+.journal-head p:last-child,.data-copy p:last-child{font-size:12px;line-height:1.9;color:#c2b2cf}
+.editor{padding:23px;border:1px solid rgba(230,204,255,.2);border-radius:30px;background:linear-gradient(145deg,rgba(27,14,42,.84),rgba(8,4,17,.85));box-shadow:0 18px 40px rgba(0,0,0,.22)}
+.editor label{display:flex;justify-content:space-between;gap:10px;font:9px var(--cinzel);letter-spacing:.08em;color:#e6ccff;margin-bottom:13px}
+.editor label span{font:10px var(--body);color:#bcaacb}
+textarea{width:100%;min-height:135px;resize:vertical;padding:16px 17px;background:rgba(2,1,5,.57);border:1px solid rgba(230,204,255,.18);border-radius:20px;color:var(--ink);font:16px/1.7 var(--charm);outline:none}
+textarea:focus{border-color:rgba(230,204,255,.7);box-shadow:0 0 17px rgba(157,80,187,.16)}
+.editor-actions{display:flex;gap:9px;margin-top:14px;flex-wrap:wrap}
+.data{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;border-block:1px solid rgba(230,204,255,.17);padding:33px 7%}
+.data-copy h2{font:500 27px var(--cinzel);margin:0;color:#fff2ff}
+.data-tools{display:flex;gap:9px;flex-wrap:wrap}
+.data-tools p{width:100%;font:10px/1.75 var(--body);color:#bba9c9;margin:0}
+.file-label{cursor:pointer}
+.about{display:grid;grid-template-columns:48px 1fr;gap:16px;padding:76px 13%;align-items:start}
+.about-mark{font-size:39px;color:#efceff;text-shadow:0 0 22px rgba(223,128,255,.62)}
+.quote{font:italic 25px/1.5 var(--charm);margin:0 0 10px;color:#f0e3fa}
+.about small{font-size:11px;line-height:1.7;color:#bfaecc}
+footer{min-height:78px;border-top:1px solid rgba(230,204,255,.15);display:flex;justify-content:space-between;align-items:center;gap:18px}
+footer strong{font:10px var(--cinzel);letter-spacing:.15em;color:#e6ccff}
+footer span,footer a{font:9px var(--cinzel);color:#bca9ca}
+button:focus-visible,a:focus-visible,.file-label:focus-visible{outline:2px solid #e6ccff;outline-offset:4px}
+button:disabled{opacity:.4;cursor:not-allowed;transform:none}
+@media(max-width:900px){
+  .shell{width:calc(100% - 38px)}
+  nav{gap:2px}
+  nav a{padding:10px 9px;font-size:9px}
+  .hero{padding:56px 2%;gap:28px}
+  .grid{grid-template-columns:repeat(2,1fr)}
+  .journal{padding:68px 2%;gap:28px}
+  .data{padding:30px 2%;gap:25px}
+}
+@media(max-width:650px){
+  .shell{width:calc(100% - 28px)}
+  header{min-height:0;flex-wrap:wrap;padding:14px 0 11px;gap:12px}
+  .mark{width:35px;height:35px}
+  .brand strong{font-size:10px}
+  .brand small{font-size:8px}
+  .header-link{margin-left:auto;font-size:8px;padding:9px 12px}
+  nav{order:3;width:100%;justify-content:space-between;border-top:1px solid rgba(230,204,255,.12);padding-top:8px}
+  nav a{font-size:8px;padding:9px 7px}
+  .hero{display:flex;flex-direction:column;align-items:stretch;padding:48px 1% 42px;gap:34px;min-height:0}
+  .hero h1{font-size:clamp(37px,10vw,48px)}
+  .lede{font-size:12px}
+  .moon-oracle{width:min(100%,410px);padding:33px 21px 23px}
+  .moon-frame{width:205px}
+  .strip{gap:10px;padding:17px 2px}
+  .strip p{font-size:15px}
+  .explore{padding:62px 0!important}
+  .section-head{display:block}
+  .section-head h2{font-size:28px}
+  .section-note{margin-top:9px}
+  .grid{grid-template-columns:1fr;gap:15px}
+  .card{min-height:325px}
+  .practice{grid-template-columns:1fr;padding:31px 21px;gap:8px;border-radius:30px}
+  .practice h2{font-size:31px}
+  .breath{height:170px}
+  .journal{grid-template-columns:1fr;padding:62px 1%;gap:22px}
+  .journal-head h2{font-size:28px}
+  .data{grid-template-columns:1fr;padding:27px 1%;gap:16px}
+  .data-tools .btn{flex:1}
+  .about{grid-template-columns:30px 1fr;padding:56px 3%;gap:10px}
+  .quote{font-size:21px}
+  footer{padding:17px 1%;align-items:flex-start;flex-direction:column;gap:8px}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
+}
+
+/* Readability and interaction refinements */
+:root{font-size:16px}
+body{font-size:15px}
+.lede{font-size:15px;line-height:1.9;color:#f0e8f5}
+.eyebrow{font-size:11px;color:#ecd6ff}
+.brand strong{font-size:13px}
+.brand small{font-size:10px;color:#ddc9ec}
+nav a{font-size:11px;min-height:44px;display:inline-flex;align-items:center}
+.header-link{font-size:11px;min-height:44px;display:inline-flex;align-items:center}
+.btn{font-size:11px;min-height:44px;padding:12px 20px}
+.text-link{font-size:12px}
+.moon-top{font-size:10px}
+.moon-kicker{font-size:10px;color:#e0c9f3}
+.phase{font-size:26px}
+.meta{font-size:13px;color:#e4d8ed;line-height:1.55}
+.moon-stats span{font-size:10px;color:#d7c9e3}
+.moon-stats strong{font-size:14px}
+.moon-source{font-size:11px;line-height:1.75;color:#d8cbe3;max-width:360px}
+.moon-source a{color:#f2dfff;text-decoration-thickness:1px}
+.invitation{font-size:16px;line-height:1.65}
+.tag{font-size:9px}
+.kicker{font-size:10px;color:#e4c8f5}
+.copy h3{font-size:22px}
+.copy p:not(.kicker){font-size:14px;line-height:1.8;color:#e4d9eb}
+.card-link{font-size:11px}
+.section-note{font-size:16px;color:#e0d0eb}
+.practice p:not(.eyebrow){font-size:14px;line-height:1.85;color:#e1d6e9}
+.practice-controls small{font-size:12px;color:#d3c4df}
+.journal-head p:last-child,.data-copy p:last-child{font-size:14px;line-height:1.85;color:#e0d5e8}
+.editor label{font-size:10px}
+.editor label span{font-size:12px;color:#d5c6e1}
+textarea{font-size:17px;line-height:1.7}
+.data-copy h2{font-size:28px}
+.data-tools p{font-size:12px;line-height:1.8;color:#d7c9e3}
+.about small{font-size:12px;line-height:1.8;color:#d6c9e0}
+.quote{font-size:26px}
+footer strong{font-size:11px}
+footer span,footer a{font-size:10px;color:#d2c3df}
+#moon-retry{margin:4px auto 0}
+.moon-image-status{font-size:13px}
+button:focus-visible,a:focus-visible,.file-label:focus-visible{outline:3px solid #f1dfff;outline-offset:4px}
+@media(max-width:650px){
+  nav{gap:2px}
+  nav a{font-size:10px;padding:9px 7px}
+  .header-link{font-size:10px}
+  .lede{font-size:14px}
+  .copy p:not(.kicker){font-size:14px}
+  .practice p:not(.eyebrow){font-size:14px}
+  .journal-head p:last-child,.data-copy p:last-child{font-size:14px}
+  .quote{font-size:22px}
+}
+
+.header-actions .install-link{font-family:var(--cinzel);font-size:10px;background:rgba(157,80,187,.22);color:#f4e7ff;cursor:pointer}
+.install-dialog{width:min(540px,calc(100% - 28px));max-width:none;max-height:min(82vh,760px);overflow:auto;padding:clamp(22px,5vw,32px);border:1px solid rgba(230,204,255,.42);border-radius:30px;background:radial-gradient(ellipse at 50% 0%,rgba(157,80,187,.3),transparent 55%),#0e071a;color:#fdfbff;box-shadow:0 20px 90px rgba(0,0,0,.72),0 0 48px rgba(157,80,187,.22)}
+.install-dialog::backdrop{background:rgba(2,1,5,.82);backdrop-filter:blur(8px)}
+.install-dialog-head{display:flex;justify-content:space-between;gap:14px;align-items:center}
+.install-dialog-head .eyebrow{margin:0;font-size:10px}
+.install-close{width:42px;height:42px;flex:0 0 42px;border:1px solid rgba(230,204,255,.32);border-radius:50%;background:rgba(157,80,187,.14);color:#fff;font:26px/1 var(--body);cursor:pointer}
+.install-dialog h2{font:500 clamp(23px,4vw,30px)/1.3 var(--cinzel);margin:14px 0 17px;color:#fff1ff}
+.install-copy{font-size:14px;line-height:1.75;color:#e6d9ee}
+.install-dialog ol{padding-left:23px;color:#f1e7f7;font-size:14px;line-height:1.8}
+.install-dialog li{padding:4px 0 4px 3px}
+.install-dialog strong{color:#f1d8ff}
+.install-privacy{margin:22px 0 0;padding:15px 16px;border:1px solid rgba(230,204,255,.18);border-radius:17px;background:rgba(2,1,5,.42);font-size:12px;line-height:1.75;color:#d3c3df}
+@media(max-width:650px){
+ .header-actions{margin-left:auto;gap:6px}
+ .header-actions .header-link{font-size:9px;min-height:42px;padding:9px 11px}
+}
+</style>
+</head>
+<body>
+<div class="stars" id="stars" aria-hidden="true"></div>
+<div class="shell">
+<header>
+<a class="brand" href="./sanctuary.html" aria-label="Ancient Rhythm home"><span class="mark" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="20" stroke="currentColor" stroke-opacity=".35"/><circle cx="24" cy="24" r="12" stroke="currentColor" stroke-opacity=".65"/><path d="M24 5.5c5.2 6.2 5.2 12.4 0 18.5-5.2-6.1-5.2-12.3 0-18.5Z" fill="currentColor"/><path d="M42.5 24c-6.2 5.2-12.4 5.2-18.5 0 6.1-5.2 12.3-5.2 18.5 0Z" fill="currentColor" fill-opacity=".7"/><path d="M24 42.5c-5.2-6.2-5.2-12.4 0-18.5 5.2 6.1 5.2 12.3 0 18.5Z" fill="currentColor"/><path d="M5.5 24c6.2-5.2 12.4-5.2 18.5 0-6.1 5.2-12.3 5.2-18.5 0Z" fill="currentColor" fill-opacity=".7"/><circle cx="24" cy="24" r="3" fill="#e9d7a7"/></svg></span><span><strong>ANCIENT RHYTHM</strong><small>THE LIVING SANCTUARY</small></span></a>
+<nav aria-label="Main navigation"><a href="#today">Today</a><a href="./legacy/index.html">Sky &amp; Cycles</a><a href="#explore">Explore</a><a href="#journal">My journal</a><a href="#about">About</a></nav>
+<div class="header-actions"><button class="header-link install-link" id="install-app" type="button">Install for phone</button></div>
+</header>
+<main>
+<section class="hero" id="today">
+<div><p class="eyebrow">✧ &nbsp; A SPACE TO NOTICE, LEARN &amp; CREATE</p><h1>Remember the rhythms.<br><em>Reconnect with life.</em></h1><p class="lede">A personal sanctuary for exploring the living patterns around us and within us — through nature, astronomy, sound, reflection, and imagination.</p><div class="actions"><a class="btn gold" href="#explore">Begin exploring ↗</a><a class="text-link" href="#journal">Take a moment to reflect</a></div></div>
+<aside class="moon-oracle" aria-label="Today's NASA lunar observatory">
+  <div class="moon-top"><span>✧ NASA / GSFC</span><span><i></i>LUNAR OBSERVATORY</span></div>
+  <div class="moon-frame">
+    <div class="moon-halo"></div><div class="moon-ring"></div>
+    <div class="moon-sphere"><div id="nasaMoon" aria-label="NASA Dial-A-Moon image loading"></div></div>
+  </div>
+  <div class="moon-details">
+    <p class="today" id="date">TODAY</p>
+    <p class="moon-kicker">THE MOON, AS SHE IS TODAY</p>
+    <p class="phase" id="phase">Finding today's Moon…</p>
+    <p class="meta" id="meta">Loading lunar data…</p>
+    <div class="moon-stats" aria-label="Lunar measurements">
+      <div><span>ILLUMINATED</span><strong id="moonIllum">—</strong></div>
+      <div><span>MOON AGE</span><strong id="moonAge">—</strong></div>
+      <div><span>DISTANCE</span><strong id="moonDistance">—</strong></div>
+    </div>
+    <p class="moon-source" id="moonSource" role="status" aria-live="polite">Connecting to NASA Dial-A-Moon…</p>
+    <button class="btn outline moon-retry" id="moon-retry" type="button" hidden>Try NASA again</button>
+    <p class="invitation" id="invitation">Pause for a moment. Notice what is changing around you, and what is asking for your attention.</p>
+  </div>
+</aside>
+<div class="orbit"></div><div class="orbit two"></div>
+</section>
+<div class="strip"><span>✧</span><p>Not a destination to reach. A relationship with life to keep discovering.</p><span>✧</span></div>
+<section class="explore" id="explore"><div class="section-head"><div><p class="eyebrow">THE WORLD WITHIN &amp; AROUND YOU</p><h2>Explore the sanctuary</h2></div><p class="section-note">Follow your curiosity. Move at your own pace.</p></div>
+<div class="grid">
+<a class="card" href="./legacy/index.html"><div class="card-top"><span class="glyph">☾</span><span class="tag live">ORIGINAL TOOLS · PRESERVED</span></div><div class="art cycle-art"><span>☾</span><i>✧</i><b>☽</b></div><div class="copy"><p class="kicker">MOON · SEASONS · PERSONAL CYCLES</p><h3>Sky &amp; Cycles</h3><p>Open the preserved lunar calendar, Moon Flow tracker, cycle companion, Celestial Timeline, personal history, and Wisdom Library.</p><span class="card-link">Enter Sky &amp; Cycles ↗</span></div></a>
+<article class="card"><div class="card-top"><span class="glyph">♫</span><span class="tag">GROWING NEXT</span></div><div class="art waves"><i style="--n:1"></i><i style="--n:2"></i><i style="--n:3"></i><i style="--n:4"></i><i style="--n:3"></i><i style="--n:2"></i><i style="--n:1"></i></div><div class="copy"><p class="kicker">SOUND · STILLNESS · RESONANCE</p><h3>Resonance Studio</h3><p>A future listening space for flowing water, wind, organic textures, and gentle sound experiments.</p><span class="card-link muted">Being woven into the sanctuary</span></div></article>
+<article class="card"><div class="card-top"><span class="glyph">❋</span><span class="tag">GROWING NEXT</span></div><div class="art"><span class="leaf-art">❧</span></div><div class="copy"><p class="kicker">NATURE · BODY · SEASONS</p><h3>Earth &amp; Inner Rhythms</h3><p>Rediscover the ordinary wonder of the natural world and make room for mindful, embodied practices.</p><span class="card-link muted">Being woven into the sanctuary</span></div></article>
+<article class="card"><div class="card-top"><span class="glyph">⌘</span><span class="tag">GROWING NEXT</span></div><div class="art books"><i></i><i></i><i></i></div><div class="copy"><p class="kicker">SCIENCE · HISTORY · PHILOSOPHY</p><h3>The Wisdom Archive</h3><p>A learning library that distinguishes evidence, historical sources, theory, symbolism, and personal meaning.</p><span class="card-link muted">Being woven into the sanctuary</span></div></article>
+<a class="card" href="#journal"><div class="card-top"><span class="glyph">✎</span><span class="tag live">PRIVATE TO THIS BROWSER</span></div><div class="art"><div class="page"><i></i><i></i><i></i></div></div><div class="copy"><p class="kicker">NOTICE · RECORD · REFLECT</p><h3>My Journal</h3><p>Capture a thought, a moment, or a pattern you're beginning to notice. Your entry stays in this browser.</p><span class="card-link">Open your journal ↗</span></div></a>
+</div></section>
+<section class="practice"><div><p class="eyebrow">A MOMENT TO RETURN</p><h2>Let the moment<br><em>be enough.</em></h2><p>A simple breathing rhythm. No goal to achieve and no perfect way to do it. Follow the circle only for as long as it feels comfortable.</p><div class="practice-controls"><button class="btn outline" id="breath-toggle" type="button">Begin a quiet moment</button><small id="breath-status" aria-live="polite">Four counts in · four counts out</small></div></div><div class="breath" id="breath"><div class="breath-core" id="breath-label">Breathe</div></div></section>
+<section class="journal" id="journal"><div class="journal-head"><p class="eyebrow">A PAGE OF YOUR OWN</p><h2>What are you noticing?</h2><p>This little space belongs to you. Write a few words or leave it blank. Your entry is saved in this browser only.</p></div><div class="editor"><label for="entry">TODAY'S REFLECTION <span id="saved" aria-live="polite">Not saved yet</span></label><textarea id="entry" maxlength="12000" placeholder="What feels alive in your awareness today? What would you like to remember?"></textarea><div class="editor-actions"><button class="btn gold" id="save" type="button">Save reflection</button><button class="btn outline" id="export-journal" type="button">Export my journal</button></div></div></section>
+<section class="data"><div class="data-copy"><p class="eyebrow">CARE FOR WHAT YOU HAVE GATHERED</p><h2>Your history stays yours.</h2><p><span id="data-origin-copy">When this page is published beside the original Ancient Rhythm on the same GitHub Pages site, it can access the four identified tracker storage keys in your browser. Backup and import happen locally; nothing is uploaded by these tools.</span></p></div><div class="data-tools"><button class="btn outline" id="legacy-export" type="button">Back up original tracker data</button><label class="btn outline file-label" for="legacy-import">Import a previous backup</label><input id="legacy-import" type="file" accept="application/json,.json" hidden><p id="legacy-status" role="status">Backup includes the four identified Ancient Rhythm tracker keys.</p></div></section>
+<section class="about" id="about"><span class="about-mark">✧</span><div><p class="eyebrow">THE ANCIENT RHYTHM PRINCIPLE</p><p class="quote">Come as you are. Explore what draws your curiosity. Follow the rhythms that help you feel more connected to life.</p><small>Science and symbolism can sit side by side when we are clear about which is which. Wonder does not require certainty.</small></div></section>
+</main>
+<footer><strong>ANCIENT RHYTHM</strong><span>Remember the rhythms · Explore the patterns · Reconnect with the living world</span></footer>
+<dialog class="install-dialog" id="install-dialog" aria-labelledby="install-title">
+  <div class="install-dialog-head"><p class="eyebrow">✧ TAKE ANCIENT RHYTHM WITH YOU</p><button class="install-close" id="install-close" type="button" aria-label="Close installation instructions">×</button></div>
+  <h2 id="install-title">Add your sanctuary to your phone</h2>
+  <section data-install-platform="apple" hidden>
+    <p class="install-copy">On iPhone or iPad, open this page in <strong>Safari</strong> first.</p>
+    <ol><li>Tap the <strong>Share</strong> button.</li><li>Choose <strong>Add to Home Screen</strong>.</li><li>Turn on <strong>Open as Web App</strong> when the option appears.</li><li>Tap <strong>Add</strong>. Ancient Rhythm will appear as an icon on your Home Screen.</li></ol>
+  </section>
+  <section data-install-platform="android" hidden>
+    <p class="install-copy">In Chrome on Android:</p>
+    <ol><li>Tap the three-dot menu beside the address bar.</li><li>Choose <strong>Install app</strong> or <strong>Add to Home screen</strong>.</li><li>Confirm <strong>Install</strong> or <strong>Add</strong>.</li></ol>
+  </section>
+  <section data-install-platform="other" hidden>
+    <p class="install-copy">Open Ancient Rhythm in a browser that supports installing web apps.</p>
+    <ol><li>Open the browser menu.</li><li>Look for <strong>Install app</strong> or <strong>Add to Home screen</strong>.</li><li>Follow the on-screen confirmation.</li></ol>
+    <p class="install-copy">Installation options vary by browser and device.</p>
+  </section>
+  <p class="install-privacy">Your journal and tracker records are saved in this browser on this device. They are not automatically synchronized to other devices. Export a backup before clearing browser data or changing phones. NASA imagery and live astronomy features need an internet connection.</p>
+</dialog>
+</div>
+<script type="module">
+import { downloadLegacyBackup, importLegacyBackup } from './src/data/legacy-storage.js';
+import { fetchNasaMoon, nasaAnnualMoonFrame } from './src/data/nasa-moon.js';
+import { initPwaInstall } from './src/pwa-install.js';
+const JOURNAL_KEY='ar_sanctuary_journal_v1';
+const $=id=>document.getElementById(id);
+function read(key,fallback){try{const value=localStorage.getItem(key);return value===null?fallback:JSON.parse(value)}catch{return fallback}}
+function download(data,name){const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=name;a.hidden=true;document.body.append(a);a.click();a.remove();URL.revokeObjectURL(url)}
+function daily(){
+  const now=new Date();
+  $('date').textContent=now.toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric',year:'numeric'}).toUpperCase();
+  $('phase').textContent='Connecting to NASA…';
+  $('meta').textContent='Loading the current lunar phase';
+  $('moonIllum').textContent='—';
+  $('moonAge').textContent='—';
+  $('moonDistance').textContent='—';
+  const prompts=[
+    'Pause for a moment. Notice what is changing around you, and what is asking for your attention.',
+    'Find one small living thing nearby. What does it need in order to thrive?',
+    'Listen for a sound you usually overlook. Let yourself follow it for a few breaths.',
+    'Notice where you are holding effort. Is there anything you can soften, even slightly?',
+    'Look toward the sky. What can you observe directly, before adding a story to it?',
+    'Name something you are learning to make room for. What would patience look like today?',
+    'Step outside if you can. Notice the temperature, the light, and the texture of the air.'
+  ];
+  const doy=Math.floor((Date.UTC(now.getFullYear(),now.getMonth(),now.getDate())-Date.UTC(now.getFullYear(),0,0))/86400000);
+  $('invitation').textContent=prompts[doy%prompts.length];
+}
+async function nasaMoon(){
+  const box=$('nasaMoon'),status=$('moonSource'),retry=$('moon-retry');
+  box.replaceChildren();
+  retry.hidden=true;
+  $('phase').textContent='Connecting to NASA…';
+  $('meta').textContent='Requesting the latest lunar data';
+  $('moonIllum').textContent='—';
+  $('moonAge').textContent='—';
+  $('moonDistance').textContent='—';
+  status.textContent='Loading the real lunar image and measurements from NASA…';
+  try{
+    const moon=await fetchNasaMoon();
+    const image=new Image();
+    image.alt=moon.imageAlt;
+    image.decoding='async';
+    const loaded=new Promise((resolve,reject)=>{
+      image.addEventListener('load',resolve,{once:true});
+      image.addEventListener('error',()=>{
+        const annualFrame=nasaAnnualMoonFrame();
+        if(annualFrame&&!image.dataset.annualFallback){
+          image.dataset.annualFallback='used';
+          image.src=annualFrame.imageUrl;
+          return;
+        }
+        reject(new Error('NASA image could not be displayed.'));
+      });
+    });
+    image.src=moon.imageUrl;
+    await loaded;
+    box.replaceChildren(image);
+    $('phase').textContent=moon.phaseName;
+    $('meta').textContent=moon.phase.toFixed(1)+'% illuminated · '+moon.time+' UTC';
+    $('moonIllum').textContent=moon.phase.toFixed(1)+'%';
+    $('moonAge').textContent=moon.age.toFixed(1)+' days';
+    $('moonDistance').textContent=Math.round(moon.distance).toLocaleString()+' km';
+    const appUrl=moon.visualizationUrl||'https://science.nasa.gov/specials/apps/dial-a-moon/';
+    const measurementNote=moon.measurementsAreApproximate
+      ? ' Lunar measurements are calculated locally because NASA’s live data request was unavailable.'
+      : ' Live lunar measurements are from NASA.';
+    status.innerHTML='Image from <a href="'+appUrl+'" target="_blank" rel="noopener noreferrer">NASA / GSFC Scientific Visualization Studio</a> · Lunar Reconnaissance Orbiter data.'+measurementNote;
+  }catch(error){
+    box.replaceChildren();
+    $('phase').textContent='NASA Moon image unavailable';
+    $('meta').textContent='The live NASA feed could not be reached';
+    status.innerHTML='No illustration has been substituted. Please try again, or <a href="https://science.nasa.gov/specials/apps/dial-a-moon/" target="_blank" rel="noopener noreferrer">open NASA Dial-A-Moon directly</a>.';
+    retry.hidden=false;
+  }
+}
+function journal(){const now=new Date(),key=now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0')+'-'+String(now.getDate()).padStart(2,'0'),entry=$('entry');const all=read(JOURNAL_KEY,{});entry.value=all[key]||'';$('saved').textContent=entry.value?'Saved on this device':'Not saved yet';let timer;function save(){try{const latest=read(JOURNAL_KEY,{});latest[key]=entry.value;localStorage.setItem(JOURNAL_KEY,JSON.stringify(latest));$('saved').textContent='Saved locally · '+new Date().toLocaleTimeString([],{hour:'numeric',minute:'2-digit'})}catch{$('saved').textContent='Unable to save in this browser'}}$('save').addEventListener('click',save);entry.addEventListener('input',()=>{clearTimeout(timer);$('saved').textContent='Saving…';timer=setTimeout(save,500)});$('export-journal').addEventListener('click',()=>download({format:'ancient-rhythm-journal',version:1,exportedAt:new Date().toISOString(),entries:read(JOURNAL_KEY,{})},'ancient-rhythm-journal.json'))}
+function legacy(){const keys=['ancestral_moon_v89','ar_compass','ar_loc','ar_quest'];$('legacy-export').addEventListener('click',()=>{try{const b=downloadLegacyBackup(localStorage);$('legacy-status').textContent='Backup downloaded · '+Object.keys(b.keys).length+' of 4 known keys contained data.'}catch(e){$('legacy-status').textContent='Backup unavailable: '+e.message}});$('legacy-import').addEventListener('change',async e=>{const [file]=e.target.files||[];if(!file)return;try{const b=JSON.parse(await file.text());const result=importLegacyBackup(b,localStorage);$('legacy-status').textContent='Import complete: '+result.imported.length+' imported · '+result.merged.length+' merged · '+result.unchanged.length+' unchanged · '+result.conflicts.length+' conflicts. Existing entries were preserved.'}catch(error){$('legacy-status').textContent='Not imported: '+error.message}finally{e.target.value=''}})}
+function breathing(){let on=false,inhale=true,timer=0;const stage=$('breath'),button=$('breath-toggle'),label=$('breath-label');function stop(){on=false;clearInterval(timer);stage.classList.remove('on');button.textContent='Begin a quiet moment';label.textContent='Breathe';$('breath-status').textContent='Four counts in · four counts out'}button.addEventListener('click',()=>{if(on){stop();return}on=true;inhale=true;stage.classList.add('on');button.textContent='End this moment';label.textContent='Inhale';$('breath-status').textContent='Breathe gently; skip the holds if they do not feel comfortable.';timer=setInterval(()=>{inhale=!inhale;label.textContent=inhale?'Inhale':'Exhale'},4000)})}
+const isGitHubPagesOrigin=location.hostname==='shanaesepulveda-ctrl.github.io';
+if(!isGitHubPagesOrigin){
+  $('data-origin-copy').textContent='Preview mode: this journal is stored separately in the preview browser. It cannot see or change entries saved by your live Ancient Rhythm site. Original tracker backup and import will activate when this page is published on your GitHub Pages address.';
+  $('legacy-export').disabled=true;
+  $('legacy-import').disabled=true;
+  const importLabel=document.querySelector('label[for="legacy-import"]');
+  if(importLabel){importLabel.setAttribute('aria-disabled','true');importLabel.style.opacity='.45';importLabel.style.pointerEvents='none';}
+  $('legacy-status').textContent='Preview-only: the original tracker backup and import controls are intentionally inactive here.';
+}
+const starRoot=$('stars'),fragment=document.createDocumentFragment();for(let i=0;i<190;i++){const s=document.createElement('i');s.style.left=(Math.random()*100)+'%';s.style.top=(Math.random()*100)+'%';s.style.setProperty('--size',(0.7+Math.random()*2.0)+'px');s.style.setProperty('--twinkle',(2.4+Math.random()*5.5)+'s');s.style.setProperty('--delay',(-Math.random()*7)+'s');s.style.setProperty('--dim',(0.12+Math.random()*0.35).toFixed(2));fragment.append(s)}starRoot.append(fragment);daily();nasaMoon();$('moon-retry').addEventListener('click',nasaMoon);journal();legacy();breathing();initPwaInstall();
+</script>
+</body>
+</html>

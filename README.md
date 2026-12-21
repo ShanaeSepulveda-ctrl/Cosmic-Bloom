@@ -1,65 +1,60 @@
-# COSMIC BLOOM — The Living Geometry Engine (v0.3)
+# Ancient Rhythm — The Living Sanctuary
 
-A generative artwork combining a small sample of Gaia DR4 stellar catalogue measurements with procedural mathematical geometry and optional local sound analysis.
+**Remember the rhythms. Explore the patterns. Reconnect with the living world.**
 
-## What's new in v0.3
+Ancient Rhythm is a responsive, installable web sanctuary for exploring nature, astronomy, cycles, sound, creativity, reflection, and the patterns of life.
 
-- Three live geometry modes: Sacred Bloom, Spiral System, and Wave Interference.
-- New depth control for subtle parallax in the decorative background field.
-- Expanded geometry engine with distinct mathematical constructions.
-- Cleaner controls and more explicit scientific labels.
+The site opens directly into the Ancient Rhythm sanctuary. The former Cosmic Bloom generative-art page has been retired and is no longer part of the visitor experience.
 
-## Scientific integrity
+## What's included
 
-- Gaia positions are plotted in an equirectangular sky projection using catalogue right ascension and declination. This is not a 3D map.
-- The archive query requests up to 1,800 bright sources. It is not a statistically complete or uniform all-sky sample.
-- BP-RP is a measured colour index mapped to an artistic hue palette, not calibrated stellar colour.
-- Proper-motion ticks are exaggerated direction cues, not physical displacements over a specified time.
-- Decorative background points and all geometry are procedural art, not astronomical measurements.
-- The wave-interference mode is an artistic wave model, not a visualization of quantum states. No claim is made that sacred geometry is a law of quantum physics.
-- Microphone input is analyzed locally in the browser and is not recorded or uploaded by this application.
+- A responsive sanctuary landing page with a daily reflection and lunar observatory.
+- NASA lunar imagery and measurements, with clearly labelled fallback information when live data is unavailable.
+- Preserved Ancient Rhythm tools under **Sky & Cycles**, including the lunar calendar, Moon Flow tracker, cycle companion, Celestial Timeline, personal history, and Wisdom Library.
+- A breathing pause that can be stopped at any time.
+- A private, browser-local journal with JSON export.
+- Backup and careful import tools for the four identified legacy Ancient Rhythm storage keys.
+- An installable Progressive Web App (PWA) with an Ancient Rhythm home-screen icon and an offline shell.
 
-## Data source
+## Privacy and data
 
-ESA Gaia Archive: https://gea.esac.esa.int/archive/documentation/GDR4/
+Journal entries and tracker information are stored locally in the browser. They are not automatically uploaded or synchronized between devices. Export a backup before clearing browser data or changing phones. The offline shell does not cache personal journal or tracker data.
 
-TAP endpoint: `https://gea.esac.esa.int/tap-server/tap/sync`
+Live NASA imagery and astronomy information require an internet connection. Where an approximate fallback is used, the page labels it as approximate rather than presenting it as live data.
 
-Table: `gaiadr4.gaia_source`
+## Install on a phone
 
-The ADQL query and field mapping live in `src/data/gaia.js`.
+- **iPhone or iPad:** open the site in Safari, tap Share, choose Add to Home Screen, enable Open as Web App if offered, then tap Add.
+- **Android:** open the site in Chrome, open the browser menu, and choose Install app or Add to Home screen.
+
+Ancient Rhythm is a Progressive Web App, not a native App Store or Google Play application. Its hosted URL is public; purchase of a guide or download does not by itself create private access controls.
 
 ## Run locally
 
 Requirements: Node.js 20.19+ or 22.12+.
 
-```bash
+```sh
 npm install
 npm run dev
 ```
 
-Open the local URL printed by Vite. For a production build:
+For a production build:
 
-```bash
+```sh
 npm run build
-npm run preview
+npm test
+npm run verify:dist
 ```
 
-## Publish with GitHub Pages
+## Project structure
 
-The repository includes `.github/workflows/deploy.yml`. Push the project to the `main` branch, then in GitHub open **Settings → Pages → Build and deployment** and select **GitHub Actions**. The workflow builds and publishes the site. The deployed URL appears in the Actions run and Pages settings.
+- `sanctuary.html` — primary Ancient Rhythm experience.
+- `public/legacy/` — preserved original Sky & Cycles tools.
+- `public/manifest.webmanifest` — install identity and shortcuts.
+- `public/sw.js` — offline application shell.
+- `public/offline.html` — offline explanation.
+- `src/data/nasa-moon.js` — NASA lunar data and labelled fallbacks.
+- `src/data/legacy-storage.js` — conservative legacy backup/import helpers.
+- `src/pwa-install.js` — phone installation guidance and service-worker registration.
 
-## Controls
-
-- Geometry mode: switch between Sacred Bloom, Spiral System, and Wave Interference.
-- Symmetry: changes the radial structure.
-- Drift: changes animation speed.
-- Resonance: controls how strongly sound affects the artwork.
-- Depth: adjusts subtle movement in the procedural background.
-- Show Gaia star catalogue: toggles the catalogue sample.
-- Enable microphone: optional local audio analysis; requires HTTPS or localhost and browser permission.
-- Save image: exports the current canvas as PNG.
-
-## Stack
-
-JavaScript ES modules · p5.js · Vite · ESA Gaia Archive TAP/ADQL · Web Audio API
+The root `index.html` redirects visitors to `sanctuary.html`.

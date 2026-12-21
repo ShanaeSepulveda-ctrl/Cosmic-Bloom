@@ -6,7 +6,10 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "test": "node --test test/legacy-package.test.mjs test/legacy-storage.test.mjs test/gaia.test.mjs test/nasa-moon.test.mjs test/pwa.test.mjs",
+    "verify:dist": "node --test test/build-output.test.mjs",
+    "dev:sanctuary": "vite --host 0.0.0.0 --open /sanctuary.html"
   },
   "dependencies": {
     "p5": "2.4.0"
