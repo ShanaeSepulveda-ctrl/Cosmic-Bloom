@@ -39,25 +39,25 @@ test("uses NASA's original image URL and returned lunar measurements", async () 
   assert.match(moon.imageUrl, /^https:\/\/svs\.gsfc\.nasa\.gov\//);
 });
 
-test("rejects third-party or non-HTTPS moon image substitutions", async () => {
-  await assert.rejects(
-    fetchNasaMoon(new Date("2026-01-01T00:00:00Z"), async () => ({
-      ok: true,
-      json: async () => ({
-        image: { url: "https://example.com/moon.jpg" },
-        phase: 50,
-        age: 7,
-        distance: 380000,
-        diameter: 1800
-      })
-    })),
-    /did not come from NASA/
-  );
+test("never uses a third-party Moon image and falls back to a NASA frame", async () => {
+  const moon = await fetchNasaMoon(new Date("2026-01-01T00:00:00Z"), async () => ({
+    ok: true,
+    json: async () => ({
+      image: { url: "https://example.com/moon.jpg" },
+      phase: 50,
+      age: 7,
+      distance: 380000,
+      diameter: 1800
+    })
+  }));
+  assert.equal(moon.source, "annual-nasa-frame");
+  assert.match(moon.imageUrl, /^https:\/\/svs\.gsfc\.nasa\.gov\//);
+  assert.doesNotMatch(moon.imageUrl, /example\.com/);
 });
 
 test("reports NASA service failures clearly", async () => {
   await assert.rejects(
-    fetchNasaMoon(new Date("2026-01-01T00:00:00Z"), async () => ({ ok: false, status: 503 })),
+    fetchNasaMoon(new Date("2028-01-01T00:00:00Z"), async () => ({ ok: false, status: 503 })),
     /NASA Dial-A-Moon request failed \(503\)/
   );
 });
