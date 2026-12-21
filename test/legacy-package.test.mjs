@@ -52,6 +52,8 @@ test('sanctuary front page displays only NASA Dial-A-Moon imagery',async()=>{
  assert.match(html,/No illustration has been substituted/);
  assert.doesNotMatch(html,/moon-fallback/);
  assert.ok(!html.includes('const ids={2026:5587}'));
- const moonSlot=html.match(/<div class="moon-sphere">([\\s\\S]*?)<\\/div>/)?.[1]||'';
+ const moonStart=html.indexOf('<div class="moon-sphere">');
+ const moonEnd=html.indexOf('</div>',moonStart);
+ const moonSlot=html.slice(moonStart,moonEnd);
  assert.doesNotMatch(moonSlot,/☾|🌑|🌒|🌓|🌔|🌕|🌖|🌗|🌘/);
 });
