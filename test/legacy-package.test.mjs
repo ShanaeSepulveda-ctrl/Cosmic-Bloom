@@ -50,5 +50,8 @@ test('sanctuary front page displays only NASA Dial-A-Moon imagery',async()=>{
  assert.ok(html.includes("import { fetchNasaMoon } from './src/data/nasa-moon.js'"));
  assert.ok(html.includes('const moon=await fetchNasaMoon()'));
  assert.match(html,/No illustration has been substituted/);
- assert.doesNotMatch(html,/moon-fallback|const ids=\\{2026:5587\\}/);
+ assert.doesNotMatch(html,/moon-fallback/);
+ assert.ok(!html.includes('const ids={2026:5587}'));
+ const moonSlot=html.match(/<div class="moon-sphere">([\\s\\S]*?)<\\/div>/)?.[1]||'';
+ assert.doesNotMatch(moonSlot,/☾|🌑|🌒|🌓|🌔|🌕|🌖|🌗|🌘/);
 });
