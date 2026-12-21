@@ -19,8 +19,8 @@
     '<span class="wisdom-label">AWAKEN · BODY, SKY &amp; BREATH</span>' +
     '<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px" id="awTabs"></div>' +
     '<div id="awBody"></div>';
-  var qCard = Array.prototype.filter.call(dash.querySelectorAll('.wisdom-card'), function (c) { return /QUANTUM MOON/.test(c.textContent); })[0];
-  dash.insertBefore(card, qCard || null);
+  var apodCard = document.getElementById('apodCard');
+  dash.insertBefore(card, apodCard || null);
   var css = document.createElement('style');
   css.textContent = '.aw-tab.on{background:var(--gold);color:var(--space)}.aw-row{display:flex;gap:5px;justify-content:center;margin:4px 0}' +
     '.aw-dot{width:38px;height:38px;border-radius:50%;border:1px solid rgba(230,204,255,.3);background:transparent;font-size:1.1rem;cursor:pointer;color:#fff}' +
