@@ -148,7 +148,7 @@ test("prefers the first-party snapshot and does not contact the external archive
 
   assert.equal(calls, 1);
   assert.equal(result.source, "snapshot");
-  assert.equal(result.stars[0].sourceId, "snapshot-star");
+  assert.equal(result.stars[0].ra, 12.5);
   assert.equal(result.cachedAt, "2026-12-21T12:00:00.000Z");
   assert.equal(result.cacheSaved, true);
 });
