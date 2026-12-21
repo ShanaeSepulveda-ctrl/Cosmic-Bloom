@@ -9,23 +9,30 @@
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <meta name="apple-mobile-web-app-title" content="Ancient Rhythm" />
-    <meta name="description" content="Cosmic Bloom — a living generative universe shaped by Gaia astronomy, mathematics, and sound." />
+    <meta name="description" content="Cosmic Bloom — an interactive generative artwork informed by Gaia star-catalogue positions, mathematical geometry, and optional local sound." />
     <title>Cosmic Bloom — The Living Geometry Engine</title>
   </head>
   <body>
     <main id="app">
-      <div id="canvas-root" aria-label="Interactive generative artwork using Gaia star positions and mathematical geometry"></div>
+      <div id="canvas-root" role="img" aria-label="Generative artwork with a procedural star field, optional Gaia DR4 catalogue positions, and animated geometric forms"></div>
+
       <header class="masthead">
         <a class="wordmark" href="./">COSMIC <span>BLOOM</span></a>
-        <div class="edition">THE LIVING GEOMETRY ENGINE <i>·</i> 003</div>
+        <div class="masthead-meta">
+          <div class="edition">THE LIVING GEOMETRY ENGINE <i>·</i> 003</div>
+          <a class="sanctuary-link" href="./sanctuary.html">Ancient Rhythm Sanctuary <span aria-hidden="true">↗</span></a>
+        </div>
       </header>
-      <section class="intro">
+
+      <section class="intro" aria-labelledby="page-title">
         <p class="eyebrow">OBSERVATION / MATHEMATICS / IMAGINATION</p>
-        <h1>A universe<br /><em>in motion.</em></h1>
-        <p class="lede">An evolving field where real stellar measurements meet mathematical form, generative movement, and sound.</p>
+        <h1 id="page-title">A universe<br /><em>in motion.</em></h1>
+        <p class="lede">When the Gaia catalogue connects, real stellar positions shape the field. The glowing geometry is original generative artwork, animated by mathematics and optional local sound.</p>
       </section>
+
       <section class="controls" aria-label="Artwork controls">
-        <div class="control-heading"><span>FIELD PARAMETERS</span><span class="live-dot">● LIVE</span></div>
+        <div class="control-heading"><span>FIELD PARAMETERS</span><span class="live-dot">● MOTION ACTIVE</span></div>
+
         <label class="mode-row" for="mode"><span>Geometry mode</span>
           <select id="mode">
             <option value="bloom">Sacred bloom</option>
@@ -33,21 +40,35 @@
             <option value="interference">Wave interference</option>
           </select>
         </label>
+
         <label class="control-row"><span>Symmetry</span><input id="geometry" type="range" min="3" max="12" value="7" /><output id="geometry-value">7</output></label>
         <label class="control-row"><span>Drift</span><input id="drift" type="range" min="0" max="100" value="28" /><output id="drift-value">28</output></label>
         <label class="control-row"><span>Resonance</span><input id="resonance" type="range" min="0" max="100" value="45" /><output id="resonance-value">45</output></label>
         <label class="control-row"><span>Depth</span><input id="depth" type="range" min="0" max="100" value="55" /><output id="depth-value">55</output></label>
-        <label class="toggle-row"><input id="show-stars" type="checkbox" checked /><span>Show Gaia star catalogue</span></label>
-        <div class="actions">
-          <button id="sound-button" class="button button-primary">Enable microphone</button>
-          <button id="reset-button" class="button">Reset motion</button>
-          <button id="save-button" class="button">Save image</button>
+
+        <div class="source-controls">
+          <label class="toggle-row" for="show-stars"><input id="show-stars" type="checkbox" checked disabled /><span>Show Gaia DR4 catalogue stars</span></label>
+          <button id="gaia-retry-button" class="button" type="button">Retry Gaia connection</button>
         </div>
-        <p id="audio-status" class="microcopy">Audio is off. Microphone access is optional and analyzed locally.</p>
+
+        <div class="actions">
+          <button id="sound-button" class="button button-primary" type="button">Enable microphone</button>
+          <button id="reset-button" class="button" type="button">Reset motion</button>
+          <button id="save-button" class="button" type="button">Save image</button>
+        </div>
+
+        <p id="audio-status" class="microcopy" aria-live="polite">Audio is off. Microphone access is optional and analyzed locally.</p>
+        <p class="microcopy science-note">The star coordinates are catalogue data when connected. The background dust, blooms, spirals, and wave patterns are generated art—not astronomical structures.</p>
       </section>
+
       <footer class="data-footer">
-        <div><span class="eyebrow">SCIENTIFIC INPUT</span><strong id="data-status">Connecting to ESA Gaia DR4 archive…</strong><span id="data-detail">Requesting a small, bright-star sample from gaiadr4.gaia_source.</span></div>
-        <div class="provenance">GAIA POSITIONS · REFERENCE EPOCH J2017.5<br />ARTISTIC PROJECTION · NOT TO SCALE</div>
+        <div class="data-summary">
+          <span class="eyebrow">ASTRONOMY DATA</span>
+          <strong id="data-status" role="status" aria-live="polite">Connecting to the ESA Gaia DR4 archive…</strong>
+          <span id="data-detail">Checking for a small, randomized bright-star sample.</span>
+          <a class="source-link" href="https://gea.esac.esa.int/archive/" target="_blank" rel="noopener noreferrer">Explore the ESA Gaia Archive ↗</a>
+        </div>
+        <div class="provenance">GAIA DR4 · REFERENCE EPOCH J2017.5<br />ARTISTIC PROJECTION · NOT TO SCALE</div>
       </footer>
     </main>
     <script type="module" src="/src/main.js"></script>
