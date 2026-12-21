@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { fetchNasaMoon, nasaDialAMoonRequest } from "../src/data/nasa-moon.js";
 
-test("builds the NASA request using the selected UTC hour", () => {
+test("builds the NASA request using the selected UTC timestamp", () => {
   const result = nasaDialAMoonRequest(new Date("2026-12-21T19:55:00.000Z"));
   assert.equal(result.timestamp, "2026-12-21T19:55");
   assert.equal(result.url, "https://svs.gsfc.nasa.gov/api/dialamoon/2026-12-21T19:55");
@@ -31,7 +31,7 @@ test("uses NASA's original image URL and returned lunar measurements", async () 
     }
   );
 
-  assert.equal(requestedUrl, "https://svs.gsfc.nasa.gov/api/dialamoon/2027-01-01T08:00");
+  assert.equal(requestedUrl, "https://svs.gsfc.nasa.gov/api/dialamoon/2027-01-01T08:42");
   assert.equal(moon.phase, 91.4);
   assert.equal(moon.phaseName, "Waxing Gibbous");
   assert.equal(moon.age, 11.92);
