@@ -88,3 +88,9 @@ test("uses NASA's 2027 annual visualization when available", () => {
 test("does not invent an annual NASA image for an unsupported year", () => {
   assert.equal(nasaAnnualMoonFrame(new Date("2028-01-01T00:00:00.000Z")), null);
 });
+
+test("clamps the final 2026 frame to the last published hour", () => {
+  const frame = nasaAnnualMoonFrame(new Date("2026-12-31T23:59:00.000Z"));
+  assert.equal(frame.frame, 8760);
+  assert.match(frame.imageUrl, /moon\\.8760\\.jpg$/);
+});
