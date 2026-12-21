@@ -94,3 +94,10 @@ npm run build
 The sanctuary currently includes a responsive landing page, approximate lunar phase display, daily reflection prompt, browser-local journal, journal export, and backup/import controls for the four identified legacy Ancient Rhythm storage keys. The original Ancient Rhythm feature modules have not yet been migrated. The page is not deployed by the existing Pages workflow.
 
 The integration branch is `ancient-rhythm-sanctuary-foundation`; review it in the draft pull request before any merge or publication.
+
+
+## Browser preview
+
+Open the [Ancient Rhythm sanctuary preview in StackBlitz](https://stackblitz.com/github/ShanaeSepulveda-ctrl/Cosmic-Bloom/tree/ancient-rhythm-sanctuary-foundation?title=Ancient%20Rhythm%20Sanctuary). It imports the public development branch and automatically runs the `dev:sanctuary` script. The preview has its own browser storage; it cannot read or change entries stored by the live Ancient Rhythm site. The original tracker backup/import controls stay disabled outside the GitHub Pages origin.
+
+The preview is temporary and is not the public website. The live Cosmic Bloom and Ancient Rhythm sites are unchanged.
