@@ -1,0 +1,48 @@
+{
+  "id": "./sanctuary.html",
+  "name": "Ancient Rhythm — The Living Sanctuary",
+  "short_name": "Ancient Rhythm",
+  "description": "A celestial sanctuary for exploring nature, astronomy, cycles, sound, creativity and reflection.",
+  "start_url": "./sanctuary.html?source=installed",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "any",
+  "background_color": "#020105",
+  "theme_color": "#020105",
+  "categories": ["education", "lifestyle"],
+  "icons": [
+    {
+      "src": "./icons/ancient-rhythm-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/ancient-rhythm-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/ancient-rhythm-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Sky & Cycles",
+      "short_name": "Sky & Cycles",
+      "url": "./legacy/index.html",
+      "icons": [{ "src": "./icons/ancient-rhythm-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "My Journal",
+      "short_name": "Journal",
+      "url": "./sanctuary.html#journal",
+      "icons": [{ "src": "./icons/ancient-rhythm-192.png", "sizes": "192x192" }]
+    }
+  ]
+}
