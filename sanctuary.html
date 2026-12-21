@@ -325,7 +325,7 @@ button:focus-visible,a:focus-visible,.file-label:focus-visible{outline:3px solid
 </div>
 <script type="module">
 import { downloadLegacyBackup, importLegacyBackup } from './src/data/legacy-storage.js';
-import { fetchNasaMoon } from './src/data/nasa-moon.js';
+import { fetchNasaMoon, nasaAnnualMoonFrame } from './src/data/nasa-moon.js';
 const JOURNAL_KEY='ar_sanctuary_journal_v1';
 const $=id=>document.getElementById(id);
 function read(key,fallback){try{const value=localStorage.getItem(key);return value===null?fallback:JSON.parse(value)}catch{return fallback}}
@@ -367,7 +367,15 @@ async function nasaMoon(){
     image.decoding='async';
     const loaded=new Promise((resolve,reject)=>{
       image.addEventListener('load',resolve,{once:true});
-      image.addEventListener('error',()=>reject(new Error('NASA image could not be displayed.')),{once:true});
+      image.addEventListener('error',()=>{
+        const annualFrame=nasaAnnualMoonFrame();
+        if(annualFrame&&!image.dataset.annualFallback){
+          image.dataset.annualFallback='used';
+          image.src=annualFrame.imageUrl;
+          return;
+        }
+        reject(new Error('NASA image could not be displayed.'));
+      });
     });
     image.src=moon.imageUrl;
     await loaded;
@@ -377,8 +385,11 @@ async function nasaMoon(){
     $('moonIllum').textContent=moon.phase.toFixed(1)+'%';
     $('moonAge').textContent=moon.age.toFixed(1)+' days';
     $('moonDistance').textContent=Math.round(moon.distance).toLocaleString()+' km';
-    const appUrl='https://science.nasa.gov/specials/apps/dial-a-moon/?layout=expanded&orientation=north&time='+encodeURIComponent(moon.time);
-    status.innerHTML='Image and measurements from <a href="'+appUrl+'" target="_blank" rel="noopener noreferrer">NASA Dial-A-Moon</a> · Scientific Visualization Studio and Lunar Reconnaissance Orbiter data.';
+    const appUrl=moon.visualizationUrl||'https://science.nasa.gov/specials/apps/dial-a-moon/';
+    const measurementNote=moon.measurementsAreApproximate
+      ? ' Lunar measurements are calculated locally because NASA’s live data request was unavailable.'
+      : ' Live lunar measurements are from NASA.';
+    status.innerHTML='Image from <a href="'+appUrl+'" target="_blank" rel="noopener noreferrer">NASA / GSFC Scientific Visualization Studio</a> · Lunar Reconnaissance Orbiter data.'+measurementNote;
   }catch(error){
     box.replaceChildren();
     $('phase').textContent='NASA Moon image unavailable';
