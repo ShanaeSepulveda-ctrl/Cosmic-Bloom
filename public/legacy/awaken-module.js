@@ -24,7 +24,8 @@
   var css = document.createElement('style');
   css.textContent = '.aw-tab.on{background:var(--gold);color:var(--space)}.aw-row{display:flex;gap:5px;justify-content:center;margin:4px 0}' +
     '.aw-dot{width:38px;height:38px;border-radius:50%;border:1px solid rgba(230,204,255,.3);background:transparent;font-size:1.1rem;cursor:pointer;color:#fff}' +
-    '.aw-dot.on{background:var(--aura);border-color:var(--gold);box-shadow:0 0 12px var(--aura)}.aw-lbl{font-family:Cinzel,serif;font-size:.55rem;letter-spacing:2px;color:var(--gold);text-align:center;margin-top:8px}';
+    '.aw-dot.on{background:var(--aura);border-color:var(--gold);box-shadow:0 0 12px var(--aura)}.aw-lbl{font-family:Cinzel,serif;font-size:.55rem;letter-spacing:2px;color:var(--gold);text-align:center;margin-top:8px}' +
+    '.aw-canvas{display:block;max-width:100%;height:auto;background:rgba(0,0,0,.35);border-radius:16px}';
   document.head.appendChild(css);
 
   var tab = 'body', tabs = [['body', '🧭 BODY'], ['sky', '🌌 SKY NOW'], ['breath', '🌬 BREATH'], ['quest', '✨ QUEST']];
@@ -43,7 +44,7 @@
     ['e', 'm', 'b'].forEach(function (f) {
       h += '<div class="aw-lbl">' + LBL[f] + '</div><div class="aw-row">' + FACES[f].map(function (ic, i) { return '<button class="aw-dot' + (cur[f] === i + 1 ? ' on' : '') + '" data-f="' + f + '" data-v="' + (i + 1) + '">' + ic + '</button>'; }).join('') + '</div>';
     });
-    h += '<div class="aw-lbl" style="margin-top:14px">YOUR PATTERN ATLAS · ENERGY &amp; MOOD BY MOON PHASE</div><canvas class="q" id="awAtlas" width="300" height="150" style="display:block;margin:6px auto"></canvas><div class="eng-cap" id="awInsight" style="text-align:center"></div>';
+    h += '<div class="aw-lbl" style="margin-top:14px">YOUR PATTERN ATLAS · ENERGY &amp; MOOD BY MOON PHASE</div><canvas class="aw-canvas" id="awAtlas" width="300" height="150" style="display:block;margin:6px auto"></canvas><div class="eng-cap" id="awInsight" style="text-align:center"></div>';
     bodyEl.innerHTML = h;
     bodyEl.querySelectorAll('.aw-dot').forEach(function (b) {
       b.onclick = function () {
@@ -107,7 +108,7 @@
     }
     var now = Date.now(), n = altaz(now, loc.la, loc.lo), tf = function (t) { return t ? new Date(t).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }) : '—'; };
     var h = '<div class="eng-row" style="margin-top:10px"><div class="eng-stat"><b>Moonrise</b> ' + tf(rise) + '<br><b>Moonset</b> ' + tf(set) + '<br><b>Right now</b> ' + (n.alt > n.h0 ? 'up, ' + n.alt.toFixed(0) + '° high toward ' + DIRS[Math.round(n.az / 22.5) % 16] : 'below the horizon') + '</div>' +
-      '<canvas class="q" id="awArc" width="230" height="110"></canvas></div><div class="eng-cap">Calculated for your coordinates (typically within about 10 minutes). Weather, hills and buildings change what you can actually see.</div>';
+      '<canvas class="aw-canvas" id="awArc" width="230" height="110"></canvas></div><div class="eng-cap">Calculated for your coordinates (typically within about 10 minutes). Weather, hills and buildings change what you can actually see.</div>';
     document.getElementById('awSky').innerHTML = h;
     var x = document.getElementById('awArc').getContext('2d'), base = 80, sc = 0.7;
     x.strokeStyle = 'rgba(230,204,255,.4)'; x.beginPath(); x.moveTo(0, base); x.lineTo(230, base); x.stroke();
@@ -134,7 +135,7 @@
   function breathTab() {
     var idx = pIdx(astro(Date.now()).elong), pt = pattern(idx);
     bodyEl.innerHTML = '<div class="eng-cap" style="margin-top:0;text-align:center">' + EMO[idx] + ' ' + pt.n + '</div>' +
-      '<canvas class="q" id="awBreath" width="240" height="240" style="display:block;margin:8px auto"></canvas><div style="text-align:center"><button class="eng-btn" id="awGo">BEGIN · 6 BREATHS</button></div>';
+      '<canvas class="aw-canvas" id="awBreath" width="240" height="240" style="display:block;margin:8px auto"></canvas><div style="text-align:center"><button class="eng-btn" id="awGo">BEGIN · 6 BREATHS</button></div>';
     var cv = document.getElementById('awBreath'), x = cv.getContext('2d'); drawBreath(x, 0.3, 'Ready');
     document.getElementById('awGo').onclick = function () {
       if (breathOn) { stopBreath(); this.textContent = 'BEGIN · 6 BREATHS'; return; }
