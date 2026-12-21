@@ -1,0 +1,30 @@
+name: Test sanctuary foundation
+
+on:
+  push:
+    branches:
+      - ancient-rhythm-sanctuary-foundation
+  pull_request:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Install dependencies
+        run: npm install
+      - name: Run data migration tests
+        run: npm test
+      - name: Build both pages
+        run: npm run build
