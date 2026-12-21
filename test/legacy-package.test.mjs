@@ -49,7 +49,7 @@ test('keeps legacy storage controls disabled on third-party previews',async()=>{
 
 test('sanctuary front page displays only NASA Dial-A-Moon imagery',async()=>{
  const html=await read('sanctuary.html');
- assert.ok(html.includes("import { fetchNasaMoon } from './src/data/nasa-moon.js'"));
+ assert.ok(html.includes("import { fetchNasaMoon, nasaAnnualMoonFrame } from './src/data/nasa-moon.js'"));
  assert.ok(html.includes('const moon=await fetchNasaMoon()'));
  assert.match(html,/No illustration has been substituted/);
  assert.doesNotMatch(html,/moon-fallback/);
