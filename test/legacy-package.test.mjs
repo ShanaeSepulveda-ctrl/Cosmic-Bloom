@@ -24,8 +24,8 @@ test('removes the optional quantum and double-slit panel from all legacy tools',
   assert.doesNotMatch(source,/qubit|double.?slit|two.?slits|quantum moon|observe which slit/i);
  }
  assert.match(sharing,/CREATE MOON CARD/);
- assert.match(moonEngine,/api\\/dialamoon/);
- assert.match(moonEngine,/data\\.image\\.url/);
+ assert.ok(moonEngine.includes('api/dialamoon'));
+ assert.ok(moonEngine.includes('data.image.url'));
  assert.match(cycle,/cycle-wheel/);
 });
 test('legacy storage keys match the migration helper',async()=>{
@@ -47,8 +47,8 @@ test('keeps legacy storage controls disabled on third-party previews',async()=>{
 
 test('sanctuary front page displays only NASA Dial-A-Moon imagery',async()=>{
  const html=await read('sanctuary.html');
- assert.match(html,/import \\{ fetchNasaMoon \} from '\\.\\/src\\/data\\/nasa-moon\\.js'/);
- assert.match(html,/const moon=await fetchNasaMoon\\(\\)/);
+ assert.ok(html.includes("import { fetchNasaMoon } from './src/data/nasa-moon.js'"));
+ assert.ok(html.includes('const moon=await fetchNasaMoon()'));
  assert.match(html,/No illustration has been substituted/);
  assert.doesNotMatch(html,/moon-fallback|const ids=\\{2026:5587\\}/);
 });
