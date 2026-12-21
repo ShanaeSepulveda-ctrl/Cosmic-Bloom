@@ -1,6 +1,4 @@
-/* The Ancient Rhythm · share-module.js  (load AFTER awaken-module.js)
-   1. "Create Moon Card": a beautiful 1080x1350 image of any day, ready to post or send
-   2. "What am I looking at?": plain-language qubit explainer inside the Quantum card */
+/* The Ancient Rhythm · share-module.js — Moon Card sharing, without the optional physics demonstration. */
 (function () {
   'use strict';
   if (!window.__astro) return;
