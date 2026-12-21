@@ -25,6 +25,7 @@ test('removes the optional quantum and double-slit panel from all legacy tools',
   assert.doesNotMatch(source,/qubit|double.?slit|two.?slits|quantum moon|observe which slit/i);
  }
  assert.match(sharing,/CREATE MOON CARD/);
+ assert.doesNotMatch(awaken,/class="q"/);
  assert.ok(moonEngine.includes('api/dialamoon'));
  assert.ok(moonEngine.includes('data.image.url'));
  assert.match(cycle,/cycle-wheel/);
