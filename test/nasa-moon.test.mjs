@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { fetchNasaMoon, nasaDialAMoonRequest } from "../src/data/nasa-moon.js";
+import { fetchNasaMoon, nasaDialAMoonRequest, nasaAnnualMoonFrame } from "../src/data/nasa-moon.js";
 
 test("builds the NASA request using the selected UTC timestamp", () => {
   const result = nasaDialAMoonRequest(new Date("2026-12-21T19:55:00.000Z"));
@@ -60,4 +60,31 @@ test("reports NASA service failures clearly", async () => {
     fetchNasaMoon(new Date("2026-01-01T00:00:00Z"), async () => ({ ok: false, status: 503 })),
     /NASA Dial-A-Moon request failed \(503\)/
   );
+});
+
+test("provides an original NASA yearly frame when browser API access is blocked", async () => {
+  const date = new Date("2026-12-21T19:55:00.000Z");
+  const frame = nasaAnnualMoonFrame(date);
+  assert.equal(frame.year, 2026);
+  assert.equal(frame.frame, 8542);
+  assert.match(frame.imageUrl, /^https:\/\/svs\.gsfc\.nasa\.gov\/vis\/a000000\/a005500\/a005587\/frames\/730x730_1x1_30p\/moon\.8542\.jpg$/);
+
+  const moon = await fetchNasaMoon(date, async () => {
+    throw new TypeError("Cross-origin request blocked");
+  });
+  assert.equal(moon.source, "annual-nasa-frame");
+  assert.equal(moon.measurementsAreApproximate, true);
+  assert.equal(moon.imageUrl, frame.imageUrl);
+  assert.ok(moon.phase >= 0 && moon.phase <= 100);
+  assert.ok(moon.distance > 300000 && moon.distance < 410000);
+});
+
+test("uses NASA's 2027 annual visualization when available", () => {
+  const frame = nasaAnnualMoonFrame(new Date("2027-01-01T00:00:00.000Z"));
+  assert.equal(frame.year, 2027);
+  assert.match(frame.imageUrl, /a005600\/a005691\/frames\/730x730_1x1_30p\/moon\.0001\.jpg$/);
+});
+
+test("does not invent an annual NASA image for an unsupported year", () => {
+  assert.equal(nasaAnnualMoonFrame(new Date("2028-01-01T00:00:00.000Z")), null);
 });
