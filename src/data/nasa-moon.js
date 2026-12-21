@@ -96,11 +96,12 @@ function fallbackResult(date, reason) {
     throw new Error(reason || "NASA Dial-A-Moon data is unavailable for this year.");
   }
 
+  const frameDate = new Date(Date.UTC(frame.year, 0, 1) + (frame.frame - 1) * 3600000);
   return {
-    ...approximateMoon(date),
+    ...approximateMoon(frameDate),
     imageUrl: frame.imageUrl,
-    imageAlt: "NASA / GSFC Moon Phase and Libration image for " + date.toISOString(),
-    time: date.toISOString().slice(0, 16),
+    imageAlt: "NASA / GSFC Moon Phase and Libration image for " + frameDate.toISOString(),
+    time: frameDate.toISOString().slice(0, 16),
     visualizationUrl: frame.visualizationUrl,
     source: "annual-nasa-frame",
     measurementsAreApproximate: true
