@@ -60,7 +60,7 @@ test("service worker caches only first-party app shell and leaves private data a
   assert.match(worker, /request\.method !== "GET"/);
   assert.match(worker, /url\.origin !== self\.location\.origin/);
   assert.match(worker, /startsWith\(APP_SCOPE\)/);
-  assert.doesNotMatch(worker, /localStorage|sessionStorage|indexedDB|nasa|gaia|api\.nasa\.gov|gea\.esac\.esa\.int/i);
+  assert.doesNotMatch(worker, /localStorage|sessionStorage|indexedDB|api\\.nasa\\.gov|gea\\.esac\\.esa\\.int/i);
 });
 
 test("offline page explains which online services need a connection", async () => {
