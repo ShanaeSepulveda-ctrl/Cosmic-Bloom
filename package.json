@@ -1,0 +1,17 @@
+{
+  "name": "cosmic-bloom",
+  "version": "0.3.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "p5": "2.4.0"
+  },
+  "devDependencies": {
+    "vite": "^7.3.0"
+  }
+}
