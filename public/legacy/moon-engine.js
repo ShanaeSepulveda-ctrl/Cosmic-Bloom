@@ -1,11 +1,10 @@
 /* The Ancient Rhythm · moon-engine.js  (load AFTER your main script, just before </body>)
    1. Fixes the "stuck on January" bug (opens on today, rolls over at midnight)
    2. Computes real new/full moons, moon signs & lunar days for ANY year (2024-2036)
-   3. Adds NASA live layer (SVS Dial-A-Moon image + data, APOD) and Quantum Moon visuals */
+   3. Adds NASA Dial-A-Moon imagery, live lunar measurements, and Astronomy Picture of the Day */
 (function () {
   'use strict';
   var NASA_KEY = 'DEMO_KEY';              // get a free key at https://api.nasa.gov and paste it here
-  var SVS_IDS = { 2026: 5587 };           // NASA SVS "Moon Phase and Libration" id per year. Add 2027 when NASA posts it.
   var RAD = Math.PI / 180, SYN = 29.530588, DAY = 864e5;
   var nrm = function (a) { return ((a % 360) + 360) % 360; };
   var jd = function (t) { return t / DAY + 2440587.5; };
@@ -101,101 +100,72 @@
     } catch (e) { console.log('Celestial calc error', e); return { phase: 'Moon', ico: '🌑', zod: 'Aries ♈', sunZod: 'Aries', tDay: 1, el: 'FIRE', elColor: '#fff', dStr: '', year: 2026, isFull: false, isNew: false, isPivot: null, isEvent: null, archetype: null, whisper: 'Quiet.', ritual: 'Breathe.', shadow: '', affirm: '' }; }
   };
 
-  /* ---------- NASA + Quantum panels ---------- */
+  /* ---------- NASA lunar observatory + Astronomy Picture of the Day ---------- */
   var css = document.createElement('style');
   css.textContent = '.eng-row{display:flex;gap:14px;align-items:center;flex-wrap:wrap;justify-content:center}' +
-    '.eng-stat{font-family:Quicksand,sans-serif;font-size:.72rem;line-height:1.7;text-align:left;color:#ddd}.eng-stat b{color:var(--gold);font-weight:500}' +
-    '.eng-btn{background:transparent;border:1px solid var(--gold);color:var(--gold);border-radius:14px;padding:6px 12px;font-family:Cinzel,serif;font-size:.55rem;cursor:pointer;margin-top:8px}' +
-    '.eng-cap{font-size:.62rem;opacity:.75;margin-top:8px;line-height:1.5;font-style:italic;text-align:left}canvas.q{background:rgba(0,0,0,.35);border-radius:14px;max-width:100%}';
+    '.eng-stat{font-family:Quicksand,sans-serif;font-size:.82rem;line-height:1.8;text-align:left;color:#f0e8f5}.eng-stat b{color:var(--gold);font-weight:600}' +
+    '.eng-cap{font-size:.72rem;opacity:.95;margin-top:9px;line-height:1.7;font-style:normal;text-align:left;color:#ded2e8}' +
+    '.cycle-wheel{background:rgba(0,0,0,.35);border-radius:16px;max-width:100%}';
   document.head.appendChild(css);
   var frag = document.createElement('div');
   frag.innerHTML =
     '<div class="wisdom-card" style="border-left-color:var(--moon-glow)"><span class="wisdom-label">NASA LIVE · LUNAR OBSERVATORY</span><div class="eng-row">' +
-    '<div id="nasaMoon" style="width:150px;height:150px;border-radius:50%;overflow:hidden;box-shadow:0 0 28px var(--aura);background:#000"></div><div class="eng-stat" id="nasaStats"></div></div><div class="eng-cap" id="nasaSrc"></div></div>' +
-    '<div class="wisdom-card" style="border-left-color:var(--phase)"><span class="wisdom-label">QUANTUM MOON ✦ THE PHASE AS A QUBIT</span><div class="eng-row">' +
-    '<canvas class="q" id="qBloch" width="190" height="190"></canvas><canvas class="q" id="qSlit" width="300" height="190"></canvas></div>' +
-    '<div class="eng-stat" id="qRead" style="text-align:center;margin-top:8px"></div>' +
-    '<div style="text-align:center"><button class="eng-btn" id="qObs">👁 OBSERVE WHICH SLIT</button></div>' +
-    '<div class="eng-cap">Left: the lunar phase mapped onto a Bloch sphere, a map physicists use for a two-state quantum system. The probability P = sin²(θ/2) matches the moon’s illuminated fraction exactly (an analogy, not a claim that the moon is quantum). Right: a double-slit experiment, one photon per dot. Interference fringes appear only while the path is unknown; press Observe and they collapse into two bands. Photon rate follows the moon’s brightness; fringe spacing follows its distance.</div></div>' +
+    '<div id="nasaMoon" style="width:150px;height:150px;border-radius:50%;overflow:hidden;box-shadow:0 0 28px var(--aura);background:#020105"></div><div class="eng-stat" id="nasaStats">Connecting to NASA…</div></div><div class="eng-cap" id="nasaSrc" role="status" aria-live="polite">NASA Dial-A-Moon is loading.</div></div>' +
     '<div class="wisdom-card" id="apodCard" style="display:none;border-left-color:var(--zodiac)"><span class="wisdom-label">NASA · ASTRONOMY PICTURE OF THE DAY</span><div id="apodBody"></div></div>';
   var dash = document.getElementById('oracleDash'), anchor = dash.querySelector('.wisdom-card');
   while (frag.firstChild) dash.insertBefore(frag.firstChild, anchor);
 
-  var Q = { elong: 0, illum: 0, dist: 384400, observe: false, dots: 0 };
-  var slit = document.getElementById('qSlit'), sx = slit.getContext('2d'), bl = document.getElementById('qBloch'), bx = bl.getContext('2d');
-  document.getElementById('qObs').onclick = function () { Q.observe = !Q.observe; this.textContent = Q.observe ? '〰 RESTORE SUPERPOSITION' : '👁 OBSERVE WHICH SLIT'; clearSlit(); };
-  function clearSlit() { Q.dots = 0; sx.clearRect(0, 0, 300, 190); drawSlits(); }
-  function drawSlits() {
-    sx.fillStyle = 'rgba(230,204,255,.6)'; sx.fillRect(0, 34, 128, 3); sx.fillRect(142, 34, 18, 3); sx.fillRect(174, 34, 126, 3);
-    sx.fillStyle = 'rgba(230,204,255,.25)'; sx.fillRect(0, 150, 300, 1);
-  }
-  function drawBloch(ts) {
-    var cx = 95, cy = 95, r = 68, th = (Q.elong <= 180 ? Q.elong : 360 - Q.elong) * RAD, ph = (Q.elong <= 180 ? 0 : Math.PI) + ts / 4000;
-    bx.clearRect(0, 0, 190, 190);
-    bx.strokeStyle = 'rgba(230,204,255,.35)'; bx.lineWidth = 1;
-    bx.beginPath(); bx.arc(cx, cy, r, 0, 7); bx.stroke();
-    bx.beginPath(); bx.ellipse(cx, cy, r, r * .3, 0, 0, 7); bx.stroke();
-    bx.beginPath(); bx.moveTo(cx, cy - r - 6); bx.lineTo(cx, cy + r + 6); bx.stroke();
-    var x = Math.sin(th) * Math.cos(ph), y = Math.sin(th) * Math.sin(ph), z = Math.cos(th);
-    var px = cx + r * x, py = cy - r * (z * .95 + y * .3);
-    bx.strokeStyle = '#ffd700'; bx.lineWidth = 2; bx.beginPath(); bx.moveTo(cx, cy); bx.lineTo(px, py); bx.stroke();
-    var g = bx.createRadialGradient(px, py, 0, px, py, 12); g.addColorStop(0, '#fff'); g.addColorStop(1, 'rgba(255,215,0,0)');
-    bx.fillStyle = g; bx.beginPath(); bx.arc(px, py, 12, 0, 7); bx.fill();
-    bx.fillStyle = '#e6ccff'; bx.font = '10px Cinzel,serif'; bx.textAlign = 'center';
-    bx.fillText('|NEW⟩', cx, 11); bx.fillText('|FULL⟩', cx, 188);
-    requestAnimationFrame(drawBloch);
-  }
-  function slitTick() {
-    var N = 2 + Math.round(Q.illum * 14), k = 9 + (406700 - Q.dist) / 50300 * 9;
-    for (var i = 0; i < N; i++) {
-      for (var tries = 0; tries < 60; tries++) {
-        var x = Math.random() * 2 - 1, I;
-        if (Q.observe) I = .5 * (Math.exp(-Math.pow(x - .32, 2) / .02) + Math.exp(-Math.pow(x + .32, 2) / .02));
-        else I = Math.pow(Math.cos(k * x * .5), 2) * Math.exp(-x * x * 2.4);
-        if (Math.random() < I) {
-          sx.fillStyle = 'rgba(' + (Q.observe ? '255,107,107' : '223,128,255') + ',' + (0.35 + Q.illum * .55) + ')';
-          sx.fillRect(150 + x * 140, 40 + Math.random() * 108, 1.6, 1.6); Q.dots++; break;
-        }
-      }
-    }
-    if (Q.dots > 7000) clearSlit();
-  }
-  setInterval(slitTick, 40); drawSlits(); requestAnimationFrame(drawBloch);
-
-  /* NASA SVS image + hourly data (CORS-dependent data falls back gracefully) */
-  var infoCache = {};
-  function svsBase(id) { return 'https://svs.gsfc.nasa.gov/vis/a000000/a00' + (Math.floor(id / 100) * 100) + '/a00' + id + '/'; }
-  function pick(o, re) { for (var k in o) if (re.test(k)) return o[k]; }
+  /* Both pages use NASA's official Dial-A-Moon API and its original 730px image. */
   var seq = 0;
   function cosmos(date) {
-    var my = ++seq, isToday = date.toDateString() === new Date().toDateString(), t = isToday ? Date.now() : noonOf(date), a = astro(t);
-    Q.elong = a.elong; Q.illum = a.illum; Q.dist = a.dist; clearSlit();
-    document.getElementById('qRead').innerHTML = 'θ = <b>' + a.elong.toFixed(1) + '°</b> &nbsp;·&nbsp; P(full) = sin²(θ/2) = <b>' + (a.illum * 100).toFixed(1) + '%</b>';
-    var calc = { dist: a.dist, ill: a.illum * 100, age: a.elong / 360 * SYN, diam: 2 * Math.atan(1737.4 / a.dist) / RAD * 3600 };
-    var stats = document.getElementById('nasaStats'), src = document.getElementById('nasaSrc'), box = document.getElementById('nasaMoon');
-    var show = function (o, from) {
-      stats.innerHTML = '<b>Illuminated</b> ' + o.ill.toFixed(1) + '%<br><b>Moon age</b> ' + o.age.toFixed(1) + ' days<br><b>Distance</b> ' + Math.round(o.dist).toLocaleString() + ' km<br><b>Angular size</b> ' + (o.diam / 60).toFixed(2) + ' arcmin' +
-        (o.libLon != null ? '<br><b>Libration</b> ' + o.libLon.toFixed(1) + '°, ' + o.libLat.toFixed(1) + '°' : '') + '<br><b>Light travel</b> ' + (o.dist / 299792.458).toFixed(3) + ' s';
-      src.textContent = from;
-    };
-    show(calc, 'Values calculated locally from lunar & solar series. Image: NASA/GSFC Scientific Visualization Studio, LRO data.');
-    var y = new Date(t).getUTCFullYear(), id = SVS_IDS[y], frame = Math.floor((t - Date.UTC(y, 0, 1)) / 36e5) + 1;
-    if (!id) { box.innerHTML = '<div style="padding:50px 10px;font-size:2.5rem">' + EMO[Math.floor(((a.elong + 22.5) % 360) / 45)] + '</div>'; src.textContent = 'NASA has not published a ' + y + ' Dial-A-Moon set yet. Showing locally calculated values.'; return; }
-    var img = new Image(); img.alt = 'NASA Dial-A-Moon'; img.style.cssText = 'width:100%;height:100%;object-fit:cover';
-    img.onload = function () { if (my === seq) { box.innerHTML = ''; box.appendChild(img); } };
-    img.onerror = function () { if (my === seq) box.innerHTML = '<div style="padding:50px 10px;font-size:2.5rem">' + EMO[Math.floor(((a.elong + 22.5) % 360) / 45)] + '</div>'; };
-    img.src = svsBase(id) + 'frames/730x730_1x1_30p/moon.' + String(frame).padStart(4, '0') + '.jpg';
-    var url = svsBase(id) + 'mooninfo_' + y + '.json';
-    (infoCache[y] || (infoCache[y] = fetch(url).then(function (r) { if (!r.ok) throw 0; return r.json(); }))).then(function (j) {
+    var my = ++seq;
+    var isToday = date.toDateString() === new Date().toDateString();
+    var t = isToday ? Date.now() : noonOf(date);
+    var requestTime = new Date(t).toISOString().slice(0, 16);
+    var url = 'https://svs.gsfc.nasa.gov/api/dialamoon/' + requestTime;
+    var stats = document.getElementById('nasaStats');
+    var src = document.getElementById('nasaSrc');
+    var box = document.getElementById('nasaMoon');
+    stats.textContent = 'Loading live lunar measurements…';
+    src.textContent = 'Requesting the real Moon image from NASA / GSFC…';
+    box.innerHTML = '';
+
+    fetch(url).then(function (r) {
+      if (!r.ok) throw new Error('NASA returned HTTP ' + r.status);
+      return r.json();
+    }).then(function (data) {
       if (my !== seq) return;
-      var e = Array.isArray(j) ? j[frame - 1] : null; if (!e) return;
-      var ph = parseFloat(pick(e, /^phase/)), age = parseFloat(pick(e, /^age/)), di = parseFloat(pick(e, /^dist/)), dm = parseFloat(pick(e, /^diam/));
-      var ll = parseFloat(pick(e, /earth.*lon|elon/i)), lb = parseFloat(pick(e, /earth.*lat|elat/i));
-      if (isNaN(di)) return;
-      show({ ill: isNaN(ph) ? calc.ill : ph, age: isNaN(age) ? calc.age : age, dist: di, diam: isNaN(dm) ? calc.diam : dm, libLon: isNaN(ll) ? null : ll, libLat: isNaN(lb) ? null : lb },
-        'Live from NASA/GSFC Scientific Visualization Studio, Moon Phase and Libration ' + y + ' (hourly, LRO-based). Frame ' + frame + ' of the year.');
-    }).catch(function () { infoCache[y] = null; });
+      var imageUrl = data && data.image && data.image.url;
+      if (typeof imageUrl !== 'string' || !/^https:\/\/svs\.gsfc\.nasa\.gov\//.test(imageUrl)) {
+        throw new Error('NASA did not return a verified NASA image URL.');
+      }
+
+      var phase = Number(data.phase), age = Number(data.age), distance = Number(data.distance), diameter = Number(data.diameter);
+      if (![phase, age, distance, diameter].every(Number.isFinite)) throw new Error('NASA lunar measurements were incomplete.');
+
+      stats.innerHTML = '<b>Illuminated</b> ' + phase.toFixed(1) + '%<br><b>Moon age</b> ' + age.toFixed(1) + ' days<br><b>Distance</b> ' + Math.round(distance).toLocaleString() + ' km<br><b>Angular size</b> ' + (diameter / 60).toFixed(2) + ' arcmin<br><b>Light travel</b> ' + (distance / 299792.458).toFixed(3) + ' s';
+
+      var img = new Image();
+      img.alt = 'Real lunar image from NASA Dial-A-Moon, ' + (data.time || requestTime) + ' UTC';
+      img.style.cssText = 'display:block;width:100%;height:100%;object-fit:cover';
+      img.onload = function () {
+        if (my === seq) { box.innerHTML = ''; box.appendChild(img); }
+      };
+      img.onerror = function () {
+        if (my === seq) src.textContent = 'NASA returned the lunar measurements, but its Moon image could not be displayed. No illustration has been substituted.';
+      };
+      img.src = imageUrl;
+
+      var nasaApp = 'https://science.nasa.gov/specials/apps/dial-a-moon/';
+      src.innerHTML = 'Live image and measurements from <a href="' + nasaApp + '" target="_blank" rel="noopener">NASA Dial-A-Moon</a> · NASA / GSFC Scientific Visualization Studio · Lunar Reconnaissance Orbiter data. Time: ' + (data.time || requestTime) + ' UTC.';
+    }).catch(function () {
+      if (my !== seq) return;
+      stats.textContent = 'NASA lunar measurements are temporarily unavailable.';
+      src.textContent = 'NASA Dial-A-Moon could not be reached. No generated or cartoon Moon has been substituted.';
+      box.innerHTML = '';
+    });
   }
+
   var _upd = window.updateDash; window.updateDash = function (d) { _upd(d); cosmos(d); };
 
   /* APOD */
