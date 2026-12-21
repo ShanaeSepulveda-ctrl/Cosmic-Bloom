@@ -176,7 +176,7 @@ export async function fetchNasaMoon(date = new Date(), fetcher = globalThis.fetc
     age,
     distance,
     diameter,
-    visualizationUrl: "https://" + NASA_IMAGE_HOST + "/",
+    visualizationUrl: "https://" + NASA_IMAGE_HOST + "/gallery/moonphase/",
     source: "dial-a-moon-api",
     measurementsAreApproximate: false
   };
