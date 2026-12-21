@@ -63,3 +63,34 @@ The repository includes `.github/workflows/deploy.yml`. Push the project to the 
 ## Stack
 
 JavaScript ES modules · p5.js · Vite · ESA Gaia Archive TAP/ADQL · Web Audio API
+
+
+## Ancient Rhythm sanctuary preview
+
+The integration branch adds an **unpublished** second page at `sanctuary.html`.
+The existing Cosmic Bloom experience remains at `index.html`.
+
+For local development:
+
+```bash
+npm install
+npm run dev
+```
+
+Open the Vite URL and append `sanctuary.html` to view the sanctuary page.
+
+Run the data-preservation tests with:
+
+```bash
+npm test
+```
+
+Build both pages with:
+
+```bash
+npm run build
+```
+
+The sanctuary currently includes a responsive landing page, approximate lunar phase display, daily reflection prompt, browser-local journal, journal export, and backup/import controls for the four identified legacy Ancient Rhythm storage keys. The original Ancient Rhythm feature modules have not yet been migrated. The page is not deployed by the existing Pages workflow.
+
+The integration branch is `ancient-rhythm-sanctuary-foundation`; review it in the draft pull request before any merge or publication.
