@@ -121,7 +121,9 @@
   function annualMoonFrame(t) {
     var date = new Date(t), year = date.getUTCFullYear(), id = SVS_YEAR_IDS[year];
     if (!id) return null;
-    var hour = Math.round((t - Date.UTC(year, 0, 1)) / 36e5), frame = Math.max(1, hour + 1);
+    var yearStart = Date.UTC(year, 0, 1);
+    var hoursInYear = (Date.UTC(year + 1, 0, 1) - yearStart) / 36e5;
+    var hour = Math.round((t - yearStart) / 36e5), frame = Math.min(hoursInYear, Math.max(1, hour + 1));
     var group = Math.floor(id / 100) * 100;
     var base = 'https://svs.gsfc.nasa.gov/vis/a000000/a00' + group + '/a00' + id + '/';
     return {
