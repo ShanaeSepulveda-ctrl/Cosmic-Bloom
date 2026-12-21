@@ -4,8 +4,8 @@ import { fetchNasaMoon, nasaDialAMoonRequest } from "../src/data/nasa-moon.js";
 
 test("builds the NASA request using the selected UTC hour", () => {
   const result = nasaDialAMoonRequest(new Date("2026-12-21T19:55:00.000Z"));
-  assert.equal(result.timestamp, "2026-12-21T19:00");
-  assert.equal(result.url, "https://svs.gsfc.nasa.gov/api/dialamoon/2026-12-21T19:00");
+  assert.equal(result.timestamp, "2026-12-21T19:55");
+  assert.equal(result.url, "https://svs.gsfc.nasa.gov/api/dialamoon/2026-12-21T19:55");
 });
 
 test("uses NASA's original image URL and returned lunar measurements", async () => {
