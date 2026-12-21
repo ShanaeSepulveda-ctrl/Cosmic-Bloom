@@ -27,11 +27,11 @@
   var dash = document.getElementById('oracleDash');
   var card = document.createElement('div'); card.className = 'wisdom-card'; card.style.borderLeftColor = 'var(--blood)';
   card.innerHTML = '<span class="wisdom-label" style="color:var(--blood)">CYCLE &amp; MOON · PRIVATE TO THIS DEVICE</span>' +
-    '<div class="eng-row"><canvas class="q" id="cyWheel" width="230" height="230"></canvas><div class="eng-stat" id="cyStats"></div></div>' +
+    '<div class="eng-row"><canvas class="cycle-wheel" id="cyWheel" width="230" height="230"></canvas><div class="eng-stat" id="cyStats"></div></div>' +
     '<div class="wisdom-text" id="cyMsg" style="font-size:1.05rem;margin-top:10px"></div>' +
     '<div class="eng-cap">Outer ring: the Moon’s 29.5-day cycle (gold = lit). Red dots: where the Moon was when your bleeds began. Inner ring: your own cycle in four inner seasons. This is a reflection tool for noticing patterns, not medical advice or a contraceptive. Research on menstrual cycles and the Moon is mixed, so let your own data tell you. Ovulation timing is an estimate.</div>';
-  var qCard = Array.prototype.filter.call(dash.querySelectorAll('.wisdom-card'), function (c) { return /QUANTUM MOON/.test(c.textContent); })[0];
-  dash.insertBefore(card, qCard || null);
+  var apodCard = document.getElementById('apodCard');
+  dash.insertBefore(card, apodCard || null);
 
   function wheel(cv, a, starts, day, L, sIdx) {
     var x = cv.getContext('2d'), cx = 115, cy = 115, TAU = Math.PI * 2, at = function (deg) { return (deg - 90) * Math.PI / 180; };
