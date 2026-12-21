@@ -92,5 +92,5 @@ test("does not invent an annual NASA image for an unsupported year", () => {
 test("clamps the final 2026 frame to the last published hour", () => {
   const frame = nasaAnnualMoonFrame(new Date("2026-12-31T23:59:00.000Z"));
   assert.equal(frame.frame, 8760);
-  assert.match(frame.imageUrl, /moon\\.8760\\.jpg$/);
+  assert.match(frame.imageUrl, /moon\.8760\.jpg$/);
 });
