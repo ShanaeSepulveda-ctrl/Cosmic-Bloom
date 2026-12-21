@@ -7,21 +7,217 @@
 <meta name="description" content="Ancient Rhythm — a personal sanctuary for exploring nature, cycles, sound, creativity, and the patterns of life.">
 <title>Ancient Rhythm — The Living Sanctuary</title>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap');
-:root{font-family:'DM Sans',sans-serif;color:#f0ede2;background:#0b1713;--bg:#0b1713;--panel:#14251d;--ink:#f0ede2;--muted:#aaa99a;--gold:#d6bd82;--sage:#9bb69b;--line:rgba(222,211,174,.18);--mono:'DM Mono',monospace;--serif:'Playfair Display',Georgia,serif}
-*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:80px}body{margin:0;min-width:320px;background:radial-gradient(ellipse at 78% 5%,rgba(73,104,77,.2),transparent 34%),radial-gradient(ellipse at 5% 40%,rgba(126,94,57,.11),transparent 30%),var(--bg);color:var(--ink)}a{color:inherit;text-decoration:none}button,textarea{font:inherit}.shell{width:min(1180px,calc(100% - 56px));margin:auto}.stars{position:fixed;inset:0;pointer-events:none;z-index:-1}.stars i{position:absolute;width:2px;height:2px;background:#e4d9b7;border-radius:50%;opacity:.22;box-shadow:0 0 8px #e4d9b766}
-header{height:86px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:22px}.brand{display:flex;align-items:center;gap:12px}.mark{width:38px;height:38px;color:var(--gold)}.mark svg{width:100%;height:100%}.brand strong{display:block;font:11px var(--mono);letter-spacing:.19em}.brand small{display:block;margin-top:5px;font:8px var(--mono);letter-spacing:.18em;color:var(--muted)}nav{display:flex;gap:28px}nav a,.header-link{font:9px var(--mono);letter-spacing:.08em;color:#c2c4b7}nav a:hover,.header-link:hover{color:var(--gold)}.header-link{border:1px solid var(--line);padding:11px 13px;color:var(--gold);white-space:nowrap}
-.hero{min-height:540px;display:grid;grid-template-columns:1.35fr .75fr;gap:65px;align-items:center;padding:70px 7%;position:relative;overflow:hidden}.eyebrow{font:9px var(--mono);letter-spacing:.18em;color:var(--gold);margin:0 0 17px}.hero h1{font:400 clamp(42px,5vw,70px)/1.08 var(--serif);letter-spacing:-.04em;margin:0 0 22px}.hero h1 em,.practice h2 em{color:var(--gold);font-weight:400}.lede{max-width:540px;color:#c1c3b6;font-size:13px;line-height:1.9}.actions{display:flex;gap:24px;align-items:center;flex-wrap:wrap;margin-top:31px}.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;padding:12px 16px;border:1px solid transparent;font:9px var(--mono);letter-spacing:.04em;cursor:pointer}.gold{background:var(--gold);color:#142019;border-color:var(--gold)}.outline{background:transparent;color:var(--gold);border-color:#d6bd8270}.text-link{font-size:10px;color:#c8c8bb;border-bottom:1px solid #d6bd8270;padding-bottom:4px}
-.moon-card{width:min(100%,325px);justify-self:end;padding:23px 25px;border:1px solid var(--line);background:linear-gradient(145deg,#1c3025dd,#0d1a14e8);text-align:center;box-shadow:0 18px 55px #0004}.moon-top{display:flex;justify-content:space-between;font:8px var(--mono);letter-spacing:.13em;color:var(--muted)}.moon-top span:last-child{color:var(--sage)}.moon-top i{display:inline-block;width:5px;height:5px;background:var(--sage);border-radius:50%;margin-right:5px}.moon-wrap{height:155px;display:grid;place-items:center}.moon{width:108px;height:108px;border-radius:50%;background:#e8dfc2;position:relative;overflow:hidden;box-shadow:0 0 55px #ded3ae26,inset -8px -7px 18px #0003}.moon:before{content:"";position:absolute;inset:0 auto 0 0;width:var(--shadow-width,100%);background:#17271f;border-radius:50%}.moon[data-phase="waning"]:before{left:auto;right:0}.phase{font:19px var(--serif);margin:0 0 6px}.meta,.today{font:8px var(--mono);letter-spacing:.06em;color:var(--muted)}.today{color:var(--gold);margin:18px 0 9px}.rule{height:1px;background:var(--line);margin:16px 0}.invitation{font:italic 13px/1.65 var(--serif);color:#d4d1c5;margin:0}.orbit{position:absolute;border:1px solid #d6bd821c;border-radius:50%;pointer-events:none;width:410px;height:410px;right:-150px;top:-100px}.orbit.two{width:290px;height:290px;right:-90px;top:-40px}
-.strip{display:flex;justify-content:center;align-items:center;gap:20px;padding:18px 8px;border-block:1px solid var(--line);color:#c5c5b8}.strip span{color:var(--gold)}.strip p{font:italic 14px var(--serif);text-align:center;margin:0}
-section.explore{padding:78px 0 88px}.section-head{display:flex;justify-content:space-between;align-items:end;margin-bottom:29px}.section-head h2,.journal-head h2{font:400 37px var(--serif);margin:0}.section-note{font-size:10px;color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.card{min-height:350px;display:flex;flex-direction:column;border:1px solid var(--line);background:linear-gradient(150deg,#182b21e8,#0f1d17dd);transition:transform .2s,border-color .2s}.card:hover{transform:translateY(-3px);border-color:#d6bd8275}.card-top{display:flex;justify-content:space-between;align-items:center;padding:17px 18px 0}.glyph{font-size:20px;color:var(--gold)}.tag{font:7px var(--mono);letter-spacing:.08em;border:1px solid var(--line);padding:6px 7px;color:var(--muted)}.tag.live{color:#b2cfad;border-color:#9bb69b55}.art{height:125px;display:grid;place-items:center;position:relative;overflow:hidden;color:var(--gold)}.flower{font-size:80px;text-shadow:0 0 40px #d6bd8244}.orbit-art:before,.orbit-art:after{content:"";position:absolute;width:135px;height:62px;border:1px solid #d6bd8288;border-radius:50%;transform:rotate(-25deg)}.orbit-art:after{transform:rotate(65deg)}.cycle-art{font:48px var(--serif);gap:18px;display:flex}.cycle-art b{font-weight:400;color:var(--sage)}.waves{display:flex;align-items:center;gap:7px}.waves i{width:4px;border-radius:6px;background:linear-gradient(#ddc894,#789b81);height:calc(18px + (var(--n)*15px))}.leaf-art{font:80px var(--serif);color:#97b38e;transform:rotate(-25deg)}.books{display:flex;align-items:end;gap:7px}.books i{display:block;width:38px;height:76px;border:1px solid #d6bd8288;background:#d6bd8210}.books i:nth-child(2){height:96px;border-color:#9bb69b99}.page{width:88px;height:94px;border:1px solid #d6bd8290;padding:18px 12px;transform:rotate(-5deg)}.page i{display:block;height:1px;background:#d6bd8280;margin:9px 0}.copy{padding:0 19px 20px;display:flex;flex-direction:column;align-items:flex-start;flex:1}.kicker{font:7px var(--mono);letter-spacing:.12em;color:var(--gold);margin:0 0 8px}.copy h3{font:23px var(--serif);font-weight:400;margin:0 0 8px}.copy p:not(.kicker){font-size:10px;line-height:1.75;color:#bfc2b6;margin:0 0 16px}.card-link{font:8px var(--mono);color:var(--gold);margin-top:auto}.card-link.muted{color:#a5aa9f}
-.practice{display:grid;grid-template-columns:1fr 1fr;gap:35px;align-items:center;padding:40px 7%;border:1px solid var(--line);background:linear-gradient(110deg,#21392ab8,#12231ba3)}.practice h2{font:38px/1.2 var(--serif);font-weight:400;margin:0 0 12px}.practice p:not(.eyebrow){font-size:11px;line-height:1.8;color:#c2c6b8;max-width:420px}.practice-controls{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:20px}.practice-controls small{font:8px var(--mono);color:var(--muted)}.breath{height:205px;display:grid;place-items:center}.breath-core{width:96px;height:96px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#ded3ae66,#7692712e 60%,#1e37273d);border:1px solid #d6bd8280;box-shadow:0 0 45px #d6bd821f;font:italic 14px var(--serif);color:#e6d9b3}.breath.on .breath-core{animation:breathe 8s ease-in-out infinite}@keyframes breathe{0%,100%{transform:scale(.78)}50%{transform:scale(1.18)}}
-.journal{display:grid;grid-template-columns:.8fr 1.2fr;gap:50px;padding:80px 7%}.journal-head h2{font-size:34px}.journal-head p:last-child,.data-copy p:last-child{font-size:11px;line-height:1.8;color:var(--muted)}.editor{padding:20px;border:1px solid var(--line);background:#12231cb8}.editor label{display:flex;justify-content:space-between;gap:10px;font:8px var(--mono);color:var(--gold);margin-bottom:11px}.editor label span{color:var(--muted)}textarea{width:100%;min-height:125px;resize:vertical;padding:13px;background:#030d0966;border:1px solid var(--line);color:var(--ink);font:13px/1.7 var(--serif);outline:none}textarea:focus{border-color:#d6bd82aa}.editor-actions{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
-.data{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;border-block:1px solid var(--line);padding:30px 7%}.data-copy h2{font:25px var(--serif);margin:0}.data-tools{display:flex;gap:8px;flex-wrap:wrap}.data-tools p{width:100%;font:8px/1.7 var(--mono);color:var(--muted);margin:0}.file-label{cursor:pointer}.about{display:grid;grid-template-columns:48px 1fr;gap:16px;padding:72px 13%;align-items:start}.about-mark{font-size:35px;color:var(--gold)}.quote{font:italic 22px/1.5 var(--serif);margin:0 0 10px;color:#e5dfcb}.about small{font-size:10px;color:var(--muted)}footer{min-height:68px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:18px}footer strong{font:8px var(--mono);letter-spacing:.15em;color:var(--gold)}footer span,footer a{font:8px var(--mono);color:var(--muted)}
-button:focus-visible,a:focus-visible,.file-label:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
-@media(max-width:850px){.shell{width:calc(100% - 36px)}nav{gap:14px}.hero{padding:55px 2%;gap:28px}.grid{grid-template-columns:repeat(2,1fr)}.journal{padding:65px 2%;gap:27px}.data{padding:28px 2%;gap:25px}}
-@media(max-width:600px){.shell{width:calc(100% - 28px)}header{height:auto;min-height:76px;flex-wrap:wrap;padding:12px 0;gap:12px}.mark{width:33px;height:33px}.brand strong{font-size:9px}.header-link{margin-left:auto;font-size:8px;padding:9px}nav{order:3;width:100%;justify-content:space-between;border-top:1px solid var(--line);padding:10px 0 2px}nav a{font-size:8px}.hero{display:flex;flex-direction:column;align-items:stretch;padding:50px 0 36px;gap:30px;min-height:0}.hero h1{font-size:43px}.lede{font-size:12px}.moon-card{align-self:center}.orbit{display:none}.strip{gap:10px}.strip p{font-size:12px}.explore{padding:60px 0!important}.section-head{display:block}.section-head h2{font-size:32px}.section-note{margin-top:10px}.grid{grid-template-columns:1fr}.card{min-height:330px}.practice{grid-template-columns:1fr;padding:30px 20px;gap:8px}.practice h2{font-size:33px}.breath{height:170px}.journal{grid-template-columns:1fr;padding:60px 0;gap:20px}.journal-head h2{font-size:31px}.data{grid-template-columns:1fr;padding:25px 0;gap:13px}.data-tools .btn{flex:1}.about{grid-template-columns:32px 1fr;padding:55px 3%;gap:10px}.quote{font-size:18px}footer{padding:17px 0;align-items:flex-start;flex-direction:column;gap:8px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+@import url('https://fonts.googleapis.com/css2?family=Charm:wght@400;700&family=Cinzel:wght@400;500;600;700&family=Quicksand:wght@300;400;500;600;700&display=swap');
+:root{
+  color-scheme:dark;
+  font-family:'Quicksand',sans-serif;
+  color:#fdfbff;
+  background:#020105;
+  --space:#020105;
+  --gold:#e6ccff;
+  --glass:rgba(12,6,24,.78);
+  --blood:#ff3385;
+  --aura:#9d50bb;
+  --amethyst:#df80ff;
+  --retro:#ff6b6b;
+  --portal:#ffd700;
+  --moon-glow:#a8e6cf;
+  --zodiac:#99ccff;
+  --phase:#b388ff;
+  --ink:#fdfbff;
+  --muted:#c6b9d1;
+  --line:rgba(230,204,255,.2);
+  --cinzel:'Cinzel',Georgia,serif;
+  --charm:'Charm',cursive;
+  --body:'Quicksand',sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:88px}
+body{
+  margin:0;min-width:320px;overflow-x:hidden;
+  color:var(--ink);font-family:var(--body);
+  background:
+    radial-gradient(ellipse at 50% -10%,rgba(93,34,132,.34),transparent 42%),
+    radial-gradient(ellipse at 6% 42%,rgba(88,22,103,.2),transparent 34%),
+    radial-gradient(ellipse at 93% 72%,rgba(53,31,101,.18),transparent 36%),
+    var(--space);
+}
+body:before,body:after{content:"";position:fixed;inset:-18%;pointer-events:none;z-index:0;filter:blur(65px);opacity:.26}
+body:before{background:radial-gradient(ellipse at 28% 28%,rgba(157,80,187,.34),transparent 32%),radial-gradient(ellipse at 75% 65%,rgba(255,51,133,.12),transparent 25%)}
+body:after{background:radial-gradient(ellipse at 80% 18%,rgba(179,136,255,.18),transparent 26%);opacity:.18}
+a{color:inherit;text-decoration:none}
+button,textarea{font:inherit}
+#stars{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+#stars i{position:absolute;display:block;width:var(--size,2px);height:var(--size,2px);border-radius:50%;background:#fff;opacity:.25;box-shadow:0 0 5px 1px rgba(230,204,255,.8),0 0 12px rgba(223,128,255,.36);animation:starTwinkle var(--twinkle,4s) ease-in-out var(--delay,0s) infinite}
+@keyframes starTwinkle{0%,100%{opacity:var(--dim,.22);transform:scale(.7)}48%{opacity:1;transform:scale(1.45);box-shadow:0 0 7px 2px #fff,0 0 18px rgba(223,128,255,.9),0 0 30px rgba(157,80,187,.5)}}
+.shell{position:relative;z-index:1;width:min(1200px,calc(100% - 56px));margin:0 auto}
+header{min-height:88px;display:flex;align-items:center;justify-content:space-between;gap:22px;border-bottom:1px solid rgba(230,204,255,.13)}
+.brand{display:flex;align-items:center;gap:13px;min-width:max-content}
+.mark{width:42px;height:42px;color:var(--gold);filter:drop-shadow(0 0 9px rgba(223,128,255,.45))}
+.mark svg{width:100%;height:100%}
+.brand strong{display:block;font:600 12px var(--cinzel);letter-spacing:.16em;text-shadow:0 0 14px rgba(223,128,255,.25)}
+.brand small{display:block;margin-top:5px;font:9px var(--cinzel);letter-spacing:.17em;color:#c9b1e8}
+nav{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap}
+nav a,.header-link{font:10px var(--cinzel);letter-spacing:.06em;color:#e5d8f0;transition:.25s}
+nav a{padding:11px 14px;border:1px solid transparent;border-radius:99px}
+nav a:hover{color:#fff;border-color:rgba(230,204,255,.25);background:rgba(157,80,187,.14);text-shadow:0 0 12px var(--amethyst)}
+.header-link{padding:11px 16px;border:1px solid rgba(230,204,255,.4);border-radius:99px;color:var(--gold);white-space:nowrap;box-shadow:0 0 18px rgba(157,80,187,.13)}
+.header-link:hover{background:rgba(157,80,187,.2);box-shadow:0 0 24px rgba(223,128,255,.22)}
+.hero{min-height:620px;display:grid;grid-template-columns:1.06fr .94fr;gap:52px;align-items:center;padding:64px 5.5%;position:relative;isolation:isolate}
+.hero:before,.hero:after{content:"";position:absolute;pointer-events:none;border:1px solid rgba(230,204,255,.12);border-radius:50%;z-index:-1}
+.hero:before{width:490px;height:490px;right:1%;top:3%;box-shadow:0 0 55px rgba(157,80,187,.08),inset 0 0 50px rgba(157,80,187,.06)}
+.hero:after{width:370px;height:370px;right:6%;top:13%;border-color:rgba(255,51,133,.1)}
+.eyebrow{font:10px var(--cinzel);letter-spacing:.19em;color:#e4c8ff;margin:0 0 19px;text-shadow:0 0 12px rgba(223,128,255,.45)}
+.hero h1{font:500 clamp(40px,5vw,66px)/1.2 var(--cinzel);letter-spacing:-.035em;margin:0 0 22px;text-shadow:0 0 28px rgba(157,80,187,.25)}
+.hero h1 em,.practice h2 em{font:400 1.08em var(--charm);letter-spacing:0;color:#efcaff;text-shadow:0 0 20px rgba(223,128,255,.42)}
+.lede{max-width:550px;color:#e0d5e9;font-size:14px;line-height:1.95;font-weight:400}
+.actions{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-top:32px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:13px 21px;border:1px solid transparent;border-radius:99px;font:10px var(--cinzel);letter-spacing:.07em;cursor:pointer;transition:transform .25s,box-shadow .25s,background .25s}
+.btn:hover{transform:translateY(-2px)}
+.gold{background:linear-gradient(120deg,#f2d9ff,#d5a8ee 55%,#b987d3);color:#26132f;border-color:#f0d9ff;box-shadow:0 0 22px rgba(223,128,255,.28),inset 0 1px rgba(255,255,255,.65)}
+.gold:hover{box-shadow:0 0 30px rgba(223,128,255,.48)}
+.outline{background:rgba(157,80,187,.09);color:#eedcff;border-color:rgba(230,204,255,.52);box-shadow:inset 0 0 17px rgba(157,80,187,.09)}
+.outline:hover{background:rgba(157,80,187,.2);box-shadow:0 0 20px rgba(157,80,187,.2)}
+.text-link{font:11px var(--cinzel);color:#e2c9f4;border-bottom:1px solid rgba(230,204,255,.45);padding-bottom:5px}
+.moon-oracle{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;width:min(100%,440px);justify-self:center;padding:32px 28px 27px;text-align:center;border:1px solid rgba(230,204,255,.27);border-radius:44% 44% 38px 38px / 32% 32% 38px 38px;background:radial-gradient(ellipse at 50% 18%,rgba(102,57,132,.34),transparent 54%),linear-gradient(155deg,rgba(28,13,43,.85),rgba(8,4,19,.86));box-shadow:0 24px 70px rgba(0,0,0,.5),0 0 45px rgba(157,80,187,.17),inset 0 0 35px rgba(157,80,187,.1);overflow:hidden}
+.moon-oracle:before{content:"";position:absolute;inset:12px;border:1px solid rgba(230,204,255,.12);border-radius:inherit;pointer-events:none}
+.moon-oracle:after{content:"✧     ·     ✦     ·     ✧";position:absolute;top:17px;left:0;right:0;color:rgba(230,204,255,.65);font-size:12px;letter-spacing:.5em;pointer-events:none}
+.moon-top{display:flex;justify-content:center;gap:16px;align-items:center;flex-wrap:wrap;font:9px var(--cinzel);letter-spacing:.14em;color:#d8c6e6}
+.moon-top span:last-child{color:#d7f2e6}
+.moon-top i{display:inline-block;width:6px;height:6px;background:#a8e6cf;border-radius:50%;margin-right:6px;box-shadow:0 0 10px #a8e6cf}
+.moon-frame{position:relative;width:min(230px,66vw);aspect-ratio:1;margin:2px auto 0;display:grid;place-items:center}
+.moon-halo{position:absolute;inset:-22px;border-radius:50%;background:radial-gradient(circle,rgba(230,204,255,.18),rgba(157,80,187,.11) 48%,transparent 72%);filter:blur(5px)}
+.moon-ring{position:absolute;inset:-7px;border:1px solid rgba(230,204,255,.35);border-radius:50%;box-shadow:0 0 23px rgba(223,128,255,.16),inset 0 0 18px rgba(223,128,255,.1)}
+.moon-sphere{position:relative;width:100%;height:100%;border-radius:50%;overflow:hidden;background:radial-gradient(circle at 35% 35%,#b89acb,#31213d 62%,#090610);box-shadow:0 0 50px rgba(223,128,255,.38),0 0 95px rgba(157,80,187,.21),inset -12px -10px 22px rgba(0,0,0,.45)}
+#nasaMoon{width:100%;height:100%;border-radius:50%;overflow:hidden}
+#nasaMoon img{display:block;width:100%;height:100%;object-fit:cover}
+.moon-fallback{width:100%;height:100%;display:grid;place-items:center;color:#f2dcff;font-size:72px;text-shadow:0 0 32px #df80ff}
+.moon-details{width:100%;position:relative;z-index:1}
+.moon-kicker{font:9px var(--cinzel);letter-spacing:.18em;color:#c8a8e2;margin:0 0 7px}
+.phase{font:25px var(--cinzel);font-weight:400;margin:0 0 6px;color:#fff3ff;text-shadow:0 0 16px rgba(223,128,255,.35)}
+.meta{font-size:11px;color:#d2c4de;margin:0}
+.moon-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:18px 0 12px}
+.moon-stats div{padding:10px 5px;border:1px solid rgba(230,204,255,.15);border-radius:18px;background:rgba(255,255,255,.035)}
+.moon-stats span{display:block;font:8px var(--cinzel);letter-spacing:.07em;color:#c4b0d4;margin-bottom:6px}
+.moon-stats strong{display:block;font-size:12px;font-weight:600;color:#f4e5ff}
+.moon-source{font-size:9px;line-height:1.65;color:#bba9ca;margin:0 auto;max-width:340px}
+.moon-source a{color:#e4c8ff;text-decoration:underline;text-underline-offset:3px}
+.invitation{font:italic 15px/1.65 var(--charm);color:#eadcf3;margin:13px 0 0}
+.strip{display:flex;justify-content:center;align-items:center;gap:20px;padding:22px 8px;border-block:1px solid rgba(230,204,255,.16);color:#dbcbe8}
+.strip span{color:#efcaff;text-shadow:0 0 14px var(--amethyst)}
+.strip p{font:italic 18px var(--charm);text-align:center;margin:0}
+section.explore{padding:80px 0 92px}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:31px}
+.section-head h2,.journal-head h2{font:500 35px var(--cinzel);margin:0;color:#fff2ff;text-shadow:0 0 18px rgba(157,80,187,.2)}
+.section-note{font:italic 15px var(--charm);color:#cdbadd;margin:0}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{min-height:350px;display:flex;flex-direction:column;position:relative;overflow:hidden;border:1px solid rgba(230,204,255,.2);border-radius:30px;background:radial-gradient(ellipse at 50% 0%,rgba(157,80,187,.17),transparent 58%),linear-gradient(155deg,rgba(27,14,42,.9),rgba(10,5,20,.88));box-shadow:0 12px 38px rgba(0,0,0,.27),inset 0 1px rgba(255,255,255,.06);transition:transform .3s,border-color .3s,box-shadow .3s}
+.card:before{content:"";position:absolute;inset:8px;border:1px solid rgba(230,204,255,.08);border-radius:24px;pointer-events:none}
+.card:hover{transform:translateY(-5px);border-color:rgba(230,204,255,.52);box-shadow:0 18px 44px rgba(0,0,0,.38),0 0 30px rgba(157,80,187,.15)}
+.card-top{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:19px 21px 0}
+.glyph{font-size:23px;color:#efd8ff;text-shadow:0 0 17px rgba(223,128,255,.55)}
+.tag{font:8px var(--cinzel);letter-spacing:.07em;border:1px solid rgba(230,204,255,.24);border-radius:99px;padding:7px 10px;color:#cdbadd;background:rgba(157,80,187,.08)}
+.tag.live{color:#d7f2e6;border-color:rgba(168,230,207,.38);background:rgba(168,230,207,.07)}
+.art{height:128px;display:grid;place-items:center;position:relative;overflow:hidden;color:var(--gold)}
+.art:before{content:"";position:absolute;width:145px;height:105px;border-radius:50%;background:radial-gradient(circle,rgba(157,80,187,.28),transparent 70%);filter:blur(7px)}
+.flower{font-size:82px;line-height:1;text-shadow:0 0 25px rgba(223,128,255,.6),0 0 55px rgba(157,80,187,.5)}
+.orbit-art:after{content:"";position:absolute;width:140px;height:62px;border:1px solid rgba(230,204,255,.72);border-radius:50%;transform:rotate(-28deg);box-shadow:0 0 16px rgba(223,128,255,.16)}
+.cycle-art{font:49px var(--cinzel);gap:18px;display:flex}
+.cycle-art b{font-weight:400;color:#f2b3e6;text-shadow:0 0 14px var(--blood)}
+.waves{display:flex;align-items:center;gap:7px}
+.waves i{width:4px;border-radius:99px;background:linear-gradient(#f2d7ff,#9d50bb,#ff80b9);height:calc(18px + (var(--n)*15px));box-shadow:0 0 10px rgba(223,128,255,.5)}
+.leaf-art{font:80px var(--charm);color:#d9c4f4;transform:rotate(-25deg);text-shadow:0 0 18px rgba(223,128,255,.3)}
+.books{display:flex;align-items:end;gap:7px}
+.books i{display:block;width:33px;height:76px;border:1px solid rgba(230,204,255,.52);border-radius:7px 7px 2px 2px;background:linear-gradient(90deg,rgba(157,80,187,.25),rgba(230,204,255,.05));box-shadow:0 0 13px rgba(157,80,187,.12)}
+.books i:nth-child(2){height:96px;border-color:rgba(255,51,133,.45)}
+.page{width:88px;height:94px;border:1px solid rgba(230,204,255,.62);border-radius:8px 18px 18px 8px;padding:18px 12px;transform:rotate(-5deg);background:rgba(157,80,187,.1);box-shadow:0 0 22px rgba(157,80,187,.16)}
+.page i{display:block;height:1px;background:rgba(230,204,255,.55);margin:9px 0}
+.copy{padding:0 22px 22px;display:flex;flex-direction:column;align-items:flex-start;flex:1;position:relative;z-index:1}
+.kicker{font:8px var(--cinzel);letter-spacing:.11em;color:#d9b6f2;margin:0 0 9px}
+.copy h3{font:500 21px var(--cinzel);font-weight:500;margin:0 0 10px;color:#fff1ff}
+.copy p:not(.kicker){font-size:11px;line-height:1.8;color:#d1c4de;margin:0 0 17px}
+.card-link{font:9px var(--cinzel);letter-spacing:.06em;color:#efceff;margin-top:auto;text-shadow:0 0 12px rgba(223,128,255,.28)}
+.card-link.muted{color:#b5a3c4}
+.practice{display:grid;grid-template-columns:1fr 1fr;gap:35px;align-items:center;padding:43px 7%;border:1px solid rgba(230,204,255,.2);border-radius:42px;background:radial-gradient(ellipse at 78% 50%,rgba(157,80,187,.22),transparent 50%),linear-gradient(110deg,rgba(32,14,47,.9),rgba(12,6,24,.92));box-shadow:0 18px 50px rgba(0,0,0,.25),inset 0 1px rgba(255,255,255,.06)}
+.practice h2{font:500 37px/1.22 var(--cinzel);margin:0 0 12px;color:#fff1ff}
+.practice p:not(.eyebrow){font-size:12px;line-height:1.9;color:#d0c0dc;max-width:430px}
+.practice-controls{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:20px}
+.practice-controls small{font-size:10px;color:#bcaacb}
+.breath{height:205px;display:grid;place-items:center;position:relative}
+.breath:before,.breath:after{content:"";position:absolute;border:1px solid rgba(230,204,255,.15);border-radius:50%;width:174px;height:174px}
+.breath:after{width:132px;height:132px;border-color:rgba(255,51,133,.17)}
+.breath-core{width:96px;height:96px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,rgba(242,217,255,.75),rgba(157,80,187,.4) 60%,rgba(30,13,42,.8));border:1px solid rgba(230,204,255,.65);box-shadow:0 0 45px rgba(223,128,255,.32),inset 0 0 22px rgba(255,255,255,.14);font:italic 16px var(--charm);color:#fff}
+.breath.on .breath-core{animation:breathe 8s ease-in-out infinite}
+@keyframes breathe{0%,100%{transform:scale(.78)}50%{transform:scale(1.18)}}
+.journal{display:grid;grid-template-columns:.8fr 1.2fr;gap:50px;padding:82px 7%}
+.journal-head h2{font-size:33px}
+.journal-head p:last-child,.data-copy p:last-child{font-size:12px;line-height:1.9;color:#c2b2cf}
+.editor{padding:23px;border:1px solid rgba(230,204,255,.2);border-radius:30px;background:linear-gradient(145deg,rgba(27,14,42,.84),rgba(8,4,17,.85));box-shadow:0 18px 40px rgba(0,0,0,.22)}
+.editor label{display:flex;justify-content:space-between;gap:10px;font:9px var(--cinzel);letter-spacing:.08em;color:#e6ccff;margin-bottom:13px}
+.editor label span{font:10px var(--body);color:#bcaacb}
+textarea{width:100%;min-height:135px;resize:vertical;padding:16px 17px;background:rgba(2,1,5,.57);border:1px solid rgba(230,204,255,.18);border-radius:20px;color:var(--ink);font:16px/1.7 var(--charm);outline:none}
+textarea:focus{border-color:rgba(230,204,255,.7);box-shadow:0 0 17px rgba(157,80,187,.16)}
+.editor-actions{display:flex;gap:9px;margin-top:14px;flex-wrap:wrap}
+.data{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;border-block:1px solid rgba(230,204,255,.17);padding:33px 7%}
+.data-copy h2{font:500 27px var(--cinzel);margin:0;color:#fff2ff}
+.data-tools{display:flex;gap:9px;flex-wrap:wrap}
+.data-tools p{width:100%;font:10px/1.75 var(--body);color:#bba9c9;margin:0}
+.file-label{cursor:pointer}
+.about{display:grid;grid-template-columns:48px 1fr;gap:16px;padding:76px 13%;align-items:start}
+.about-mark{font-size:39px;color:#efceff;text-shadow:0 0 22px rgba(223,128,255,.62)}
+.quote{font:italic 25px/1.5 var(--charm);margin:0 0 10px;color:#f0e3fa}
+.about small{font-size:11px;line-height:1.7;color:#bfaecc}
+footer{min-height:78px;border-top:1px solid rgba(230,204,255,.15);display:flex;justify-content:space-between;align-items:center;gap:18px}
+footer strong{font:10px var(--cinzel);letter-spacing:.15em;color:#e6ccff}
+footer span,footer a{font:9px var(--cinzel);color:#bca9ca}
+button:focus-visible,a:focus-visible,.file-label:focus-visible{outline:2px solid #e6ccff;outline-offset:4px}
+button:disabled{opacity:.4;cursor:not-allowed;transform:none}
+@media(max-width:900px){
+  .shell{width:calc(100% - 38px)}
+  nav{gap:2px}
+  nav a{padding:10px 9px;font-size:9px}
+  .hero{padding:56px 2%;gap:28px}
+  .grid{grid-template-columns:repeat(2,1fr)}
+  .journal{padding:68px 2%;gap:28px}
+  .data{padding:30px 2%;gap:25px}
+}
+@media(max-width:650px){
+  .shell{width:calc(100% - 28px)}
+  header{min-height:0;flex-wrap:wrap;padding:14px 0 11px;gap:12px}
+  .mark{width:35px;height:35px}
+  .brand strong{font-size:10px}
+  .brand small{font-size:8px}
+  .header-link{margin-left:auto;font-size:8px;padding:9px 12px}
+  nav{order:3;width:100%;justify-content:space-between;border-top:1px solid rgba(230,204,255,.12);padding-top:8px}
+  nav a{font-size:8px;padding:9px 7px}
+  .hero{display:flex;flex-direction:column;align-items:stretch;padding:48px 1% 42px;gap:34px;min-height:0}
+  .hero h1{font-size:clamp(37px,10vw,48px)}
+  .lede{font-size:12px}
+  .moon-oracle{width:min(100%,410px);padding:33px 21px 23px}
+  .moon-frame{width:205px}
+  .strip{gap:10px;padding:17px 2px}
+  .strip p{font-size:15px}
+  .explore{padding:62px 0!important}
+  .section-head{display:block}
+  .section-head h2{font-size:28px}
+  .section-note{margin-top:9px}
+  .grid{grid-template-columns:1fr;gap:15px}
+  .card{min-height:325px}
+  .practice{grid-template-columns:1fr;padding:31px 21px;gap:8px;border-radius:30px}
+  .practice h2{font-size:31px}
+  .breath{height:170px}
+  .journal{grid-template-columns:1fr;padding:62px 1%;gap:22px}
+  .journal-head h2{font-size:28px}
+  .data{grid-template-columns:1fr;padding:27px 1%;gap:16px}
+  .data-tools .btn{flex:1}
+  .about{grid-template-columns:30px 1fr;padding:56px 3%;gap:10px}
+  .quote{font-size:21px}
+  footer{padding:17px 1%;align-items:flex-start;flex-direction:column;gap:8px}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
+}
 </style>
 </head>
 <body>
@@ -35,7 +231,25 @@ button:focus-visible,a:focus-visible,.file-label:focus-visible{outline:2px solid
 <main>
 <section class="hero" id="today">
 <div><p class="eyebrow">✧ &nbsp; A SPACE TO NOTICE, LEARN &amp; CREATE</p><h1>Remember the rhythms.<br><em>Reconnect with life.</em></h1><p class="lede">A personal sanctuary for exploring the living patterns around us and within us — through nature, astronomy, sound, reflection, and imagination.</p><div class="actions"><a class="btn gold" href="#explore">Begin exploring ↗</a><a class="text-link" href="#journal">Take a moment to reflect</a></div></div>
-<aside class="moon-card" aria-label="Today's approximate lunar phase"><div class="moon-top"><span>YOUR DAILY RHYTHM</span><span><i></i>TODAY</span></div><div class="moon-wrap"><div class="moon" id="moon" aria-hidden="true"></div></div><p class="phase" id="phase">Finding today's Moon…</p><p class="meta" id="meta">Approximate lunar phase</p><div class="rule"></div><p class="today" id="date"></p><p class="invitation" id="invitation">Pause for a moment. Notice what is changing around you, and what is asking for your attention.</p></aside>
+<aside class="moon-oracle" aria-label="Today's NASA lunar observatory">
+  <div class="moon-top"><span>✧ NASA / GSFC</span><span><i></i>LUNAR OBSERVATORY</span></div>
+  <div class="moon-frame">
+    <div class="moon-halo"></div><div class="moon-ring"></div>
+    <div class="moon-sphere"><div id="nasaMoon"><div class="moon-fallback" aria-hidden="true">☾</div></div></div>
+  </div>
+  <div class="moon-details">
+    <p class="moon-kicker">THE MOON, AS SHE IS TODAY</p>
+    <p class="phase" id="phase">Finding today's Moon…</p>
+    <p class="meta" id="meta">Loading lunar data…</p>
+    <div class="moon-stats" aria-label="Lunar measurements">
+      <div><span>ILLUMINATED</span><strong id="moonIllum">—</strong></div>
+      <div><span>MOON AGE</span><strong id="moonAge">—</strong></div>
+      <div><span>DISTANCE</span><strong id="moonDistance">—</strong></div>
+    </div>
+    <p class="moon-source" id="moonSource">NASA / GSFC Scientific Visualization Studio · Lunar Reconnaissance Orbiter data.</p>
+    <p class="invitation" id="invitation">Pause for a moment. Notice what is changing around you, and what is asking for your attention.</p>
+  </div>
+</aside>
 <div class="orbit"></div><div class="orbit two"></div>
 </section>
 <div class="strip"><span>✧</span><p>Not a destination to reach. A relationship with life to keep discovering.</p><span>✧</span></div>
@@ -61,7 +275,62 @@ const JOURNAL_KEY='ar_sanctuary_journal_v1';
 const $=id=>document.getElementById(id);
 function read(key,fallback){try{const value=localStorage.getItem(key);return value===null?fallback:JSON.parse(value)}catch{return fallback}}
 function download(data,name){const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=name;a.hidden=true;document.body.append(a);a.click();a.remove();URL.revokeObjectURL(url)}
-function daily(){const now=new Date(),period=29.530588853,ref=Date.UTC(2000,0,6,18,14),age=((now.getTime()-ref)/86400000%period+period)%period,f=age/period,lit=Math.round((1-Math.cos(2*Math.PI*f))/2*100),names=['New Moon','Waxing Crescent','First Quarter','Waxing Gibbous','Full Moon','Waning Gibbous','Last Quarter','Waning Crescent'];$('phase').textContent=names[Math.round(f*8)%8];$('meta').textContent=lit+'% illuminated · day '+age.toFixed(1)+' of the lunar cycle';$('date').textContent=now.toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric',year:'numeric'}).toUpperCase();$('moon').style.setProperty('--shadow-width',(100-lit)+'%');$('moon').dataset.phase=f<.5?'waxing':'waning';const prompts=['Pause for a moment. Notice what is changing around you, and what is asking for your attention.','Find one small living thing nearby. What does it need in order to thrive?','Listen for a sound you usually overlook. Let yourself follow it for a few breaths.','Notice where you are holding effort. Is there anything you can soften, even slightly?','Look toward the sky. What can you observe directly, before adding a story to it?','Name something you are learning to make room for. What would patience look like today?','Step outside if you can. Notice the temperature, the light, and the texture of the air.'];const doy=Math.floor((Date.UTC(now.getFullYear(),now.getMonth(),now.getDate())-Date.UTC(now.getFullYear(),0,0))/86400000);$('invitation').textContent=prompts[doy%prompts.length]}
+function daily(){
+  const now=new Date(),period=29.530588853,ref=Date.UTC(2000,0,6,18,14);
+  const age=((now.getTime()-ref)/86400000%period+period)%period,f=age/period;
+  const lit=(1-Math.cos(2*Math.PI*f))/2*100;
+  const names=['New Moon','Waxing Crescent','First Quarter','Waxing Gibbous','Full Moon','Waning Gibbous','Last Quarter','Waning Crescent'];
+  $('phase').textContent=names[Math.round(f*8)%8];
+  $('meta').textContent=lit.toFixed(1)+'% illuminated · day '+age.toFixed(1)+' of the lunar cycle';
+  $('date').textContent=now.toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric',year:'numeric'}).toUpperCase();
+  $('moonIllum').textContent=lit.toFixed(1)+'%';
+  $('moonAge').textContent=age.toFixed(1)+' days';
+  $('moonDistance').textContent='—';
+  const prompts=[
+    'Pause for a moment. Notice what is changing around you, and what is asking for your attention.',
+    'Find one small living thing nearby. What does it need in order to thrive?',
+    'Listen for a sound you usually overlook. Let yourself follow it for a few breaths.',
+    'Notice where you are holding effort. Is there anything you can soften, even slightly?',
+    'Look toward the sky. What can you observe directly, before adding a story to it?',
+    'Name something you are learning to make room for. What would patience look like today?',
+    'Step outside if you can. Notice the temperature, the light, and the texture of the air.'
+  ];
+  const doy=Math.floor((Date.UTC(now.getFullYear(),now.getMonth(),now.getDate())-Date.UTC(now.getFullYear(),0,0))/86400000);
+  $('invitation').textContent=prompts[doy%prompts.length];
+  return {age,illumination:lit,now};
+}
+function nasaMoon(lunar){
+  const ids={2026:5587};
+  const year=lunar.now.getUTCFullYear(),id=ids[year],box=$('nasaMoon');
+  const fallback=()=>{box.innerHTML='<div class="moon-fallback" aria-label="NASA lunar image unavailable">☾</div>'};
+  if(!id){
+    $('moonSource').textContent='NASA / GSFC publishes a new Dial-A-Moon image series by year. The current-year image is not available here yet; the phase and illumination shown above are calculated locally.';
+    fallback();
+    return;
+  }
+  const base='https://svs.gsfc.nasa.gov/vis/a000000/a00'+(Math.floor(id/100)*100)+'/a00'+id+'/';
+  const frame=Math.floor((lunar.now.getTime()-Date.UTC(year,0,1))/3600000)+1;
+  const image=new Image();
+  image.alt='The Moon today — NASA/GSFC Scientific Visualization Studio, based on Lunar Reconnaissance Orbiter data';
+  image.onload=()=>{box.innerHTML='';box.appendChild(image);};
+  image.onerror=()=>{fallback();$('moonSource').textContent='NASA Dial-A-Moon imagery could not be reached just now. The lunar phase above is calculated locally.'};
+  image.src=base+'frames/730x730_1x1_30p/moon.'+String(frame).padStart(4,'0')+'.jpg';
+  $('moonSource').innerHTML='Moon image: <a href="https://svs.gsfc.nasa.gov/'+id+'/" target="_blank" rel="noopener noreferrer">NASA / GSFC Scientific Visualization Studio</a>, using LRO data. Measurements load from NASA’s hourly series when available.';
+  fetch(base+'mooninfo_'+year+'.json').then(r=>{if(!r.ok)throw new Error('NASA data unavailable');return r.json()}).then(data=>{
+    const entry=Array.isArray(data)?data[frame-1]:null;
+    if(!entry)return;
+    const pick=pattern=>{for(const key of Object.keys(entry)){if(pattern.test(key))return Number.parseFloat(entry[key])}return NaN};
+    const phase=pick(/^phase/i),age=pick(/^age/i),distance=pick(/^dist/i);
+    if(Number.isFinite(phase)){
+      const percent=phase<=1?phase*100:phase;
+      $('moonIllum').textContent=percent.toFixed(1)+'%';
+      $('meta').textContent=percent.toFixed(1)+'% illuminated · NASA hourly lunar data';
+    }
+    if(Number.isFinite(age))$('moonAge').textContent=age.toFixed(1)+' days';
+    if(Number.isFinite(distance))$('moonDistance').textContent=Math.round(distance).toLocaleString()+' km';
+    $('moonSource').innerHTML='Live hourly measurements and image: <a href="https://svs.gsfc.nasa.gov/'+id+'/" target="_blank" rel="noopener noreferrer">NASA / GSFC Scientific Visualization Studio</a> · Lunar Reconnaissance Orbiter data.';
+  }).catch(()=>{});
+}
 function journal(){const now=new Date(),key=now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0')+'-'+String(now.getDate()).padStart(2,'0'),entry=$('entry');const all=read(JOURNAL_KEY,{});entry.value=all[key]||'';$('saved').textContent=entry.value?'Saved on this device':'Not saved yet';let timer;function save(){try{const latest=read(JOURNAL_KEY,{});latest[key]=entry.value;localStorage.setItem(JOURNAL_KEY,JSON.stringify(latest));$('saved').textContent='Saved locally · '+new Date().toLocaleTimeString([],{hour:'numeric',minute:'2-digit'})}catch{$('saved').textContent='Unable to save in this browser'}}$('save').addEventListener('click',save);entry.addEventListener('input',()=>{clearTimeout(timer);$('saved').textContent='Saving…';timer=setTimeout(save,500)});$('export-journal').addEventListener('click',()=>download({format:'ancient-rhythm-journal',version:1,exportedAt:new Date().toISOString(),entries:read(JOURNAL_KEY,{})},'ancient-rhythm-journal.json'))}
 function legacy(){const keys=['ancestral_moon_v89','ar_compass','ar_loc','ar_quest'];$('legacy-export').addEventListener('click',()=>{try{const b=downloadLegacyBackup(localStorage);$('legacy-status').textContent='Backup downloaded · '+Object.keys(b.keys).length+' of 4 known keys contained data.'}catch(e){$('legacy-status').textContent='Backup unavailable: '+e.message}});$('legacy-import').addEventListener('change',async e=>{const [file]=e.target.files||[];if(!file)return;try{const b=JSON.parse(await file.text());const result=importLegacyBackup(b,localStorage);$('legacy-status').textContent='Import complete: '+result.imported.length+' imported · '+result.merged.length+' merged · '+result.unchanged.length+' unchanged · '+result.conflicts.length+' conflicts. Existing entries were preserved.'}catch(error){$('legacy-status').textContent='Not imported: '+error.message}finally{e.target.value=''}})}
 function breathing(){let on=false,inhale=true,timer=0;const stage=$('breath'),button=$('breath-toggle'),label=$('breath-label');function stop(){on=false;clearInterval(timer);stage.classList.remove('on');button.textContent='Begin a quiet moment';label.textContent='Breathe';$('breath-status').textContent='Four counts in · four counts out'}button.addEventListener('click',()=>{if(on){stop();return}on=true;inhale=true;stage.classList.add('on');button.textContent='End this moment';label.textContent='Inhale';$('breath-status').textContent='Breathe gently; skip the holds if they do not feel comfortable.';timer=setInterval(()=>{inhale=!inhale;label.textContent=inhale?'Inhale':'Exhale'},4000)})}
@@ -74,7 +343,7 @@ if(!isGitHubPagesOrigin){
   if(importLabel){importLabel.setAttribute('aria-disabled','true');importLabel.style.opacity='.45';importLabel.style.pointerEvents='none';}
   $('legacy-status').textContent='Preview-only: the original tracker backup and import controls are intentionally inactive here.';
 }
-const starRoot=$('stars'),fragment=document.createDocumentFragment();for(let i=0;i<48;i++){const s=document.createElement('i');s.style.left=((i*37+13)%100)+'%';s.style.top=((i*61+7)%100)+'%';s.style.opacity=String(.08+(i*11%20)/100);fragment.append(s)}starRoot.append(fragment);daily();journal();legacy();breathing();
+const starRoot=$('stars'),fragment=document.createDocumentFragment();for(let i=0;i<190;i++){const s=document.createElement('i');s.style.left=(Math.random()*100)+'%';s.style.top=(Math.random()*100)+'%';s.style.setProperty('--size',(0.7+Math.random()*2.0)+'px');s.style.setProperty('--twinkle',(2.4+Math.random()*5.5)+'s');s.style.setProperty('--delay',(-Math.random()*7)+'s');s.style.setProperty('--dim',(0.12+Math.random()*0.35).toFixed(2));fragment.append(s)}starRoot.append(fragment);const lunar=daily();nasaMoon(lunar);journal();legacy();breathing();
 </script>
 </body>
 </html>
