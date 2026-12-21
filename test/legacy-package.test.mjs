@@ -29,3 +29,11 @@ test('legacy storage keys match the migration helper',async()=>{
  for(const key of ['ar_compass','ar_loc','ar_quest']) assert.ok(awaken.includes("'"+key+"'"),'missing '+key);
  for(const key of ['ancestral_moon_v89','ar_compass','ar_loc','ar_quest']) assert.ok(helper.includes("'"+key+"'"),'backup helper missing '+key);
 });
+
+test('keeps legacy storage controls disabled on third-party previews',async()=>{
+ const html=await read('sanctuary.html');
+ assert.match(html,/const isGitHubPagesOrigin=location\.hostname==='shanaesepulveda-ctrl\.github\.io'/);
+ assert.match(html,/legacy-export'\)\.disabled=true/);
+ assert.match(html,/legacy-import'\)\.disabled=true/);
+ assert.match(html,/cannot see or change entries saved by your live Ancient Rhythm site/);
+});
