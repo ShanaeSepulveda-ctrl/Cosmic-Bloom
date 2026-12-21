@@ -27,7 +27,7 @@ A generative artwork combining a small sample of Gaia DR4 stellar catalogue meas
 
 ## Gaia data delivery
 
-The preferred browser source is a small first-party JSON snapshot at public/data/gaia-dr4-sample.json. The snapshot is retrieved directly from the official ESA Gaia Archive by the GitHub Actions workflow in .github/workflows/refresh-gaia-snapshot.yml. It refreshes every six hours and also runs when the workflow or its query script changes on the main branch. Because visitors request the JSON from the same site that serves Cosmic Bloom, the normal experience no longer depends on browser cross-origin access to ESA.
+The preferred browser source is a small first-party JSON snapshot at public/data/gaia-dr4-sample.json. The snapshot is retrieved directly from the official ESA Gaia Archive by the GitHub Actions workflow in .github/workflows/refresh-gaia-snapshot.yml. ESA TAP JSON arrives as column metadata plus arrays of row values; the app and publisher explicitly convert that native format into named Gaia fields. It refreshes every six hours and also runs when the workflow or its query script changes on the main branch. Because visitors request the JSON from the same site that serves Cosmic Bloom, the normal experience no longer depends on browser cross-origin access to ESA.
 
 The page retains two backups: a direct live TAP query if the local snapshot is not yet available, and a device-local copy of the public Gaia rows if a previous load succeeded. When none of those sources is available, the artwork remains usable in procedural-only mode and clearly labels those generated points as non-catalogue data.
 

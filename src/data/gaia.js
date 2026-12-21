@@ -1,11 +1,8 @@
 /**
  * Gaia DR4 catalogue access.
  *
- * Preferred source: a small first-party snapshot refreshed from the official
- * ESA Gaia Archive by GitHub Actions. This avoids requiring every visitor's
- * browser to make a cross-origin archive request.
- *
- * Backups: a live public TAP query and a device-local copy of the public data.
+ * Preferred source: a first-party snapshot refreshed from the official ESA
+ * Gaia Archive. A direct TAP query and a device-local copy remain as backups.
  */
 const GAIA_TAP_SYNC = "https://gea.esac.esa.int/tap-server/tap/sync";
 const CACHE_VERSION = 1;
@@ -37,6 +34,33 @@ export const GAIA_DR4_METADATA = {
   sampleDescription:
     "Up to 1,800 bright sources selected from Gaia DR4 random_index < 100,000. This is an illustrative sample, not a complete or statistically uniform sky census."
 };
+
+/**
+ * ESA TAP FORMAT=json responses use { metadata: [...], data: [[...], ...] }.
+ * Accept that native structure and an array-of-objects for test/legacy clients.
+ */
+export function parseGaiaTapPayload(payload) {
+  if (Array.isArray(payload)) return payload;
+
+  if (
+    !payload ||
+    !Array.isArray(payload.metadata) ||
+    !Array.isArray(payload.data)
+  ) {
+    throw new Error("Gaia Archive returned an unexpected table format.");
+  }
+
+  const columnNames = payload.metadata.map((column) => column?.name);
+  if (!columnNames.length || columnNames.some((name) => typeof name !== "string" || !name)) {
+    throw new Error("Gaia Archive returned invalid column metadata.");
+  }
+
+  return payload.data
+    .filter((row) => Array.isArray(row))
+    .map((row) => Object.fromEntries(
+      columnNames.map((name, index) => [name, row[index]])
+    ));
+}
 
 export async function fetchGaiaSnapshot({ signal, fetchImpl = globalThis.fetch } = {}) {
   if (typeof fetchImpl !== "function") {
@@ -103,11 +127,10 @@ export async function fetchGaiaDR4({ signal, fetchImpl = globalThis.fetch } = {}
   }
 
   const payload = await response.json();
-  if (!Array.isArray(payload)) {
-    throw new Error("Gaia Archive returned an unexpected table format.");
-  }
+  const stars = parseGaiaTapPayload(payload)
+    .map(normalizeArchiveRow)
+    .filter(Boolean);
 
-  const stars = payload.map(normalizeArchiveRow).filter(Boolean);
   if (!stars.length) {
     throw new Error("Gaia Archive returned no usable catalogue rows.");
   }
@@ -218,8 +241,8 @@ function normalizeArchiveRow(row) {
     sourceId: String(row.source_id ?? row.sourceId ?? ""),
     ra,
     dec,
-    pmraMasYr: finiteOrNull(row.pmra),
-    pmdecMasYr: finiteOrNull(row.pmdec),
+    pmraMasYr: finiteOrNull(row.pmra ?? row.pmraMasYr),
+    pmdecMasYr: finiteOrNull(row.pmdec ?? row.pmdecMasYr),
     gMagnitude: finiteOrNull(row.phot_g_mean_mag ?? row.gMagnitude),
     bpMinusRp: finiteOrNull(row.bp_rp ?? row.bpMinusRp)
   };

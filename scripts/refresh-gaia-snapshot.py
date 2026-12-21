@@ -23,6 +23,34 @@ QUERY = "\n".join([
 ])
 
 
+def rows_from_tap_payload(payload):
+    """Convert ESA TAP JSON metadata + row arrays into named dictionaries."""
+    if isinstance(payload, list):
+        return payload
+
+    if not isinstance(payload, dict):
+        raise RuntimeError("Gaia returned an unexpected JSON response.")
+
+    metadata = payload.get("metadata")
+    data = payload.get("data")
+    if not isinstance(metadata, list) or not isinstance(data, list):
+        raise RuntimeError("Gaia returned an unexpected JSON table response.")
+
+    column_names = [column.get("name") for column in metadata if isinstance(column, dict)]
+    if not column_names or len(column_names) != len(metadata) or any(not name for name in column_names):
+        raise RuntimeError("Gaia returned invalid column metadata.")
+
+    rows = []
+    for row in data:
+        if not isinstance(row, list):
+            continue
+        rows.append({
+            name: row[index] if index < len(row) else None
+            for index, name in enumerate(column_names)
+        })
+    return rows
+
+
 def number_or_none(value):
     if value is None or value == "":
         return None
@@ -53,11 +81,8 @@ def main():
     with urlopen(request, timeout=180) as response:
         payload = json.loads(response.read().decode("utf-8"))
 
-    if not isinstance(payload, list):
-        raise RuntimeError("Gaia returned an unexpected JSON table response.")
-
     stars = []
-    for row in payload:
+    for row in rows_from_tap_payload(payload):
         ra = number_or_none(row.get("ra"))
         dec = number_or_none(row.get("dec"))
         if ra is None or dec is None or not (0 <= ra <= 360 and -90 <= dec <= 90):

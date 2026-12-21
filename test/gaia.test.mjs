@@ -4,11 +4,30 @@ import {
   fetchGaiaDR4,
   fetchGaiaSnapshot,
   loadGaiaDR4,
+  parseGaiaTapPayload,
   readCachedGaiaDR4,
   writeCachedGaiaDR4,
   GAIA_DR4_CACHE_KEY,
   GAIA_DR4_METADATA
 } from "../src/data/gaia.js";
+
+const tapMetadata = [
+  "source_id",
+  "ra",
+  "dec",
+  "pmra",
+  "pmdec",
+  "phot_g_mean_mag",
+  "bp_rp"
+].map((name) => ({ name, datatype: "double" }));
+
+const tapPayload = {
+  metadata: tapMetadata,
+  data: [
+    [1234567890123456789, 12.5, -30.25, 4.2, -1.1, 8.4, 0.72],
+    [9876543210123456789, 200.1, 42.3, null, null, 11.2, null]
+  ]
+};
 
 const archiveRows = [
   {
@@ -36,17 +55,15 @@ const snapshotPayload = {
   table: "gaiadr4.gaia_source",
   referenceEpoch: "J2017.5",
   retrievedAt: "2026-12-21T12:00:00.000Z",
-  stars: [
-    {
-      sourceId: "snapshot-star",
-      ra: 12.5,
-      dec: -30.25,
-      pmraMasYr: 4.2,
-      pmdecMasYr: -1.1,
-      gMagnitude: 8.4,
-      bpMinusRp: 0.72
-    }
-  ]
+  stars: [{
+    sourceId: "snapshot-star",
+    ra: 12.5,
+    dec: -30.25,
+    pmraMasYr: 4.2,
+    pmdecMasYr: -1.1,
+    gMagnitude: 8.4,
+    bpMinusRp: 0.72
+  }]
 };
 
 function makeStorage() {
@@ -64,7 +81,7 @@ function makeStorage() {
   };
 }
 
-test("queries a capped random subset without ordering the entire catalogue by magnitude", () => {
+test("queries a capped random subset without sorting the full catalogue by magnitude", () => {
   assert.match(GAIA_DR4_METADATA.adql, /SELECT TOP 1800/i);
   assert.match(GAIA_DR4_METADATA.adql, /random_index\s*<\s*100000/i);
   assert.match(GAIA_DR4_METADATA.adql, /gaiadr4\.gaia_source/i);
@@ -72,6 +89,14 @@ test("queries a capped random subset without ordering the entire catalogue by ma
   assert.match(GAIA_DR4_METADATA.adql, /ORDER\s+BY\s+random_index/i);
   assert.doesNotMatch(GAIA_DR4_METADATA.adql, /ORDER\s+BY\s+phot_g_mean_mag/i);
   assert.equal(GAIA_DR4_METADATA.referenceEpoch, "J2017.5");
+});
+
+test("maps the ESA TAP JSON column metadata and row arrays into named fields", () => {
+  const rows = parseGaiaTapPayload(tapPayload);
+  assert.equal(rows.length, 2);
+  assert.equal(rows[0].source_id, 1234567890123456789);
+  assert.equal(rows[0].ra, 12.5);
+  assert.equal(rows[1].bp_rp, null);
 });
 
 test("loads a validated first-party Gaia snapshot and maps its sample", async () => {
@@ -91,7 +116,7 @@ test("loads a validated first-party Gaia snapshot and maps its sample", async ()
   assert.equal(result.retrievedAt, "2026-12-21T12:00:00.000Z");
 });
 
-test("rejects a malformed or empty first-party Gaia snapshot", async () => {
+test("rejects malformed or empty first-party Gaia snapshots", async () => {
   await assert.rejects(
     fetchGaiaSnapshot({
       fetchImpl: async () => ({ ok: true, json: async () => ({ release: "Gaia DR3" }) })
@@ -128,7 +153,7 @@ test("prefers the first-party snapshot and does not contact the external archive
   assert.equal(result.cacheSaved, true);
 });
 
-test("fetches and maps catalogue measurements from the ESA TAP response", async () => {
+test("fetches and maps ESA TAP rows returned in their native JSON format", async () => {
   let requestedUrl = "";
   let requestOptions;
 
@@ -136,7 +161,7 @@ test("fetches and maps catalogue measurements from the ESA TAP response", async 
     fetchImpl: async (url, options) => {
       requestedUrl = url;
       requestOptions = options;
-      return { ok: true, json: async () => archiveRows };
+      return { ok: true, json: async () => tapPayload };
     }
   });
 
@@ -156,11 +181,17 @@ test("fetches and maps catalogue measurements from the ESA TAP response", async 
   assert.equal(stars[1].bpMinusRp, null);
 });
 
-test("rejects an invalid or empty archive result", async () => {
-  await assert.rejects(
-    fetchGaiaDR4({
-      fetchImpl: async () => ({ ok: true, json: async () => ({ rows: [] }) })
-    }),
+test("still accepts array-of-objects responses from compatible TAP services", async () => {
+  const stars = await fetchGaiaDR4({
+    fetchImpl: async () => ({ ok: true, json: async () => archiveRows })
+  });
+  assert.equal(stars.length, 2);
+  assert.equal(stars[1].dec, 42.3);
+});
+
+test("rejects invalid and empty TAP responses", async () => {
+  assert.throws(
+    () => parseGaiaTapPayload({ rows: [] }),
     /unexpected table format/
   );
 
@@ -168,7 +199,7 @@ test("rejects an invalid or empty archive result", async () => {
     fetchGaiaDR4({
       fetchImpl: async () => ({
         ok: true,
-        json: async () => [{ ra: null, dec: 20 }]
+        json: async () => ({ metadata: tapMetadata, data: [] })
       })
     }),
     /no usable catalogue rows/
@@ -228,16 +259,14 @@ test("uses a saved Gaia sample when both published snapshot and live archive fai
   assert.ok(result.snapshotError instanceof TypeError);
 });
 
-test("does not fail when local browser storage is unavailable", async () => {
+test("falls back to the live archive when the first-party snapshot is not published yet", async () => {
   let calls = 0;
   const result = await loadGaiaDR4({
     storage: null,
     fetchImpl: async () => {
       calls += 1;
-      if (calls === 1) {
-        return { ok: false, status: 404 };
-      }
-      return { ok: true, json: async () => archiveRows };
+      if (calls === 1) return { ok: false, status: 404 };
+      return { ok: true, json: async () => tapPayload };
     }
   });
 
