@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import {
   fetchGaiaDR4,
+  fetchGaiaSnapshot,
   loadGaiaDR4,
   readCachedGaiaDR4,
   writeCachedGaiaDR4,
@@ -30,6 +31,24 @@ const archiveRows = [
   }
 ];
 
+const snapshotPayload = {
+  release: "Gaia DR4",
+  table: "gaiadr4.gaia_source",
+  referenceEpoch: "J2017.5",
+  retrievedAt: "2026-12-21T12:00:00.000Z",
+  stars: [
+    {
+      sourceId: "snapshot-star",
+      ra: 12.5,
+      dec: -30.25,
+      pmraMasYr: 4.2,
+      pmdecMasYr: -1.1,
+      gMagnitude: 8.4,
+      bpMinusRp: 0.72
+    }
+  ]
+};
+
 function makeStorage() {
   const values = new Map();
   return {
@@ -45,13 +64,68 @@ function makeStorage() {
   };
 }
 
-test("uses a capped randomized Gaia DR4 query without sorting the full catalogue", () => {
+test("queries a capped random subset without ordering the entire catalogue by magnitude", () => {
   assert.match(GAIA_DR4_METADATA.adql, /SELECT TOP 1800/i);
   assert.match(GAIA_DR4_METADATA.adql, /random_index\s*<\s*100000/i);
   assert.match(GAIA_DR4_METADATA.adql, /gaiadr4\.gaia_source/i);
   assert.match(GAIA_DR4_METADATA.adql, /phot_g_mean_mag\s*<\s*14/i);
-  assert.doesNotMatch(GAIA_DR4_METADATA.adql, /ORDER\s+BY/i);
+  assert.match(GAIA_DR4_METADATA.adql, /ORDER\s+BY\s+random_index/i);
+  assert.doesNotMatch(GAIA_DR4_METADATA.adql, /ORDER\s+BY\s+phot_g_mean_mag/i);
   assert.equal(GAIA_DR4_METADATA.referenceEpoch, "J2017.5");
+});
+
+test("loads a validated first-party Gaia snapshot and maps its sample", async () => {
+  let requestedUrl = "";
+  const result = await fetchGaiaSnapshot({
+    fetchImpl: async (url, options) => {
+      requestedUrl = url;
+      assert.equal(options.method, "GET");
+      assert.equal(options.credentials, "same-origin");
+      return { ok: true, json: async () => snapshotPayload };
+    }
+  });
+
+  assert.equal(requestedUrl, GAIA_DR4_METADATA.snapshotUrl);
+  assert.equal(result.stars.length, 1);
+  assert.equal(result.stars[0].sourceId, "snapshot-star");
+  assert.equal(result.retrievedAt, "2026-12-21T12:00:00.000Z");
+});
+
+test("rejects a malformed or empty first-party Gaia snapshot", async () => {
+  await assert.rejects(
+    fetchGaiaSnapshot({
+      fetchImpl: async () => ({ ok: true, json: async () => ({ release: "Gaia DR3" }) })
+    }),
+    /unexpected data format/
+  );
+
+  await assert.rejects(
+    fetchGaiaSnapshot({
+      fetchImpl: async () => ({
+        ok: true,
+        json: async () => ({ ...snapshotPayload, stars: [{ ra: null, dec: 20 }] })
+      })
+    }),
+    /no usable catalogue rows/
+  );
+});
+
+test("prefers the first-party snapshot and does not contact the external archive", async () => {
+  let calls = 0;
+  const storage = makeStorage();
+  const result = await loadGaiaDR4({
+    storage,
+    fetchImpl: async () => {
+      calls += 1;
+      return { ok: true, json: async () => snapshotPayload };
+    }
+  });
+
+  assert.equal(calls, 1);
+  assert.equal(result.source, "snapshot");
+  assert.equal(result.stars[0].sourceId, "snapshot-star");
+  assert.equal(result.cachedAt, "2026-12-21T12:00:00.000Z");
+  assert.equal(result.cacheSaved, true);
 });
 
 test("fetches and maps catalogue measurements from the ESA TAP response", async () => {
@@ -62,10 +136,7 @@ test("fetches and maps catalogue measurements from the ESA TAP response", async 
     fetchImpl: async (url, options) => {
       requestedUrl = url;
       requestOptions = options;
-      return {
-        ok: true,
-        json: async () => archiveRows
-      };
+      return { ok: true, json: async () => archiveRows };
     }
   });
 
@@ -88,10 +159,7 @@ test("fetches and maps catalogue measurements from the ESA TAP response", async 
 test("rejects an invalid or empty archive result", async () => {
   await assert.rejects(
     fetchGaiaDR4({
-      fetchImpl: async () => ({
-        ok: true,
-        json: async () => ({ rows: [] })
-      })
+      fetchImpl: async () => ({ ok: true, json: async () => ({ rows: [] }) })
     }),
     /unexpected table format/
   );
@@ -131,7 +199,7 @@ test("stores and reads a validated local Gaia sample", () => {
   assert.ok(storage.getItem(GAIA_DR4_CACHE_KEY));
 });
 
-test("uses a previously saved Gaia sample when the live archive is unavailable", async () => {
+test("uses a saved Gaia sample when both published snapshot and live archive fail", async () => {
   const storage = makeStorage();
   writeCachedGaiaDR4([{
     sourceId: "saved-star",
@@ -157,15 +225,20 @@ test("uses a previously saved Gaia sample when the live archive is unavailable",
   assert.equal(result.stars[0].sourceId, "saved-star");
   assert.equal(result.cachedAt, "2026-12-20T09:30:00.000Z");
   assert.ok(result.error instanceof TypeError);
+  assert.ok(result.snapshotError instanceof TypeError);
 });
 
 test("does not fail when local browser storage is unavailable", async () => {
+  let calls = 0;
   const result = await loadGaiaDR4({
     storage: null,
-    fetchImpl: async () => ({
-      ok: true,
-      json: async () => archiveRows
-    })
+    fetchImpl: async () => {
+      calls += 1;
+      if (calls === 1) {
+        return { ok: false, status: 404 };
+      }
+      return { ok: true, json: async () => archiveRows };
+    }
   });
 
   assert.equal(result.source, "live");

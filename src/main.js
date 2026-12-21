@@ -58,9 +58,9 @@ function updateGaiaControls() {
   starToggle.checked = gaiaStars.length > 0 && showGaia;
   retryButton.disabled = gaiaRequestInFlight;
   retryButton.textContent = gaiaRequestInFlight
-    ? "Connecting…"
+    ? "Loading catalogue…"
     : gaiaStars.length
-      ? "Refresh Gaia sample"
+      ? "Reload Gaia sample"
       : "Retry Gaia connection";
 }
 
@@ -74,10 +74,10 @@ async function loadGaia() {
 
   if (gaiaStars.length) {
     setDataStatus(
-      "Saved Gaia DR4 sample active",
+      "Gaia DR4 catalogue sample active",
       "Showing " + gaiaStars.length.toLocaleString() +
         " catalogue positions saved " + formatCacheDate(gaiaCacheDate) +
-        ". Checking the ESA archive for a fresh response…"
+        ". Checking the published first-party sample…"
     );
   } else {
     setDataStatus(
@@ -91,10 +91,17 @@ async function loadGaia() {
     const result = await loadGaiaDR4({ signal: controller.signal });
     gaiaStars = result.stars;
     gaiaCacheDate = result.cachedAt;
-    gaiaLoadState = result.source === "live" ? "live" : "cached";
+    gaiaLoadState = result.source;
     if (!hadGaiaSampleBeforeRequest) showGaia = true;
 
-    if (result.source === "live") {
+    if (result.source === "snapshot") {
+      setDataStatus(
+        "Published Gaia DR4 sample · " + gaiaStars.length.toLocaleString() + " sources",
+        "Official ESA catalogue positions published " + formatCacheDate(gaiaCacheDate) +
+          ". " + GAIA_DR4_METADATA.sampleDescription +
+          " A device-local copy is also kept when browser storage permits."
+      );
+    } else if (result.source === "live") {
       const savedMessage = result.cacheSaved
         ? "A copy is saved on this device for the next visit, including offline viewing."
         : "The live sample is active for this visit; this browser could not save a local copy.";
@@ -109,7 +116,7 @@ async function loadGaia() {
         "Saved Gaia DR4 sample active",
         "Showing " + gaiaStars.length.toLocaleString() +
           " real catalogue positions saved " + formatCacheDate(gaiaCacheDate) +
-          ". The live archive could not refresh just now: " +
+          ". The published snapshot and live archive could not be reached just now: " +
           describeArchiveError(result.error)
       );
     }
@@ -176,7 +183,11 @@ function starHue(bpRp) {
 function canvasSourceLabel() {
   if (!gaiaStars.length) return "PROCEDURAL FIELD · NOT GAIA DATA";
   if (!showGaia) return "GAIA DR4 SAMPLE HIDDEN";
-  const savedLabel = gaiaLoadState === "cached" ? "SAVED " : "";
+  const savedLabel = gaiaLoadState === "cached"
+    ? "SAVED "
+    : gaiaLoadState === "snapshot"
+      ? "PUBLISHED "
+      : "";
   return savedLabel + "GAIA DR4 · " + gaiaStars.length.toLocaleString() + " SOURCES";
 }
 

@@ -1,10 +1,17 @@
 /**
- * Small, randomized Gaia DR4 catalogue sample.
- * The query avoids sorting the full catalogue by magnitude.
+ * Gaia DR4 catalogue access.
+ *
+ * Preferred source: a small first-party snapshot refreshed from the official
+ * ESA Gaia Archive by GitHub Actions. This avoids requiring every visitor's
+ * browser to make a cross-origin archive request.
+ *
+ * Backups: a live public TAP query and a device-local copy of the public data.
  */
 const GAIA_TAP_SYNC = "https://gea.esac.esa.int/tap-server/tap/sync";
 const CACHE_VERSION = 1;
+const BASE_URL = import.meta.env?.BASE_URL ?? "/";
 export const GAIA_DR4_CACHE_KEY = "cosmic-bloom-gaia-dr4-sample-v1";
+export const GAIA_SNAPSHOT_URL = BASE_URL + "data/gaia-dr4-sample.json";
 
 const ADQL = [
   "SELECT TOP 1800",
@@ -15,7 +22,8 @@ const ADQL = [
   "  AND ra IS NOT NULL",
   "  AND dec IS NOT NULL",
   "  AND phot_g_mean_mag IS NOT NULL",
-  "  AND phot_g_mean_mag < 14"
+  "  AND phot_g_mean_mag < 14",
+  "ORDER BY random_index"
 ].join("\n");
 
 export const GAIA_DR4_METADATA = {
@@ -24,10 +32,48 @@ export const GAIA_DR4_METADATA = {
   referenceEpoch: "J2017.5",
   archive: "European Space Agency Gaia Archive",
   tapEndpoint: GAIA_TAP_SYNC,
+  snapshotUrl: GAIA_SNAPSHOT_URL,
   adql: ADQL,
   sampleDescription:
-    "Up to 1,800 bright sources drawn from Gaia DR4 random_index < 100,000. This is an illustrative sample, not a complete or statistically uniform sky census."
+    "Up to 1,800 bright sources selected from Gaia DR4 random_index < 100,000. This is an illustrative sample, not a complete or statistically uniform sky census."
 };
+
+export async function fetchGaiaSnapshot({ signal, fetchImpl = globalThis.fetch } = {}) {
+  if (typeof fetchImpl !== "function") {
+    throw new Error("This browser does not provide the fetch API.");
+  }
+
+  const response = await fetchImpl(GAIA_SNAPSHOT_URL, {
+    method: "GET",
+    credentials: "same-origin",
+    cache: "no-cache",
+    signal
+  });
+
+  if (!response.ok) {
+    throw new Error("The published Gaia snapshot returned HTTP " + response.status + ".");
+  }
+
+  const payload = await response.json();
+  if (
+    !payload ||
+    payload.release !== "Gaia DR4" ||
+    payload.table !== "gaiadr4.gaia_source" ||
+    !Array.isArray(payload.stars)
+  ) {
+    throw new Error("The published Gaia snapshot has an unexpected data format.");
+  }
+
+  const stars = payload.stars.map(normalizeCachedRow).filter(Boolean).slice(0, 1800);
+  if (!stars.length) {
+    throw new Error("The published Gaia snapshot contains no usable catalogue rows.");
+  }
+
+  return {
+    stars,
+    retrievedAt: typeof payload.retrievedAt === "string" ? payload.retrievedAt : null
+  };
+}
 
 export async function fetchGaiaDR4({ signal, fetchImpl = globalThis.fetch } = {}) {
   if (typeof fetchImpl !== "function") {
@@ -63,7 +109,7 @@ export async function fetchGaiaDR4({ signal, fetchImpl = globalThis.fetch } = {}
 
   const stars = payload.map(normalizeArchiveRow).filter(Boolean);
   if (!stars.length) {
-    throw new Error("The Gaia query returned no usable catalogue rows.");
+    throw new Error("Gaia Archive returned no usable catalogue rows.");
   }
 
   return stars.slice(0, 1800);
@@ -71,6 +117,23 @@ export async function fetchGaiaDR4({ signal, fetchImpl = globalThis.fetch } = {}
 
 export async function loadGaiaDR4({ signal, fetchImpl, storage } = {}) {
   const cached = readCachedGaiaDR4({ storage });
+  let snapshotError = null;
+
+  try {
+    const snapshot = await fetchGaiaSnapshot({ signal, fetchImpl });
+    const cachedAt = snapshot.retrievedAt || new Date().toISOString();
+    const cacheSaved = writeCachedGaiaDR4(snapshot.stars, { storage, cachedAt });
+
+    return {
+      stars: snapshot.stars,
+      source: "snapshot",
+      cachedAt,
+      cacheSaved,
+      error: null
+    };
+  } catch (error) {
+    snapshotError = error;
+  }
 
   try {
     const stars = await fetchGaiaDR4({ signal, fetchImpl });
@@ -85,7 +148,8 @@ export async function loadGaiaDR4({ signal, fetchImpl, storage } = {}) {
         source: "cache",
         cachedAt: cached.cachedAt,
         cacheSaved: true,
-        error
+        error,
+        snapshotError
       };
     }
     throw error;
