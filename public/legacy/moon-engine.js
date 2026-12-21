@@ -183,7 +183,7 @@
     }).catch(function () {
       if (my !== seq) return;
       var annualFrame = annualMoonFrame(t);
-      var phaseName = NAMES[Math.round((calc.age / SYN) * NAMES.length) % NAMES.length];
+      var nasaYear = new Date(t).getUTCFullYear();
       stats.innerHTML = '<b>Illuminated</b> ' + calc.ill.toFixed(1) + '%<br><b>Moon age</b> ' + calc.age.toFixed(1) + ' days<br><b>Distance</b> ' + Math.round(calc.dist).toLocaleString() + ' km<br><b>Angular size</b> ' + (calc.diam / 60).toFixed(2) + ' arcmin';
       box.innerHTML = '';
       if (!annualFrame) {
@@ -192,7 +192,7 @@
         return;
       }
       var fallbackImg = new Image();
-      fallbackImg.alt = 'NASA / GSFC Moon Phase and Libration image, ' + year + ', based on Lunar Reconnaissance Orbiter data';
+      fallbackImg.alt = 'NASA / GSFC Moon Phase and Libration image, ' + nasaYear + ', based on Lunar Reconnaissance Orbiter data';
       fallbackImg.style.cssText = 'display:block;width:100%;height:100%;object-fit:cover';
       fallbackImg.onload = function () { if (my === seq) { box.innerHTML = ''; box.appendChild(fallbackImg); } };
       fallbackImg.onerror = function () {
