@@ -67,6 +67,7 @@ function updateGaiaControls() {
 async function loadGaia() {
   if (gaiaRequestInFlight) return;
 
+  const hadGaiaSampleBeforeRequest = gaiaStars.length > 0;
   gaiaRequestInFlight = true;
   const controller = new AbortController();
   const timeout = window.setTimeout(() => controller.abort(), 20000);
@@ -91,6 +92,7 @@ async function loadGaia() {
     gaiaStars = result.stars;
     gaiaCacheDate = result.cachedAt;
     gaiaLoadState = result.source === "live" ? "live" : "cached";
+    if (!hadGaiaSampleBeforeRequest) showGaia = true;
 
     if (result.source === "live") {
       const savedMessage = result.cacheSaved
@@ -181,7 +183,6 @@ function canvasSourceLabel() {
 const sketch = (p) => {
   let time = 0;
   let proceduralStars = [];
-  let wavePhase = 0;
 
   function seedBackground() {
     proceduralStars = Array.from({ length: 850 }, () => ({
@@ -205,7 +206,6 @@ const sketch = (p) => {
   p.draw = () => {
     p.background(247, 62, 7, 100);
     time += 0.003 + driftControl * 0.008;
-    wavePhase += 0.012 + audioLevel * 0.04;
     audioLevel = measureAudio();
 
     // Background dust is always procedural decoration, never catalogue data.
