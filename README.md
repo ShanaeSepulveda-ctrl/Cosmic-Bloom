@@ -91,7 +91,7 @@ Build both pages with:
 npm run build
 ```
 
-The sanctuary currently includes a responsive landing page, approximate lunar phase display, daily reflection prompt, browser-local journal, journal export, and backup/import controls for the four identified legacy Ancient Rhythm storage keys. The original Ancient Rhythm feature modules have not yet been migrated. The page is not deployed by the existing Pages workflow.
+The sanctuary includes a responsive landing page, NASA Dial-A-Moon imagery and live lunar measurements, daily reflection prompt, browser-local journal, journal export, and backup/import controls for the four identified legacy Ancient Rhythm storage keys. The preserved Sky & Cycles experience includes the original lunar calendar, cycle companion, Body Compass, Sky Now, Lunar Breath, Daily Quest, history, and Wisdom Library. Both the front page and Sky & Cycles use NASA's official Dial-A-Moon API and original NASA SVS lunar images. The optional quantum/double-slit demonstration has been removed from the integrated experience. The page is not deployed by the existing Pages workflow.
 
 The integration branch is `ancient-rhythm-sanctuary-foundation`; review it in the draft pull request before any merge or publication.
 
