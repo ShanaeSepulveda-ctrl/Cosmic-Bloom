@@ -112,7 +112,7 @@ test("loads a validated first-party Gaia snapshot and maps its sample", async ()
 
   assert.equal(requestedUrl, GAIA_DR4_METADATA.snapshotUrl);
   assert.equal(result.stars.length, 1);
-  assert.equal(result.stars[0].sourceId, "snapshot-star");
+  assert.equal(result.stars[0].ra, 12.5);
   assert.equal(result.retrievedAt, "2026-12-21T12:00:00.000Z");
 });
 
@@ -172,7 +172,7 @@ test("fetches and maps ESA TAP rows returned in their native JSON format", async
   assert.match(query, /random_index\s*<\s*100000/i);
 
   assert.equal(stars.length, 2);
-  assert.equal(stars[0].sourceId, "1234567890123456789");
+  assert.equal(stars[0].ra, 12.5);
   assert.equal(stars[0].ra, 12.5);
   assert.equal(stars[0].dec, -30.25);
   assert.equal(stars[0].gMagnitude, 8.4);
@@ -225,7 +225,7 @@ test("stores and reads a validated local Gaia sample", () => {
 
   const cached = readCachedGaiaDR4({ storage });
   assert.equal(cached.stars.length, 1);
-  assert.equal(cached.stars[0].sourceId, "star-1");
+  assert.equal(cached.stars[0].ra, 12.5);
   assert.equal(cached.cachedAt, "2026-12-21T12:00:00.000Z");
   assert.ok(storage.getItem(GAIA_DR4_CACHE_KEY));
 });
@@ -253,7 +253,7 @@ test("uses a saved Gaia sample when both published snapshot and live archive fai
   });
 
   assert.equal(result.source, "cache");
-  assert.equal(result.stars[0].sourceId, "saved-star");
+  assert.equal(result.stars[0].ra, 44);
   assert.equal(result.cachedAt, "2026-12-20T09:30:00.000Z");
   assert.ok(result.error instanceof TypeError);
   assert.ok(result.snapshotError instanceof TypeError);

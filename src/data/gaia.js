@@ -12,7 +12,7 @@ export const GAIA_SNAPSHOT_URL = BASE_URL + "data/gaia-dr4-sample.json";
 
 const ADQL = [
   "SELECT TOP 1800",
-  "  source_id, ra, dec, pmra, pmdec, phot_g_mean_mag, bp_rp",
+  "  ra, dec, pmra, pmdec, phot_g_mean_mag, bp_rp",
   "FROM gaiadr4.gaia_source",
   "WHERE",
   "  random_index < 100000",
@@ -238,7 +238,6 @@ function normalizeArchiveRow(row) {
   }
 
   return {
-    sourceId: String(row.source_id ?? row.sourceId ?? ""),
     ra,
     dec,
     pmraMasYr: finiteOrNull(row.pmra ?? row.pmraMasYr),
@@ -258,7 +257,6 @@ function normalizeCachedRow(row) {
   }
 
   return {
-    sourceId: String(row.sourceId ?? ""),
     ra,
     dec,
     pmraMasYr: finiteOrNull(row.pmraMasYr),

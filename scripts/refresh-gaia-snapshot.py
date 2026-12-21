@@ -11,7 +11,7 @@ ENDPOINT = "https://gea.esac.esa.int/tap-server/tap/sync"
 OUTPUT = Path("public/data/gaia-dr4-sample.json")
 QUERY = "\n".join([
     "SELECT TOP 1800",
-    "  source_id, ra, dec, pmra, pmdec, phot_g_mean_mag, bp_rp",
+    "  ra, dec, pmra, pmdec, phot_g_mean_mag, bp_rp",
     "FROM gaiadr4.gaia_source",
     "WHERE",
     "  random_index < 100000",
@@ -89,7 +89,6 @@ def main():
             continue
 
         stars.append({
-            "sourceId": str(row.get("source_id", "")),
             "ra": ra,
             "dec": dec,
             "pmraMasYr": number_or_none(row.get("pmra")),

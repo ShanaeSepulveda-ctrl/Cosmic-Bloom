@@ -235,7 +235,7 @@ const sketch = (p) => {
         const mag = star.gMagnitude ?? 12;
         const diameter = p.constrain(p.map(mag, 14, 0, 0.9, 5.2), 0.8, 5.2);
         const hue = starHue(star.bpMinusRp);
-        const twinkle = 0.88 + 0.12 * Math.sin(time * 1.7 + Number(star.sourceId.slice(-4)));
+        const twinkle = 0.88 + 0.12 * Math.sin(time * 1.7 + star.ra * 0.17 + star.dec * 0.31);
         p.noStroke();
         p.fill(hue, 48, 100, 78 * twinkle);
         p.circle(point.x, point.y, diameter);
