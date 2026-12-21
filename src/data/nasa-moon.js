@@ -18,8 +18,8 @@ export function nasaDialAMoonRequest(date = new Date()) {
     throw new TypeError("A valid date is required to request NASA lunar data.");
   }
 
-  // NASA serves Dial-A-Moon data in UTC time increments. Round down to the
-  // current UTC hour and send the unconverted UTC timestamp to the API.
+  // NASA rounds this UTC timestamp to its closest available data point:
+  // usually the nearest hour, or the nearest minute during an eclipse.
   const timestamp = date.toISOString().slice(0, 16);
 
   return {
