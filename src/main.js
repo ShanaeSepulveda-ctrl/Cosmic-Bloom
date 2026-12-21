@@ -81,8 +81,8 @@ async function loadGaia() {
     );
   } else {
     setDataStatus(
-      "Connecting to the ESA Gaia DR4 archive…",
-      "Requesting a small randomized bright-star sample. The artwork remains available while the connection is checked."
+      "Loading the published Gaia DR4 sample…",
+      "Loading the catalogue sample published with this site. If it is unavailable, the live ESA archive and a device-saved sample are tried as backups."
     );
   }
   updateGaiaControls();
