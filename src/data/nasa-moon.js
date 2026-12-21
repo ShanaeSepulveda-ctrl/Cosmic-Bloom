@@ -75,8 +75,9 @@ export function nasaAnnualMoonFrame(date = new Date()) {
 
   // The annual NASA SVS sets contain one full-resolution 730px frame per hour.
   const yearStart = Date.UTC(year, 0, 1);
+  const hoursInYear = (Date.UTC(year + 1, 0, 1) - yearStart) / 3600000;
   const hour = Math.round((date.getTime() - yearStart) / 3600000);
-  const frame = Math.max(1, hour + 1);
+  const frame = Math.min(hoursInYear, Math.max(1, hour + 1));
   const group = Math.floor(id / 100) * 100;
   const base = "https://" + NASA_IMAGE_HOST + "/vis/a000000/a00" + group + "/a00" + id + "/";
   const filename = "moon." + String(frame).padStart(4, "0") + ".jpg";
