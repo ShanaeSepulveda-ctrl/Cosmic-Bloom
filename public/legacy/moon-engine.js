@@ -178,7 +178,7 @@
       };
       img.src = imageUrl;
 
-      var nasaApp = 'https://science.nasa.gov/specials/apps/dial-a-moon/';
+      var nasaApp = annualFrame ? annualFrame.page : 'https://svs.gsfc.nasa.gov/gallery/moonphase/';
       src.innerHTML = 'Live image and measurements from <a href="' + nasaApp + '" target="_blank" rel="noopener">NASA Dial-A-Moon</a> · NASA / GSFC Scientific Visualization Studio · Lunar Reconnaissance Orbiter data. Time: ' + (data.time || requestTime) + ' UTC.';
     }).catch(function () {
       if (my !== seq) return;
