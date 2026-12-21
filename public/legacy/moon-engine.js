@@ -6,6 +6,7 @@
   'use strict';
   var NASA_KEY = 'DEMO_KEY';              // get a free key at https://api.nasa.gov and paste it here
   var RAD = Math.PI / 180, SYN = 29.530588, DAY = 864e5;
+  var SVS_YEAR_IDS = { 2026: 5587, 2027: 5691 };
   var nrm = function (a) { return ((a % 360) + 360) % 360; };
   var jd = function (t) { return t / DAY + 2440587.5; };
   var NAMES = ['New Moon','Waxing Crescent','First Quarter','Waxing Gibbous','Full Moon','Waning Gibbous','Last Quarter','Waning Crescent'];
@@ -115,7 +116,21 @@
   var dash = document.getElementById('oracleDash'), anchor = dash.querySelector('.wisdom-card');
   while (frag.firstChild) dash.insertBefore(frag.firstChild, anchor);
 
-  /* Both pages use NASA's official Dial-A-Moon API and its original 730px image. */
+  /* The annual 730px NASA SVS frames keep the real image available if a
+     browser blocks the JSON API request. */
+  function annualMoonFrame(t) {
+    var date = new Date(t), year = date.getUTCFullYear(), id = SVS_YEAR_IDS[year];
+    if (!id) return null;
+    var hour = Math.round((t - Date.UTC(year, 0, 1)) / 36e5), frame = Math.max(1, hour + 1);
+    var group = Math.floor(id / 100) * 100;
+    var base = 'https://svs.gsfc.nasa.gov/vis/a000000/a00' + group + '/a00' + id + '/';
+    return {
+      image: base + 'frames/730x730_1x1_30p/moon.' + String(frame).padStart(4, '0') + '.jpg',
+      page: 'https://svs.gsfc.nasa.gov/' + id + '/'
+    };
+  }
+
+  /* Both pages use NASA's official Dial-A-Moon API and original 730px image. */
   var seq = 0;
   function cosmos(date) {
     var my = ++seq;
@@ -151,8 +166,15 @@
       img.onload = function () {
         if (my === seq) { box.innerHTML = ''; box.appendChild(img); }
       };
+      var annualFrame = annualMoonFrame(t), usedAnnualFrame = false;
       img.onerror = function () {
-        if (my === seq) src.textContent = 'NASA returned the lunar measurements, but its Moon image could not be displayed. No illustration has been substituted.';
+        if (my !== seq) return;
+        if (annualFrame && !usedAnnualFrame) {
+          usedAnnualFrame = true;
+          img.src = annualFrame.image;
+          return;
+        }
+        src.textContent = 'NASA returned lunar measurements, but its image could not be displayed. No illustration has been substituted.';
       };
       img.src = imageUrl;
 
@@ -160,9 +182,24 @@
       src.innerHTML = 'Live image and measurements from <a href="' + nasaApp + '" target="_blank" rel="noopener">NASA Dial-A-Moon</a> · NASA / GSFC Scientific Visualization Studio · Lunar Reconnaissance Orbiter data. Time: ' + (data.time || requestTime) + ' UTC.';
     }).catch(function () {
       if (my !== seq) return;
-      stats.textContent = 'NASA lunar measurements are temporarily unavailable.';
-      src.textContent = 'NASA Dial-A-Moon could not be reached. No generated or cartoon Moon has been substituted.';
+      var annualFrame = annualMoonFrame(t);
+      var phaseName = NAMES[Math.round((calc.age / SYN) * NAMES.length) % NAMES.length];
+      stats.innerHTML = '<b>Illuminated</b> ' + calc.ill.toFixed(1) + '%<br><b>Moon age</b> ' + calc.age.toFixed(1) + ' days<br><b>Distance</b> ' + Math.round(calc.dist).toLocaleString() + ' km<br><b>Angular size</b> ' + (calc.diam / 60).toFixed(2) + ' arcmin';
       box.innerHTML = '';
+      if (!annualFrame) {
+        stats.textContent = 'NASA lunar measurements are temporarily unavailable.';
+        src.textContent = 'NASA Dial-A-Moon could not be reached, and there is no published annual image set for this year. No illustration has been substituted.';
+        return;
+      }
+      var fallbackImg = new Image();
+      fallbackImg.alt = 'NASA / GSFC Moon Phase and Libration image, ' + year + ', based on Lunar Reconnaissance Orbiter data';
+      fallbackImg.style.cssText = 'display:block;width:100%;height:100%;object-fit:cover';
+      fallbackImg.onload = function () { if (my === seq) { box.innerHTML = ''; box.appendChild(fallbackImg); } };
+      fallbackImg.onerror = function () {
+        if (my === seq) src.textContent = 'NASA could not deliver its Moon image just now. Please try again later. No illustration has been substituted.';
+      };
+      fallbackImg.src = annualFrame.image;
+      src.innerHTML = 'NASA / GSFC annual lunar image: <a href="' + annualFrame.page + '" target="_blank" rel="noopener">Moon Phase and Libration</a> · Lunar Reconnaissance Orbiter data. Measurements are calculated locally because the live NASA data request was unavailable.';
     });
   }
 
