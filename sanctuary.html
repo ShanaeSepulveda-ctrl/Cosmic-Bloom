@@ -93,7 +93,7 @@ nav a:hover{color:#fff;border-color:rgba(230,204,255,.25);background:rgba(157,80
 #nasaMoon img{display:block;width:100%;height:100%;object-fit:cover}
 .moon-image-status{max-width:300px;margin:0 auto;font-size:12px;line-height:1.7;color:#eadcf3;text-align:center}.moon-retry{margin:10px auto 0}
 .moon-details{width:100%;position:relative;z-index:1}
-.moon-kicker{font:9px var(--cinzel);letter-spacing:.18em;color:#c8a8e2;margin:0 0 7px}
+.today{font:10px var(--cinzel);letter-spacing:.12em;color:#cbb0e3;margin:0 0 7px}.moon-kicker{font:9px var(--cinzel);letter-spacing:.18em;color:#c8a8e2;margin:0 0 7px}
 .phase{font:25px var(--cinzel);font-weight:400;margin:0 0 6px;color:#fff3ff;text-shadow:0 0 16px rgba(223,128,255,.35)}
 .meta{font-size:11px;color:#d2c4de;margin:0}
 .moon-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:18px 0 12px}
@@ -290,6 +290,7 @@ button:focus-visible,a:focus-visible,.file-label:focus-visible{outline:3px solid
     <div class="moon-sphere"><div id="nasaMoon" aria-label="NASA Dial-A-Moon image loading"></div></div>
   </div>
   <div class="moon-details">
+    <p class="today" id="date">TODAY</p>
     <p class="moon-kicker">THE MOON, AS SHE IS TODAY</p>
     <p class="phase" id="phase">Finding today's Moon…</p>
     <p class="meta" id="meta">Loading lunar data…</p>
