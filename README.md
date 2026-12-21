@@ -101,3 +101,16 @@ The integration branch is `ancient-rhythm-sanctuary-foundation`; review it in th
 Open the [Ancient Rhythm sanctuary preview in StackBlitz](https://stackblitz.com/github/ShanaeSepulveda-ctrl/Cosmic-Bloom/tree/ancient-rhythm-sanctuary-foundation?title=Ancient%20Rhythm%20Sanctuary). It imports the public development branch and automatically runs the `dev:sanctuary` script. The preview has its own browser storage; it cannot read or change entries stored by the live Ancient Rhythm site. The original tracker backup/import controls stay disabled outside the GitHub Pages origin.
 
 The preview is temporary and is not the public website. The live Cosmic Bloom and Ancient Rhythm sites are unchanged.
+
+
+## Ancient Rhythm phone app preparation
+
+The sanctuary is being prepared as an installable Progressive Web App (PWA), not a native App Store package. The manifest opens directly to `sanctuary.html`, and the same app identity is available from the sanctuary, Sky & Cycles, and Cosmic Bloom pages.
+
+- iPhone and iPad users install through Safari's Share menu → Add to Home Screen → Open as Web App.
+- Android users install from Chrome's menu → Install app / Add to Home screen.
+- The first-party app shell and essential local pages can be cached for a limited offline launch. Live NASA and ESA services still require an internet connection.
+- Journal and legacy tracker data remain in browser-local storage. They are not cloud-synced or automatically transferred between devices. Buyers should export backups before clearing browser data or changing phones.
+- The service worker does not cache user entries or third-party astronomy API responses.
+
+The intended Ko-fi release bundle can include a phone installation guide, feature tour, privacy/data-backup guide, and a support/troubleshooting page. Ko-fi delivers digital files or links after purchase; hosting the PWA on a public URL does not by itself restrict use to paying buyers. A paid-only access model would require a separate access-control design before advertising the app as exclusive.
