@@ -20,13 +20,7 @@ export function nasaDialAMoonRequest(date = new Date()) {
 
   // NASA serves Dial-A-Moon data in UTC time increments. Round down to the
   // current UTC hour and send the unconverted UTC timestamp to the API.
-  const utcHour = Date.UTC(
-    date.getUTCFullYear(),
-    date.getUTCMonth(),
-    date.getUTCDate(),
-    date.getUTCHours()
-  );
-  const timestamp = new Date(utcHour).toISOString().slice(0, 16);
+  const timestamp = date.toISOString().slice(0, 16);
 
   return {
     timestamp,
