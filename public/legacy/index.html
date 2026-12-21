@@ -110,6 +110,55 @@
     .backup-section { border-top: 1px solid rgba(255,255,255,0.1); margin-top: 20px; padding-top: 20px; }
     .backup-btn { background: rgba(255,255,255,0.05); border: 1px solid var(--gold); color: var(--gold); padding: 12px; border-radius: 10px; font-family: 'Cinzel'; font-size: 0.7rem; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 5px; width: 100%;}
     .backup-btn:hover { background: rgba(255,255,255,0.1); }
+  
+    /* Ancient Rhythm accessibility and comfort pass */
+    html { font-size: 16px; scroll-behavior: smooth; }
+    body { padding: 16px 12px !important; font-size: 16px; line-height: 1.65; }
+    .nav-container { width: min(100%, 760px) !important; max-width: 760px !important; gap: 8px !important; margin: 8px auto 18px; }
+    .nav-btn { flex: 1 1 132px; min-height: 46px; padding: 10px 12px !important; border-radius: 24px !important; font-size: .72rem !important; line-height: 1.4; letter-spacing: .06em; white-space: normal; }
+    #oracleDash, #grimoireView, #yearlyView, #libraryView { width: min(100%, 640px) !important; max-width: 640px !important; padding: clamp(18px, 4vw, 28px) !important; border-radius: 30px !important; }
+    #calendar { max-width: 640px !important; gap: 7px !important; }
+    .day-label { font-size: .72rem !important; opacity: .9 !important; padding-bottom: 4px; }
+    .day { min-height: 52px; border-radius: 13px !important; }
+    .d-num, .t-num { font-size: .68rem !important; }
+    .m-ico { font-size: 1.2rem !important; }
+    .z-ico { font-size: .62rem !important; }
+    .wisdom-card { padding: 21px !important; border-radius: 24px !important; margin-bottom: 17px !important; }
+    .wisdom-label, .backup-title, .lib-title, .modal-label { font-size: .72rem !important; line-height: 1.5; letter-spacing: .12em !important; }
+    .wisdom-text, .modal-content-text { font-size: 1.15rem !important; line-height: 1.75 !important; }
+    .affirmation { font-size: .78rem !important; line-height: 1.65 !important; }
+    .eng-row { gap: 18px !important; }
+    .eng-stat { font-size: .88rem !important; line-height: 1.85 !important; color: #f0e8f5 !important; }
+    .eng-cap { font-size: .78rem !important; line-height: 1.75 !important; color: #e0d4e9 !important; opacity: 1 !important; }
+    .eng-btn { min-height: 44px; padding: 10px 15px !important; font-size: .7rem !important; line-height: 1.45; border-radius: 22px !important; }
+    .cycle-btn, .sister-btn, .explore-btn { min-height: 48px; padding: 12px 16px !important; font-size: .76rem !important; line-height: 1.45; }
+    #journalInput { min-height: 135px; font-size: 1.1rem !important; line-height: 1.75 !important; }
+    .lib-btn { min-height: 48px; padding: 13px !important; font-size: .86rem !important; line-height: 1.5; border-radius: 14px !important; }
+    .event-badge { min-height: 40px; padding: 9px 15px !important; font-size: .72rem !important; line-height: 1.4; }
+    .clickable-title { font-size: 1.35rem !important; line-height: 1.4; }
+    #monthLabel { font-size: 1.1rem !important; letter-spacing: .1em !important; }
+    #cosmicModal { font-size: 1rem; line-height: 1.65; }
+    .backup-btn { min-height: 48px; font-size: .76rem !important; line-height: 1.4; border-radius: 16px !important; }
+    .support-link { font-size: .78rem !important; line-height: 1.6; }
+    .grim-btn { min-width: 44px; min-height: 44px; }
+    button, a { -webkit-tap-highlight-color: rgba(223,128,255,.18); }
+    button:focus-visible, a:focus-visible, textarea:focus-visible { outline: 3px solid #f4ddff !important; outline-offset: 3px; }
+    @media (max-width: 520px) {
+      body { padding: 12px 8px !important; }
+      .nav-container { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px !important; }
+      .nav-btn { width: 100%; min-width: 0; font-size: .66rem !important; padding: 9px 8px !important; }
+      #calendar { gap: 4px !important; }
+      .day { min-height: 45px; border-radius: 10px !important; }
+      .d-num, .t-num { font-size: .58rem !important; }
+      .m-ico { font-size: 1rem !important; }
+      .z-ico { font-size: .52rem !important; }
+      .wisdom-card { padding: 16px !important; }
+      .wisdom-text, .modal-content-text { font-size: 1.08rem !important; }
+      .eng-row { flex-direction: column; align-items: center; }
+      .eng-stat { width: 100%; }
+      .lib-grid { grid-template-columns: 1fr !important; }
+    }
+
   </style>
 </head>
 <body>
