@@ -8,7 +8,8 @@
     "build": "vite build",
     "preview": "vite preview",
     "test": "node --test test/*.test.mjs",
-    "verify:dist": "node --test test/build-output.test.mjs"
+    "verify:dist": "node --test test/build-output.test.mjs",
+    "dev:sanctuary": "vite --host 0.0.0.0 --open /sanctuary.html"
   },
   "dependencies": {
     "p5": "2.4.0"
