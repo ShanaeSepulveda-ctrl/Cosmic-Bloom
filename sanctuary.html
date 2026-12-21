@@ -2,8 +2,13 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#020105">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./icons/ancient-rhythm-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Ancient Rhythm">
 <meta name="description" content="Ancient Rhythm — a personal sanctuary for exploring nature, cycles, sound, creativity, and the patterns of life.">
 <title>Ancient Rhythm — The Living Sanctuary</title>
 <style>
@@ -61,7 +66,7 @@ nav{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wr
 nav a,.header-link{font:10px var(--cinzel);letter-spacing:.06em;color:#e5d8f0;transition:.25s}
 nav a{padding:11px 14px;border:1px solid transparent;border-radius:99px}
 nav a:hover{color:#fff;border-color:rgba(230,204,255,.25);background:rgba(157,80,187,.14);text-shadow:0 0 12px var(--amethyst)}
-.header-link{padding:11px 16px;border:1px solid rgba(230,204,255,.4);border-radius:99px;color:var(--gold);white-space:nowrap;box-shadow:0 0 18px rgba(157,80,187,.13)}
+.header-actions{display:flex;align-items:center;gap:9px;flex-wrap:wrap}.header-link{padding:11px 16px;border:1px solid rgba(230,204,255,.4);border-radius:99px;color:var(--gold);white-space:nowrap;box-shadow:0 0 18px rgba(157,80,187,.13)}
 .header-link:hover{background:rgba(157,80,187,.2);box-shadow:0 0 24px rgba(223,128,255,.22)}
 .hero{min-height:620px;display:grid;grid-template-columns:1.06fr .94fr;gap:52px;align-items:center;padding:64px 5.5%;position:relative;isolation:isolate}
 .hero:before,.hero:after{content:"";position:absolute;pointer-events:none;border:1px solid rgba(230,204,255,.12);border-radius:50%;z-index:-1}
@@ -270,6 +275,23 @@ button:focus-visible,a:focus-visible,.file-label:focus-visible{outline:3px solid
   .journal-head p:last-child,.data-copy p:last-child{font-size:14px}
   .quote{font-size:22px}
 }
+
+.header-actions .install-link{font-family:var(--cinzel);font-size:10px;background:rgba(157,80,187,.22);color:#f4e7ff;cursor:pointer}
+.install-dialog{width:min(540px,calc(100% - 28px));max-width:none;max-height:min(82vh,760px);overflow:auto;padding:clamp(22px,5vw,32px);border:1px solid rgba(230,204,255,.42);border-radius:30px;background:radial-gradient(ellipse at 50% 0%,rgba(157,80,187,.3),transparent 55%),#0e071a;color:#fdfbff;box-shadow:0 20px 90px rgba(0,0,0,.72),0 0 48px rgba(157,80,187,.22)}
+.install-dialog::backdrop{background:rgba(2,1,5,.82);backdrop-filter:blur(8px)}
+.install-dialog-head{display:flex;justify-content:space-between;gap:14px;align-items:center}
+.install-dialog-head .eyebrow{margin:0;font-size:10px}
+.install-close{width:42px;height:42px;flex:0 0 42px;border:1px solid rgba(230,204,255,.32);border-radius:50%;background:rgba(157,80,187,.14);color:#fff;font:26px/1 var(--body);cursor:pointer}
+.install-dialog h2{font:500 clamp(23px,4vw,30px)/1.3 var(--cinzel);margin:14px 0 17px;color:#fff1ff}
+.install-copy{font-size:14px;line-height:1.75;color:#e6d9ee}
+.install-dialog ol{padding-left:23px;color:#f1e7f7;font-size:14px;line-height:1.8}
+.install-dialog li{padding:4px 0 4px 3px}
+.install-dialog strong{color:#f1d8ff}
+.install-privacy{margin:22px 0 0;padding:15px 16px;border:1px solid rgba(230,204,255,.18);border-radius:17px;background:rgba(2,1,5,.42);font-size:12px;line-height:1.75;color:#d3c3df}
+@media(max-width:650px){
+ .header-actions{margin-left:auto;gap:6px}
+ .header-actions .header-link{font-size:9px;min-height:42px;padding:9px 11px}
+}
 </style>
 </head>
 <body>
@@ -278,7 +300,7 @@ button:focus-visible,a:focus-visible,.file-label:focus-visible{outline:3px solid
 <header>
 <a class="brand" href="./sanctuary.html" aria-label="Ancient Rhythm home"><span class="mark" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="20" stroke="currentColor" stroke-opacity=".35"/><circle cx="24" cy="24" r="12" stroke="currentColor" stroke-opacity=".65"/><path d="M24 5.5c5.2 6.2 5.2 12.4 0 18.5-5.2-6.1-5.2-12.3 0-18.5Z" fill="currentColor"/><path d="M42.5 24c-6.2 5.2-12.4 5.2-18.5 0 6.1-5.2 12.3-5.2 18.5 0Z" fill="currentColor" fill-opacity=".7"/><path d="M24 42.5c-5.2-6.2-5.2-12.4 0-18.5 5.2 6.1 5.2 12.3 0 18.5Z" fill="currentColor"/><path d="M5.5 24c6.2-5.2 12.4-5.2 18.5 0-6.1 5.2-12.3 5.2-18.5 0Z" fill="currentColor" fill-opacity=".7"/><circle cx="24" cy="24" r="3" fill="#e9d7a7"/></svg></span><span><strong>ANCIENT RHYTHM</strong><small>THE LIVING SANCTUARY</small></span></a>
 <nav aria-label="Main navigation"><a href="#today">Today</a><a href="./legacy/index.html">Sky &amp; Cycles</a><a href="#explore">Explore</a><a href="#journal">My journal</a><a href="#about">About</a></nav>
-<a class="header-link" href="./index.html">Cosmic Bloom ↗</a>
+<div class="header-actions"><button class="header-link install-link" id="install-app" type="button">Install for phone</button><a class="header-link" href="./index.html">Cosmic Bloom ↗</a></div>
 </header>
 <main>
 <section class="hero" id="today">
@@ -322,10 +344,29 @@ button:focus-visible,a:focus-visible,.file-label:focus-visible{outline:3px solid
 <section class="about" id="about"><span class="about-mark">✧</span><div><p class="eyebrow">THE ANCIENT RHYTHM PRINCIPLE</p><p class="quote">Come as you are. Explore what draws your curiosity. Follow the rhythms that help you feel more connected to life.</p><small>Science and symbolism can sit side by side when we are clear about which is which. Wonder does not require certainty.</small></div></section>
 </main>
 <footer><strong>ANCIENT RHYTHM</strong><span>Remember the rhythms · Explore the patterns · Reconnect with the living world</span><a href="./index.html">Visit Cosmic Bloom ↗</a></footer>
+<dialog class="install-dialog" id="install-dialog" aria-labelledby="install-title">
+  <div class="install-dialog-head"><p class="eyebrow">✧ TAKE ANCIENT RHYTHM WITH YOU</p><button class="install-close" id="install-close" type="button" aria-label="Close installation instructions">×</button></div>
+  <h2 id="install-title">Add your sanctuary to your phone</h2>
+  <section data-install-platform="apple" hidden>
+    <p class="install-copy">On iPhone or iPad, open this page in <strong>Safari</strong> first.</p>
+    <ol><li>Tap the <strong>Share</strong> button.</li><li>Choose <strong>Add to Home Screen</strong>.</li><li>Turn on <strong>Open as Web App</strong> when the option appears.</li><li>Tap <strong>Add</strong>. Ancient Rhythm will appear as an icon on your Home Screen.</li></ol>
+  </section>
+  <section data-install-platform="android" hidden>
+    <p class="install-copy">In Chrome on Android:</p>
+    <ol><li>Tap the three-dot menu beside the address bar.</li><li>Choose <strong>Install app</strong> or <strong>Add to Home screen</strong>.</li><li>Confirm <strong>Install</strong> or <strong>Add</strong>.</li></ol>
+  </section>
+  <section data-install-platform="other" hidden>
+    <p class="install-copy">Open Ancient Rhythm in a browser that supports installing web apps.</p>
+    <ol><li>Open the browser menu.</li><li>Look for <strong>Install app</strong> or <strong>Add to Home screen</strong>.</li><li>Follow the on-screen confirmation.</li></ol>
+    <p class="install-copy">Installation options vary by browser and device.</p>
+  </section>
+  <p class="install-privacy">Your journal and tracker records are saved in this browser on this device. They are not automatically synchronized to other devices. Export a backup before clearing browser data or changing phones. NASA imagery and live astronomy features need an internet connection.</p>
+</dialog>
 </div>
 <script type="module">
 import { downloadLegacyBackup, importLegacyBackup } from './src/data/legacy-storage.js';
 import { fetchNasaMoon, nasaAnnualMoonFrame } from './src/data/nasa-moon.js';
+import { initPwaInstall } from './src/pwa-install.js';
 const JOURNAL_KEY='ar_sanctuary_journal_v1';
 const $=id=>document.getElementById(id);
 function read(key,fallback){try{const value=localStorage.getItem(key);return value===null?fallback:JSON.parse(value)}catch{return fallback}}
@@ -410,7 +451,7 @@ if(!isGitHubPagesOrigin){
   if(importLabel){importLabel.setAttribute('aria-disabled','true');importLabel.style.opacity='.45';importLabel.style.pointerEvents='none';}
   $('legacy-status').textContent='Preview-only: the original tracker backup and import controls are intentionally inactive here.';
 }
-const starRoot=$('stars'),fragment=document.createDocumentFragment();for(let i=0;i<190;i++){const s=document.createElement('i');s.style.left=(Math.random()*100)+'%';s.style.top=(Math.random()*100)+'%';s.style.setProperty('--size',(0.7+Math.random()*2.0)+'px');s.style.setProperty('--twinkle',(2.4+Math.random()*5.5)+'s');s.style.setProperty('--delay',(-Math.random()*7)+'s');s.style.setProperty('--dim',(0.12+Math.random()*0.35).toFixed(2));fragment.append(s)}starRoot.append(fragment);daily();nasaMoon();$('moon-retry').addEventListener('click',nasaMoon);journal();legacy();breathing();
+const starRoot=$('stars'),fragment=document.createDocumentFragment();for(let i=0;i<190;i++){const s=document.createElement('i');s.style.left=(Math.random()*100)+'%';s.style.top=(Math.random()*100)+'%';s.style.setProperty('--size',(0.7+Math.random()*2.0)+'px');s.style.setProperty('--twinkle',(2.4+Math.random()*5.5)+'s');s.style.setProperty('--delay',(-Math.random()*7)+'s');s.style.setProperty('--dim',(0.12+Math.random()*0.35).toFixed(2));fragment.append(s)}starRoot.append(fragment);daily();nasaMoon();$('moon-retry').addEventListener('click',nasaMoon);journal();legacy();breathing();initPwaInstall();
 </script>
 </body>
 </html>
