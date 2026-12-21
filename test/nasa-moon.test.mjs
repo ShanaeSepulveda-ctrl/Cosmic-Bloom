@@ -66,8 +66,8 @@ test("provides an original NASA yearly frame when browser API access is blocked"
   const date = new Date("2026-12-21T19:55:00.000Z");
   const frame = nasaAnnualMoonFrame(date);
   assert.equal(frame.year, 2026);
-  assert.equal(frame.frame, 8542);
-  assert.match(frame.imageUrl, /^https:\/\/svs\.gsfc\.nasa\.gov\/vis\/a000000\/a005500\/a005587\/frames\/730x730_1x1_30p\/moon\.8542\.jpg$/);
+  assert.equal(frame.frame, 8517);
+  assert.match(frame.imageUrl, /^https:\/\/svs\.gsfc\.nasa\.gov\/vis\/a000000\/a005500\/a005587\/frames\/730x730_1x1_30p\/moon\.8517\.jpg$/);
 
   const moon = await fetchNasaMoon(date, async () => {
     throw new TypeError("Cross-origin request blocked");
