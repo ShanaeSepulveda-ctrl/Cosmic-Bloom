@@ -16,10 +16,17 @@ test('keeps the return path to the sanctuary',async()=>{
  const html=await read('public/legacy/index.html');
  assert.match(html,/href="\.\.\/sanctuary\.html"/);
 });
-test('excludes optional qubit and double-slit experiment from migrated sharing tools',async()=>{
+test('removes the optional quantum and double-slit panel from all legacy tools',async()=>{
  const sharing=await read('public/legacy/share-module.js');
- assert.doesNotMatch(sharing,/qubit|double.?slit|two.?slits|quantum moon/i);
+ const moonEngine=await read('public/legacy/moon-engine.js');
+ const cycle=await read('public/legacy/cycle-module.js');
+ for(const source of [sharing,moonEngine,cycle]) {
+  assert.doesNotMatch(source,/qubit|double.?slit|two.?slits|quantum moon|observe which slit/i);
+ }
  assert.match(sharing,/CREATE MOON CARD/);
+ assert.match(moonEngine,/api\\/dialamoon/);
+ assert.match(moonEngine,/data\\.image\\.url/);
+ assert.match(cycle,/cycle-wheel/);
 });
 test('legacy storage keys match the migration helper',async()=>{
  const html=await read('public/legacy/index.html');
@@ -36,4 +43,12 @@ test('keeps legacy storage controls disabled on third-party previews',async()=>{
  assert.match(html,/legacy-export'\)\.disabled=true/);
  assert.match(html,/legacy-import'\)\.disabled=true/);
  assert.match(html,/cannot see or change entries saved by your live Ancient Rhythm site/);
+});
+
+test('sanctuary front page displays only NASA Dial-A-Moon imagery',async()=>{
+ const html=await read('sanctuary.html');
+ assert.match(html,/import \\{ fetchNasaMoon \} from '\\.\\/src\\/data\\/nasa-moon\\.js'/);
+ assert.match(html,/const moon=await fetchNasaMoon\\(\\)/);
+ assert.match(html,/No illustration has been substituted/);
+ assert.doesNotMatch(html,/moon-fallback|const ids=\\{2026:5587\\}/);
 });
