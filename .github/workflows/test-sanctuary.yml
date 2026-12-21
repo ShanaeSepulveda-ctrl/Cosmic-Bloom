@@ -23,7 +23,11 @@ jobs:
           node-version: 22
       - name: Install dependencies
         run: npm install
-      - name: Run data migration tests
+      - name: Run data and legacy package tests
         run: npm test
-      - name: Build both pages
+      - name: Check preserved scripts parse
+        run: node --check public/legacy/moon-engine.js && node --check public/legacy/cycle-module.js && node --check public/legacy/awaken-module.js && node --check public/legacy/share-module.js
+      - name: Build all pages and static assets
         run: npm run build
+      - name: Verify built files
+        run: npm run verify:dist
