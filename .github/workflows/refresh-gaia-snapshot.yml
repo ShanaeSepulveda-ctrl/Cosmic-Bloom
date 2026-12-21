@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - main
+      - ancient-rhythm-sanctuary-foundation
     paths:
       - ".github/workflows/refresh-gaia-snapshot.yml"
       - "scripts/refresh-gaia-snapshot.py"
