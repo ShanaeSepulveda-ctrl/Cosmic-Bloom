@@ -20,7 +20,8 @@ test('removes the optional quantum and double-slit panel from all legacy tools',
  const sharing=await read('public/legacy/share-module.js');
  const moonEngine=await read('public/legacy/moon-engine.js');
  const cycle=await read('public/legacy/cycle-module.js');
- for(const source of [sharing,moonEngine,cycle]) {
+ const awaken=await read('public/legacy/awaken-module.js');
+ for(const source of [sharing,moonEngine,cycle,awaken]) {
   assert.doesNotMatch(source,/qubit|double.?slit|two.?slits|quantum moon|observe which slit/i);
  }
  assert.match(sharing,/CREATE MOON CARD/);
