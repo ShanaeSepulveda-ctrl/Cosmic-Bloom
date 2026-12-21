@@ -131,7 +131,12 @@ export async function fetchNasaMoon(date = new Date(), fetcher = globalThis.fetc
     return fallbackResult(date, "NASA Dial-A-Moon request failed (" + status + ").");
   }
 
-  const data = await response.json();
+  let data;
+  try {
+    data = await response.json();
+  } catch {
+    return fallbackResult(date, "NASA returned unreadable lunar data.");
+  }
   const imageUrl = data && data.image && data.image.url;
 
   if (typeof imageUrl !== "string") {
@@ -142,11 +147,11 @@ export async function fetchNasaMoon(date = new Date(), fetcher = globalThis.fetc
   try {
     parsedImageUrl = new URL(imageUrl);
   } catch {
-    throw new Error("NASA returned an invalid lunar image URL.");
+    return fallbackResult(date, "NASA returned an invalid lunar image URL.");
   }
 
   if (parsedImageUrl.protocol !== "https:" || parsedImageUrl.hostname !== NASA_IMAGE_HOST) {
-    throw new Error("The lunar image did not come from NASA's Scientific Visualization Studio.");
+    return fallbackResult(date, "NASA returned an image outside its Scientific Visualization Studio domain.");
   }
 
   const phase = Number(data.phase);
