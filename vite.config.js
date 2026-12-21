@@ -7,7 +7,7 @@ export default defineConfig({
   // GitHub Pages serves project sites from /repository-name/.
   // Locally, Vite uses /.
   base: process.env.GITHUB_ACTIONS && repositoryName
-    ? \`/\${repositoryName}/\`
+    ? '/' + repositoryName + '/'
     : '/',
   // Keep Cosmic Bloom at the root and build Ancient Rhythm as a second page.
   build: {
